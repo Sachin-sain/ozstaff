@@ -1,0 +1,218 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:ozstaff/constants/appcolors.dart';
+import 'package:ozstaff/constants/apptextstyle.dart';
+import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/constants/dimensions.dart';
+import 'package:ozstaff/constants/fontsize.dart';
+import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/presentation/auth/login/login_controller.dart';
+import 'package:ozstaff/widgets/oz_container.dart';
+import 'package:ozstaff/widgets/oz_scaffold.dart';
+import 'package:ozstaff/widgets/oz_textFormField.dart';
+import 'package:ozstaff/widgets/oz_text_button.dart';
+import 'package:ozstaff/widgets/oz_text_widget.dart';
+import 'package:ozstaff/widgets/spacing.dart';
+
+class Login extends StatefulWidget {
+  const Login({super.key});
+
+  @override
+  State<Login> createState() => _LoginState();
+}
+
+class _LoginState extends State<Login> {
+  final LoginController loginController = Get.put(LoginController());
+  @override
+  Widget build(BuildContext context) {
+    return  GetBuilder(
+      init: loginController,
+      id: ControllerBuilders.loginController,
+      builder: (controller) {
+        return OZScaffold(
+            body: Padding(
+              padding:  EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
+              child: OzContainer(
+                width: double.infinity,
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      VerticalSpacing(height: HeightDimensions.h_130),
+                      SizedBox(
+                          width:HeightDimensions.h_200,child: Image.asset(Images.ozStaff)),
+                      VerticalSpacing(height: HeightDimensions.h_60),
+                      Expanded(
+                        child: OzContainer(
+                          padding: EdgeInsets.only(left: WidthDimensions.w_20,right:WidthDimensions.w_20 ),
+                          height: double.infinity,
+                          width: double.infinity,
+                          decoration: const BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(30),
+                                  topRight: Radius.circular(30)
+                              )
+                          ),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                VerticalSpacing(height: HeightDimensions.h_10),
+                                Align(
+                                  alignment: Alignment.center,
+                                  child: OzContainer(
+                                    height: 4,
+                                    width: WidthDimensions.w_80,
+                                    decoration: BoxDecoration(
+                                        color: Colors.black,
+                                        borderRadius: BorderRadius.circular(2)
+
+                                    ),
+                                  ),
+                                ),
+                                VerticalSpacing(height: HeightDimensions.h_30),
+                                OZTextWidget(title: 'Login to continue', style: AppTextStyle.themeBoldNormalTextStyle(
+                                  fontSize: FontSize.sp_24,
+                                )),
+                                VerticalSpacing(height: HeightDimensions.h_15),
+                                OzContainer(
+                                  padding: EdgeInsets.only(left: WidthDimensions.w_5,right: WidthDimensions.w_5,top: HeightDimensions.h_5,bottom: HeightDimensions.h_5),
+                                  decoration: BoxDecoration(
+                                      color: AppColors.scaffold,
+                                      borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  width: double.infinity,
+                                  height: HeightDimensions.h_50,
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              controller.onEmail();
+                                            },
+                                            child: OzContainer(
+                                              height: HeightDimensions.h_45,
+                                              decoration: BoxDecoration(
+                                                  color: controller.email ? AppColors.appColor : AppColors.scaffold,
+                                                  borderRadius: BorderRadius.circular(8)
+                                              ),
+                                              child: Center(
+                                                child: controller.email ? Row(
+                                                  children: [
+                                                    HorizontalSpacing(width: WidthDimensions.w_5),
+                                                    OzContainer(
+                                                      padding: const EdgeInsets.all(5),
+                                                      height: HeightDimensions.h_30,
+                                                        width: HeightDimensions.h_30,
+                                                        decoration: const BoxDecoration(
+                                                          color: AppColors.yellow,
+                                                          shape: BoxShape.circle
+                                                        ),
+                                                        child: Image.asset(Images.email)),
+                                                     HorizontalSpacing(width: WidthDimensions.w_10),
+                                                     OZTextWidget(title: 'Email', style: AppTextStyle.themeBoldNormalTextStyle(
+                                            fontSize: FontSize.sp_14,
+                                                color: controller.email ? AppColors.white : Colors.black
+                                            ),),
+                                                  ],
+                                                ): OZTextWidget(title: 'Email', style: AppTextStyle.themeBoldNormalTextStyle(
+                                                  fontSize: FontSize.sp_14,
+                                                  color: controller.email ? AppColors.white : Colors.black
+                                                ),),
+                                              ),
+                                            ),
+                                          )),
+                                      Expanded(
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              controller.onPhone();
+                                            },
+                                            child: OzContainer(
+                                              height: HeightDimensions.h_45,
+                                              decoration: BoxDecoration(
+                                                  color: controller.phone ? AppColors.appColor :AppColors.scaffold,
+                                                  borderRadius: BorderRadius.circular(8)
+                                              ),
+                                              child: Center(
+                                                child: controller.phone ? Row(
+                                                  children: [
+                                                    HorizontalSpacing(width: WidthDimensions.w_5),
+                                                    OzContainer(
+                                                        padding: const EdgeInsets.all(5),
+                                                        height: HeightDimensions.h_30,
+                                                        width: HeightDimensions.h_30,
+                                                        decoration: const BoxDecoration(
+                                                            color: AppColors.yellow,
+                                                            shape: BoxShape.circle
+                                                        ),
+                                                        child: Image.asset(Images.phone)),
+                                                    HorizontalSpacing(width: WidthDimensions.w_10),
+                                                    OZTextWidget(title: 'Phone', style: AppTextStyle.themeBoldNormalTextStyle(
+                                                        fontSize: FontSize.sp_14,
+                                                        color: controller.email ? AppColors.white : Colors.black
+                                                    ),),
+                                                  ],
+                                                ):  OZTextWidget(title: 'Phone', style: AppTextStyle.themeBoldNormalTextStyle(
+                                                  fontSize: FontSize.sp_14,
+                                                  color: controller.phone ? AppColors.white : Colors.black
+                                                ),),
+                                              ),
+                                            ),
+                                          )),
+                                    ],
+                                  ),
+                                ),
+                                VerticalSpacing(height: HeightDimensions.h_15),
+                                controller.email ? Column(
+                                  children: [
+                                    const OzTextField(label: "Email"),
+                                    VerticalSpacing(height: HeightDimensions.h_20),
+                                    const OzTextField(label: "Password"),
+                                    VerticalSpacing(height: HeightDimensions.h_15),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 5.0,),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              OzContainer(
+                                                height: HeightDimensions.h_15,
+                                                width: HeightDimensions.h_15,
+                                                decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.circular(6),
+                                                  border: Border.all(
+                                                    color: AppColors.appColor
+                                                  )
+                                                ),
+                                              ),
+                                              HorizontalSpacing(width: WidthDimensions.w_8),
+                                              OZTextWidget(title: 'Remember me', style: AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
+                                            ],
+                                          ),
+                                          OZTextWidget(title: 'Forgot password?', style: AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
+                                        ],
+                                      ),
+                                    ),
+                                    VerticalSpacing(height: HeightDimensions.h_25),
+                                    const OzTextButton(title: 'Login',margin: EdgeInsets.zero,),
+                                  ],
+                                ) :  Column(
+                                  children: [
+                                    const OzTextField(label: "Phone"),
+                                    VerticalSpacing(height: HeightDimensions.h_25),
+                                    const OzTextButton(title: 'Send OTP',margin: EdgeInsets.zero,),
+                                  ],
+                                )
+                              ]
+                          ),
+                        ),
+                      )
+                    ]),
+              ),
+            ));
+      },
+
+    );
+  }
+}

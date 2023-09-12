@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ozstaff/constants/appcolors.dart';
 
 
 class OZScaffold extends StatelessWidget {
@@ -42,7 +43,7 @@ class OZScaffold extends StatelessWidget {
         key: scaffoldKey,
         bottomNavigationBar: bottomNavigationBar,
         drawer: drawer,
-        backgroundColor: backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: AppColors.scaffold,
         extendBody: true,
         floatingActionButton: floatingActionButton,
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

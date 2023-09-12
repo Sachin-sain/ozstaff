@@ -8,3 +8,7 @@ class Constants {
   static const someThingWentWrong = 'Something went wrong.';
   static const reCaptchaSiteKey = '6LdpybgmAAAAAISLIzZ5Orj6922divJgT3_EeYJh';
 }
+
+class ControllerBuilders {
+  static String loginController = 'LoginController';
+}

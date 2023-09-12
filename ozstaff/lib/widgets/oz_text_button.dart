@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:ozstaff/constants/appcolors.dart';
+import 'package:ozstaff/constants/apptextstyle.dart';
+import 'package:ozstaff/constants/dimensions.dart';
+import 'package:ozstaff/constants/fontsize.dart';
+import 'package:ozstaff/widgets/oz_container.dart';
+import 'package:ozstaff/widgets/oz_text_widget.dart';
+
+class OzTextButton extends StatelessWidget {
+  final String title;
+  final double? height;
+  final double? width;
+  final EdgeInsetsGeometry? margin;
+  final EdgeInsetsGeometry? padding;
+  final Color? textColor;
+  final BoxDecoration? decoration;
+  final bool isIcon;
+  final void Function()? onTap;
+  final double? fontSize;
+  const OzTextButton({super.key,this.height,
+    this.width,
+    this.margin,
+    this.padding,
+    this.decoration,
+    required this.title,
+    this.textColor,
+    this.onTap,
+    this.isIcon = false, this.fontSize});
+
+  @override
+  Widget build(BuildContext context) {
+    return  GestureDetector(
+      onTap: onTap,
+      child: OzContainer(
+        height: height ?? HeightDimensions.h_50,
+        width: width ?? double.infinity,
+        padding: padding ?? const EdgeInsets.all(5),
+        margin: margin ?? const EdgeInsets.all(15),
+        decoration: decoration ?? BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: AppColors.blackButton,
+        ),
+        child: Center(
+            child: OZTextWidget(title: title ,style:  AppTextStyle.themeBoldNormalTextStyle(
+              fontSize: FontSize.sp_15,
+              color: Colors.white
+            ))),
+      ),
+    );
+  }
+}

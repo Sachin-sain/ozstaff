@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/di/di.dart';
 import 'package:ozstaff/presentation/getx/app_pages.dart';
 
@@ -30,6 +31,7 @@ class MyApp extends StatelessWidget {
           initialBinding: InitialBinding(),
           debugShowCheckedModeBanner: false,
           title: "OZSTAFF",
+          initialRoute: AppRoutes.onBoarding,
           getPages: AppPages.list,
         );
       },

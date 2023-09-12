@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
+import 'package:ozstaff/presentation/auth/login/login.dart';
+import 'package:ozstaff/presentation/onboarding/onboarding_screen.dart';
 import 'package:ozstaff/presentation/splash/splash_screen.dart';
 
 class AppPages {
@@ -9,8 +11,14 @@ class AppPages {
     GetPage(
       transitionDuration: duration,
       transition: transition,
-      name: AppRoutes.splashScreen,
-      page: () => const SplashScreen(),
+      name: AppRoutes.onBoarding,
+      page: () => const OnBoardingScreen(),
+    ),
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.login,
+      page: () => const Login(),
     ),
   ];
 }
