@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
-import 'package:ozstaff/widgets/spacing.dart';
 
 class FinishButtonStyle {
   final ShapeBorder? shape;

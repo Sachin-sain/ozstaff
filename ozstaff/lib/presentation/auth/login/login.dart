@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/constants.dart';
@@ -7,6 +8,7 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
+import 'package:ozstaff/presentation/getx/app_pages.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_textFormField.dart';
@@ -22,7 +24,7 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
-  final LoginController loginController = Get.put(LoginController());
+  final LoginController loginController = Get.find<LoginController>();
   @override
   Widget build(BuildContext context) {
     return  GetBuilder(
@@ -38,7 +40,7 @@ class _LoginState extends State<Login> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      VerticalSpacing(height: HeightDimensions.h_130),
+                      VerticalSpacing(height: HeightDimensions.h_80),
                       SizedBox(
                           width:HeightDimensions.h_200,child: Image.asset(Images.ozStaff)),
                       VerticalSpacing(height: HeightDimensions.h_60),
@@ -190,18 +192,22 @@ class _LoginState extends State<Login> {
                                               OZTextWidget(title: 'Remember me', style: AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
                                             ],
                                           ),
-                                          OZTextWidget(title: 'Forgot password?', style: AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
+                                          GestureDetector(
+                                            onTap: () {
+                                              Get.toNamed(AppRoutes.forgot);
+                                            },
+                                              child: OZTextWidget(title: 'Forgot password?', style: AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black))),
                                         ],
                                       ),
                                     ),
                                     VerticalSpacing(height: HeightDimensions.h_25),
-                                    const OzTextButton(title: 'Login',margin: EdgeInsets.zero,),
+                                     OzTextButton(title: 'Login',margin: EdgeInsets.zero,onTap: ()=> Get.toNamed(AppRoutes.dashBoard)),
                                   ],
                                 ) :  Column(
                                   children: [
                                     const OzTextField(label: "Phone"),
                                     VerticalSpacing(height: HeightDimensions.h_25),
-                                    const OzTextButton(title: 'Send OTP',margin: EdgeInsets.zero,),
+                                     OzTextButton(title: 'Send OTP',margin: EdgeInsets.zero,onTap: ()=> Get.toNamed(AppRoutes.otp)),
                                   ],
                                 )
                               ]

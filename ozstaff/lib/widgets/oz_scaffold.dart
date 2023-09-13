@@ -14,6 +14,7 @@ class OZScaffold extends StatelessWidget {
   final bool extendBodyBehindAppBar;
   final bool isLoading;
   final Widget? floatingActionButton;
+  final bool bottom;
 
   const OZScaffold(
       {Key? key,
@@ -27,26 +28,33 @@ class OZScaffold extends StatelessWidget {
         this.scaffoldKey,
         this.extendBodyBehindAppBar = false,
         this.isLoading = false,
-        this.floatingActionButton})
+        this.floatingActionButton,
+      this.bottom = true})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-        endDrawerEnableOpenDragGesture: false,
-        drawerEnableOpenDragGesture: false,
-        endDrawer: endDrawer,
-        extendBodyBehindAppBar: extendBodyBehindAppBar,
-        resizeToAvoidBottomInset: true,
-        appBar: appBar,
-        body: body,
-        key: scaffoldKey,
-        bottomNavigationBar: bottomNavigationBar,
-        drawer: drawer,
-        backgroundColor: AppColors.scaffold,
-        extendBody: true,
-        floatingActionButton: floatingActionButton,
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      );
+    return  Container(
+      color: AppColors.scaffold,
+      child: SafeArea(
+        bottom: bottom,
+        child: Scaffold(
+            endDrawerEnableOpenDragGesture: false,
+            drawerEnableOpenDragGesture: false,
+            endDrawer: endDrawer,
+            extendBodyBehindAppBar: extendBodyBehindAppBar,
+            resizeToAvoidBottomInset: false,
+            appBar: appBar,
+            body: body,
+            key: scaffoldKey,
+            bottomNavigationBar: bottomNavigationBar,
+            drawer: drawer,
+            backgroundColor: AppColors.scaffold,
+            extendBody: true,
+            floatingActionButton: floatingActionButton,
+            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+          ),
+      ),
+    );
   }
 }

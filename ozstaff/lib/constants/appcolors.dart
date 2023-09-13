@@ -7,4 +7,8 @@ class AppColors{
   static const scaffold = Color(0xffF9FAF8);
   static const yellow = Color(0xFFF7FFC2);
   static const blackButton = Color(0xFF15181C);
+  static const borderColor = Color(0xffD8D8D8);
+  static const borderColorLight = Color(0xffF1F1F1);
+  static const black = Color(0xff000000);
+  static const lightGrey = Color(0xffE1E1E1);
 }

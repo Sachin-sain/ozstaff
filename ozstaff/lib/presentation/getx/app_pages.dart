@@ -1,6 +1,10 @@
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
+import 'package:ozstaff/presentation/auth/forgot_password/forgot_password_screen.dart';
 import 'package:ozstaff/presentation/auth/login/login.dart';
+import 'package:ozstaff/presentation/auth/login/login_controller.dart';
+import 'package:ozstaff/presentation/auth/otp/otp_screen.dart';
+import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/presentation/onboarding/onboarding_screen.dart';
 import 'package:ozstaff/presentation/splash/splash_screen.dart';
 
@@ -14,11 +18,36 @@ class AppPages {
       name: AppRoutes.onBoarding,
       page: () => const OnBoardingScreen(),
     ),
+
     GetPage(
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.login,
       page: () => const Login(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<LoginController>(() => LoginController());
+      })
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.forgot,
+      page: () => const ForgotPassword(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.otp,
+      page: () => const OtpScreen(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.dashBoard,
+      page: () =>  DashBoard(),
     ),
   ];
 }
