@@ -6,17 +6,21 @@ import '../constants/appcolors.dart';
 
 class OzTextField extends StatelessWidget {
   final String? label;
-  const OzTextField({super.key, this.label});
+  final Widget? prefixIcon;
+  final TextEditingController? controller;
+  final Color? color;
+  const OzTextField({super.key, this.label,this.prefixIcon,this.controller,this.color});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
       cursorColor: AppColors.appColor,
-      controller: TextEditingController(),
+      controller: controller,
       decoration:  InputDecoration(
+        prefixIcon: prefixIcon ?? const SizedBox(),
           filled: true,
-          fillColor: AppColors.scaffold,
+          fillColor: color ?? AppColors.scaffold,
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20),
               borderSide: const BorderSide(

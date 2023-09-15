@@ -22,4 +22,5 @@ class Images{
   static const String profile = 'assets/images/profile.png';
   static const String watch = 'assets/images/watch.png';
   static const String location = 'assets/images/location.png';
+  static const String search = 'assets/images/search.png';
 }

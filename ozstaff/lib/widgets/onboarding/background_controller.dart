@@ -58,7 +58,7 @@ class BackgroundController extends StatelessWidget {
           right: 8.0,
           bottom: indicatorAbove ? indicatorPosition : 28),
       height: 8.0,
-      width: isActive ? 28.0 : 8.0,
+      width: isActive ? 38.0 : 8.0,
       decoration: BoxDecoration(
         color: isActive
             ? controllerColor ?? Colors.white

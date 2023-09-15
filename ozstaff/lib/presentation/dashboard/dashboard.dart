@@ -33,6 +33,7 @@ class _DashBoardState extends State<DashBoard> {
     return WillPopScope(
       onWillPop: () async => false,
       child: OZScaffold(
+        safeArea: widget.index == 0 ? AppColors.scaffold : AppColors.white,
         bottom: false,
           body:  callPage(widget.index),
           bottomNavigationBar: OzBottomBar(

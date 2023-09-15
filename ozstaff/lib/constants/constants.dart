@@ -11,4 +11,6 @@ class Constants {
 
 class ControllerBuilders {
   static String loginController = 'LoginController';
+  static String jobController = 'JobController';
+  static String shiftController = 'ShiftController';
 }

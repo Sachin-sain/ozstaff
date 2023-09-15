@@ -2,10 +2,12 @@ library flutter_onboarding_slider;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/widgets/onboarding/background_controller.dart';
 import 'package:ozstaff/widgets/onboarding/background_final_button.dart';
 import 'package:ozstaff/widgets/onboarding/onboarding_navigation_bar.dart';
 import 'package:ozstaff/widgets/onboarding/page_offset_provider.dart';
+import 'package:ozstaff/widgets/spacing.dart';
 import 'package:provider/provider.dart';
 
 import 'background.dart';

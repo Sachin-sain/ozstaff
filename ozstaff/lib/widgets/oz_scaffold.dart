@@ -15,6 +15,7 @@ class OZScaffold extends StatelessWidget {
   final bool isLoading;
   final Widget? floatingActionButton;
   final bool bottom;
+  final Color? safeArea;
 
   const OZScaffold(
       {Key? key,
@@ -29,13 +30,14 @@ class OZScaffold extends StatelessWidget {
         this.extendBodyBehindAppBar = false,
         this.isLoading = false,
         this.floatingActionButton,
-      this.bottom = true})
+        this.bottom = true,
+        this.safeArea})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return  Container(
-      color: AppColors.scaffold,
+      color: safeArea ?? AppColors.scaffold,
       child: SafeArea(
         bottom: bottom,
         child: Scaffold(

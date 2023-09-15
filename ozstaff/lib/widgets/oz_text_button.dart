@@ -15,6 +15,7 @@ class OzTextButton extends StatelessWidget {
   final Color? textColor;
   final BoxDecoration? decoration;
   final bool isIcon;
+  final Color? buttonColor;
   final void Function()? onTap;
   final double? fontSize;
   const OzTextButton({super.key,this.height,
@@ -25,7 +26,7 @@ class OzTextButton extends StatelessWidget {
     required this.title,
     this.textColor,
     this.onTap,
-    this.isIcon = false, this.fontSize});
+    this.isIcon = false, this.fontSize,this.buttonColor});
 
   @override
   Widget build(BuildContext context) {
@@ -38,11 +39,11 @@ class OzTextButton extends StatelessWidget {
         margin: margin ?? const EdgeInsets.all(15),
         decoration: decoration ?? BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: AppColors.blackButton,
+          color: buttonColor ?? AppColors.blackButton,
         ),
         child: Center(
             child: OZTextWidget(title: title ,style:  AppTextStyle.themeBoldNormalTextStyle(
-              fontSize: FontSize.sp_15,
+              fontSize: fontSize ?? FontSize.sp_15,
               color: Colors.white
             ))),
       ),

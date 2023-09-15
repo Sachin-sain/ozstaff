@@ -29,7 +29,7 @@ class Background extends StatelessWidget {
       children: [
         for (int i = 0; i < totalPage; i++)
           Padding(
-            padding:  EdgeInsets.only(top: HeightDimensions.h_120),
+            padding:  EdgeInsets.only(top: HeightDimensions.h_80),
             child: BackgroundImage(
                 centerBackground: centerBackground,
                 imageHorizontalOffset: imageHorizontalOffset,

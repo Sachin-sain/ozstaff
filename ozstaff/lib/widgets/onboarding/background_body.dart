@@ -6,7 +6,7 @@ class BackgroundBody extends StatelessWidget {
   final int totalPage;
   final List<Widget> bodies;
 
-  BackgroundBody({
+  const BackgroundBody({super.key,
     required this.controller,
     required this.function,
     required this.totalPage,
@@ -17,7 +17,7 @@ class BackgroundBody extends StatelessWidget {
   Widget build(BuildContext context) {
     assert(bodies.length == totalPage);
     return PageView(
-      physics: ClampingScrollPhysics(),
+      physics: const ClampingScrollPhysics(),
       controller: controller,
       onPageChanged: (value) {
         function(value);
