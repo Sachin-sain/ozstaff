@@ -8,7 +8,8 @@ import 'package:ozstaff/widgets/oz_text_widget.dart';
 
 class OzAppBar extends StatelessWidget {
   final String title;
-  const OzAppBar({super.key,required this.title});
+  final bool backButton;
+  const OzAppBar({super.key,required this.title,this.backButton = false});
 
   @override
   Widget build(BuildContext context) {

@@ -4,4 +4,7 @@ class AppRoutes {
   static const String forgot = '/forgot';
   static const String otp = '/otp';
   static const String dashBoard = '/dashBoard';
+  static const String notification = '/notification';
+  static const String profile = '/profile';
+  static const String viewProfile = '/viewProfile';
 }

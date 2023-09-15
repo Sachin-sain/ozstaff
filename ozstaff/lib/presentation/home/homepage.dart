@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
@@ -30,12 +32,15 @@ class HomePage extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  OzContainer(
-                    height: HeightDimensions.h_50,
-                    width: HeightDimensions.h_50,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(image: AssetImage(Images.avatar))
+                  GestureDetector(
+                    onTap: ()=> Get.toNamed(AppRoutes.profile),
+                    child: OzContainer(
+                      height: HeightDimensions.h_50,
+                      width: HeightDimensions.h_50,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(image: AssetImage(Images.avatar))
+                      ),
                     ),
                   ),
                   HorizontalSpacing(width: WidthDimensions.w_20),
@@ -48,10 +53,13 @@ class HomePage extends StatelessWidget {
                   )
                 ],
               ),
-              SizedBox(
-                height: HeightDimensions.h_20,
-                width: HeightDimensions.h_20,
-                child: Image.asset(Images.notification),
+              GestureDetector(
+                onTap: ()=> Get.toNamed(AppRoutes.notification),
+                child: SizedBox(
+                  height: HeightDimensions.h_20,
+                  width: HeightDimensions.h_20,
+                  child: Image.asset(Images.notification),
+                ),
               )
             ],
           ),

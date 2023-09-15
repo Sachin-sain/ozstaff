@@ -5,7 +5,10 @@ import 'package:ozstaff/presentation/auth/login/login.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
 import 'package:ozstaff/presentation/auth/otp/otp_screen.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
+import 'package:ozstaff/presentation/notification/notification.dart';
 import 'package:ozstaff/presentation/onboarding/onboarding_screen.dart';
+import 'package:ozstaff/presentation/profile/profile.dart';
+import 'package:ozstaff/presentation/profile/view_profile.dart';
 import 'package:ozstaff/presentation/splash/splash_screen.dart';
 
 class AppPages {
@@ -48,6 +51,27 @@ class AppPages {
       transition: transition,
       name: AppRoutes.dashBoard,
       page: () =>  DashBoard(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.notification,
+      page: () =>  const Notification(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.profile,
+      page: () =>  const Profile(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.viewProfile,
+      page: () =>  const ViewProfile(),
     ),
   ];
 }

@@ -9,6 +9,8 @@ class AppColors{
   static const blackButton = Color(0xFF15181C);
   static const borderColor = Color(0xffD8D8D8);
   static const borderColorLight = Color(0xffF1F1F1);
+  static const lightColor = Color(0xffF8F8F8);
   static const black = Color(0xff000000);
   static const lightGrey = Color(0xffE1E1E1);
+  static const blackLight = Color(0xff333333);
 }

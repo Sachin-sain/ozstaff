@@ -18,6 +18,7 @@ class OzTextButton extends StatelessWidget {
   final Color? buttonColor;
   final void Function()? onTap;
   final double? fontSize;
+  final BorderRadiusGeometry? borderRadius;
   const OzTextButton({super.key,this.height,
     this.width,
     this.margin,
@@ -26,7 +27,7 @@ class OzTextButton extends StatelessWidget {
     required this.title,
     this.textColor,
     this.onTap,
-    this.isIcon = false, this.fontSize,this.buttonColor});
+    this.isIcon = false, this.fontSize,this.buttonColor, this.borderRadius});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,7 @@ class OzTextButton extends StatelessWidget {
         padding: padding ?? const EdgeInsets.all(5),
         margin: margin ?? const EdgeInsets.all(15),
         decoration: decoration ?? BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: borderRadius ??  BorderRadius.circular(20),
           color: buttonColor ?? AppColors.blackButton,
         ),
         child: Center(

@@ -9,7 +9,8 @@ class OzTextField extends StatelessWidget {
   final Widget? prefixIcon;
   final TextEditingController? controller;
   final Color? color;
-  const OzTextField({super.key, this.label,this.prefixIcon,this.controller,this.color});
+  final Color? borderColor;
+  const OzTextField({super.key, this.label,this.prefixIcon,this.controller,this.color, this.borderColor});
 
   @override
   Widget build(BuildContext context) {
@@ -18,18 +19,18 @@ class OzTextField extends StatelessWidget {
       cursorColor: AppColors.appColor,
       controller: controller,
       decoration:  InputDecoration(
-        prefixIcon: prefixIcon ?? const SizedBox(),
+        prefixIcon: prefixIcon ?? null,
           filled: true,
           fillColor: color ?? AppColors.scaffold,
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20),
-              borderSide: const BorderSide(
-                color: Color(0xFFD8D8D8),
+              borderSide:  BorderSide(
+                color: borderColor ?? Color(0xFFD8D8D8),
               )),
           focusedBorder:  OutlineInputBorder(
               borderRadius: BorderRadius.circular(20),
-              borderSide: const BorderSide(
-                color: Color(0xFFD8D8D8),
+              borderSide:  BorderSide(
+                color: borderColor ?? Color(0xFFD8D8D8),
               )),
           border: const OutlineInputBorder(
               borderSide: BorderSide.none

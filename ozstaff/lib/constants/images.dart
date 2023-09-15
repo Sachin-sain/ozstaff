@@ -23,4 +23,17 @@ class Images{
   static const String watch = 'assets/images/watch.png';
   static const String location = 'assets/images/location.png';
   static const String search = 'assets/images/search.png';
+  static const String chatIcon = 'assets/images/chat_send.png';
+  static const String backIcon = 'assets/images/back_icon.png';
+  static const String person = 'assets/images/person.png';
+  static const String person1 = 'assets/images/person1.png';
+  static const String person2 = 'assets/images/person2.png';
+  static const String person3 = 'assets/images/person3.png';
+  static const String work = 'assets/images/workers.png';
+  static const String work2 = 'assets/images/work2.png';
+  static const String play = 'assets/images/play.png';
+  static const String share = 'assets/images/share.png';
+  static const String call = 'assets/images/call.png';
+  static const String account = 'assets/images/accounting.png';
+  static const String profession = 'assets/images/profession.png';
 }
