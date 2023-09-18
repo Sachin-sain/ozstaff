@@ -7,4 +7,5 @@ class AppRoutes {
   static const String notification = '/notification';
   static const String profile = '/profile';
   static const String viewProfile = '/viewProfile';
+  static const String createTicket = '/createTicket';
 }

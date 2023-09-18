@@ -8,17 +8,14 @@ import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
-import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
-import 'package:ozstaff/widgets/switch.dart';
 
 class ViewProfile extends StatelessWidget {
   const ViewProfile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = ValueNotifier<bool>(false);
     return  OZScaffold(
         safeArea: AppColors.white,
         bottom: false,
@@ -57,7 +54,7 @@ class ViewProfile extends StatelessWidget {
               OzContainer(
                   height: HeightDimensions.h_120,
                   width: HeightDimensions.h_120,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     shape: BoxShape.circle,
                     image: DecorationImage(image: AssetImage(Images.person3))
                   ),
@@ -85,7 +82,7 @@ class ViewProfile extends StatelessWidget {
                     OzContainer(
                       height: HeightDimensions.h_50,
                       width: 1,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         color: AppColors.white
                       ),
                     ),
@@ -99,7 +96,7 @@ class ViewProfile extends StatelessWidget {
                     OzContainer(
                       height: HeightDimensions.h_50,
                       width: 1,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                           color: AppColors.white
                       ),
                     ),

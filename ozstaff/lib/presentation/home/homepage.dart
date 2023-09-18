@@ -33,7 +33,7 @@ class HomePage extends StatelessWidget {
               Row(
                 children: [
                   GestureDetector(
-                    onTap: ()=> Get.toNamed(AppRoutes.profile),
+                    // onTap: ()=> Get.toNamed(AppRoutes.profile),
                     child: OzContainer(
                       height: HeightDimensions.h_50,
                       width: HeightDimensions.h_50,
@@ -54,7 +54,7 @@ class HomePage extends StatelessWidget {
                 ],
               ),
               GestureDetector(
-                onTap: ()=> Get.toNamed(AppRoutes.notification),
+                // onTap: ()=> Get.toNamed(AppRoutes.notification),
                 child: SizedBox(
                   height: HeightDimensions.h_20,
                   width: HeightDimensions.h_20,

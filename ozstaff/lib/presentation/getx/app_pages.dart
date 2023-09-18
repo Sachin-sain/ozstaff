@@ -10,6 +10,7 @@ import 'package:ozstaff/presentation/onboarding/onboarding_screen.dart';
 import 'package:ozstaff/presentation/profile/profile.dart';
 import 'package:ozstaff/presentation/profile/view_profile.dart';
 import 'package:ozstaff/presentation/splash/splash_screen.dart';
+import 'package:ozstaff/presentation/ticket/create_ticket.dart';
 
 class AppPages {
   static const Duration duration = Duration(milliseconds: 500);
@@ -72,6 +73,13 @@ class AppPages {
       transition: transition,
       name: AppRoutes.viewProfile,
       page: () =>  const ViewProfile(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.createTicket,
+      page: () =>  const CreateTicket(),
     ),
   ];
 }
