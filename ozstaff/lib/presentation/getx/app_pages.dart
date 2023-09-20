@@ -6,11 +6,10 @@ import 'package:ozstaff/presentation/auth/login/login_controller.dart';
 import 'package:ozstaff/presentation/auth/otp/otp_screen.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/presentation/notification/notification.dart';
-import 'package:ozstaff/presentation/onboarding/onboarding_screen.dart';
 import 'package:ozstaff/presentation/profile/profile.dart';
 import 'package:ozstaff/presentation/profile/view_profile.dart';
-import 'package:ozstaff/presentation/splash/splash_screen.dart';
 import 'package:ozstaff/presentation/ticket/create_ticket.dart';
+import 'package:ozstaff/widgets/onboarding_screen.dart';
 
 class AppPages {
   static const Duration duration = Duration(milliseconds: 500);
@@ -20,7 +19,7 @@ class AppPages {
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.onBoarding,
-      page: () => const OnBoardingScreen(),
+      page: () => const OnBoardingScreenWidget(),
     ),
 
     GetPage(

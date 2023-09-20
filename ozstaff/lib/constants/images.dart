@@ -36,4 +36,5 @@ class Images{
   static const String call = 'assets/images/call.png';
   static const String account = 'assets/images/accounting.png';
   static const String profession = 'assets/images/profession.png';
+  static const String skipButton = 'assets/images/skip_button.png';
 }

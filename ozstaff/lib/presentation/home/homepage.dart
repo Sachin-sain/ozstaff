@@ -162,7 +162,7 @@ class HomePage extends StatelessWidget {
                           width: HeightDimensions.h_15,
                           child: Image.asset(Images.calender)),
                       HorizontalSpacing(width: WidthDimensions.w_5),
-                      OZTextWidget(title: '27 Nov', style: AppTextStyle.normalTextStyle(FontSize.sp_14,AppColors.black)),
+                      OZTextWidget(title: '27 Nov', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
                       HorizontalSpacing(width: WidthDimensions.w_10),
                       OzContainer(
                         height: HeightDimensions.h_10,
@@ -177,7 +177,7 @@ class HomePage extends StatelessWidget {
                           width: HeightDimensions.h_15,
                           child: Image.asset(Images.watch)),
                       HorizontalSpacing(width: WidthDimensions.w_5),
-                      OZTextWidget(title: 'Casual', style: AppTextStyle.normalTextStyle(FontSize.sp_14,AppColors.black)),
+                      OZTextWidget(title: 'Casual', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
                       HorizontalSpacing(width: WidthDimensions.w_10),
                       OzContainer(
                         height: HeightDimensions.h_10,
@@ -192,7 +192,7 @@ class HomePage extends StatelessWidget {
                           width: HeightDimensions.h_15,
                           child: Image.asset(Images.location)),
                       HorizontalSpacing(width: WidthDimensions.w_5),
-                      OZTextWidget(title: 'Port Melbourne', style: AppTextStyle.normalTextStyle(FontSize.sp_14,AppColors.black)),
+                      OZTextWidget(title: 'Port Melbourne', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
                     ],
                   ),
                   VerticalSpacing(height: HeightDimensions.h_15),
@@ -202,7 +202,7 @@ class HomePage extends StatelessWidget {
                       HorizontalSpacing(width: WidthDimensions.w_15),
                       Padding(
                         padding:  EdgeInsets.only(top: HeightDimensions.h_6),
-                        child: OZTextWidget(title: 'For 2 Months', style: AppTextStyle.normalTextStyle(FontSize.sp_14,AppColors.appColor)),
+                        child: OZTextWidget(title: 'For 2 Months', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.appColor)),
                       ),
                     ],
                   ),

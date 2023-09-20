@@ -39,7 +39,7 @@ class OzTextButton extends StatelessWidget {
         padding: padding ?? const EdgeInsets.all(5),
         margin: margin ?? const EdgeInsets.all(15),
         decoration: decoration ?? BoxDecoration(
-          borderRadius: borderRadius ??  BorderRadius.circular(20),
+          borderRadius: borderRadius ??  BorderRadius.circular(15),
           color: buttonColor ?? AppColors.blackButton,
         ),
         child: Center(
