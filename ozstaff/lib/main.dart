@@ -26,6 +26,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
+      designSize: const Size(360, 690),
+      minTextAdapt: false,
+      ensureScreenSize: true,
+      useInheritedMediaQuery: true,
       builder: (BuildContext context, Widget? child) {
         return GetMaterialApp(
           initialBinding: InitialBinding(),

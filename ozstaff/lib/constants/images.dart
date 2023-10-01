@@ -37,4 +37,18 @@ class Images{
   static const String account = 'assets/images/accounting.png';
   static const String profession = 'assets/images/profession.png';
   static const String skipButton = 'assets/images/skip_button.png';
+  static const String attachFiles = 'assets/images/attach_files.png';
+  static const String closeIcon = 'assets/images/close_icon.png';
+  static const String frame = 'assets/images/frame.png';
+  static const String circle = 'assets/images/Polygon.png';
+  static const String personIcon = 'assets/images/capture.png';
+  static const String clockWhite = 'assets/images/clock_white.png';
+  static const String locationWhite = 'assets/images/location_white.png';
+  static const String dollar = 'assets/images/dollar.png';
+  static const String map = 'assets/images/map.png';
+  static const String speaker = 'assets/images/horn.png';
+  static const String vector = 'assets/images/Vector.png';
+  static const String redBell = 'assets/images/red_bell.png';
+  static const String slider = 'assets/images/slider_image.png';
+  static const String directions = 'assets/images/directions_image.png';
 }

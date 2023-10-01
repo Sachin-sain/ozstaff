@@ -23,63 +23,62 @@ class Ticket extends StatelessWidget {
       appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_60), child: const OzAppBar(title:'All Tickets')),
         body:  Padding(
           padding:  EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
-          child: Column()
-          // Column(
-          //   children: [
-          //     VerticalSpacing(height: HeightDimensions.h_20),
-          //     OzTextField(prefixIcon: Image.asset(Images.search,scale: 3),label: 'Search',color: AppColors.borderColorLight),
-          //     Expanded(
-          //         child: ListView.builder(
-          //           itemCount: 3,
-          //             itemBuilder: (c,i) {
-          //       return OzContainer(
-          //         padding: EdgeInsets.symmetric(horizontal: WidthDimensions.w_10,vertical: HeightDimensions.h_10),
-          //         margin: EdgeInsets.only(top: HeightDimensions.h_15),
-          //         width: double.infinity,
-          //         decoration: BoxDecoration(
-          //           color: AppColors.borderColorLight,
-          //           border: Border.all(
-          //             color: AppColors.borderColor
-          //           ),
-          //           borderRadius: BorderRadius.circular(20)
-          //         ),
-          //         child: Column(
-          //           crossAxisAlignment: CrossAxisAlignment.start,
-          //           children: [
-          //             Row(
-          //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //               children: [
-          //                 OZTextWidget(title: 'Testing', style: AppTextStyle.themeBoldNormalTextStyle(
-          //                   fontSize: FontSize.sp_26
-          //                 )),
-          //                 OzContainer(
-          //                   padding: EdgeInsets.only(
-          //                       top: HeightDimensions.h_3,bottom: HeightDimensions.h_3,
-          //                       left: WidthDimensions.w_3,right: WidthDimensions.w_3),
-          //                   decoration: BoxDecoration(
-          //                     color: AppColors.appColor,
-          //                     borderRadius: BorderRadius.circular(6)
-          //                   ),
-          //                   child: Center(
-          //                     child: OZTextWidget(title: 'Tuesday 18 Jul 2023', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.white)),
-          //                   ),
-          //                 )
-          //               ],
-          //             ),
-          //           OZTextWidget(title: 'Testing', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.black)),
-          //           VerticalSpacing(height: HeightDimensions.h_10),
-          //           OZTextWidget(title: 'Status: Awaiting agent response', style: AppTextStyle.themeBoldNormalTextStyle(fontSize : FontSize.sp_15)),
-          //             OZTextWidget(title: 'Test@gmail.com', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.black)),
-          //             VerticalSpacing(height: HeightDimensions.h_10),
-          //           ],
-          //         ),
-          //       );
-          //     })),
-          //     VerticalSpacing(height: HeightDimensions.h_10),
-          //     OzTextButton(title: "Raise Payroll Query",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_22,onTap: ()=> Get.toNamed(AppRoutes.createTicket),),
-          //     VerticalSpacing(height: HeightDimensions.h_10),
-          //   ],
-          // ),
+          child: Column(
+            children: [
+              VerticalSpacing(height: HeightDimensions.h_20),
+              OzTextField(prefixIcon: Image.asset(Images.search,scale: 3),label: 'Search',color: AppColors.borderColorLight),
+              Expanded(
+                  child: ListView.builder(
+                    itemCount: 3,
+                      itemBuilder: (c,i) {
+                return OzContainer(
+                  padding: EdgeInsets.symmetric(horizontal: WidthDimensions.w_10,vertical: HeightDimensions.h_10),
+                  margin: EdgeInsets.only(top: HeightDimensions.h_15),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: AppColors.borderColorLight,
+                    border: Border.all(
+                      color: AppColors.borderColor
+                    ),
+                    borderRadius: BorderRadius.circular(20)
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          OZTextWidget(title: 'Testing', style: AppTextStyle.themeBoldNormalTextStyle(
+                            fontSize: FontSize.sp_26
+                          )),
+                          OzContainer(
+                            padding: EdgeInsets.only(
+                                top: HeightDimensions.h_3,bottom: HeightDimensions.h_3,
+                                left: WidthDimensions.w_3,right: WidthDimensions.w_3),
+                            decoration: BoxDecoration(
+                              color: AppColors.appColor,
+                              borderRadius: BorderRadius.circular(6)
+                            ),
+                            child: Center(
+                              child: OZTextWidget(title: 'Tuesday 18 Jul 2023', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.white)),
+                            ),
+                          )
+                        ],
+                      ),
+                    OZTextWidget(title: 'Testing', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.black)),
+                    VerticalSpacing(height: HeightDimensions.h_10),
+                    OZTextWidget(title: 'Status: Awaiting agent response', style: AppTextStyle.themeBoldNormalTextStyle(fontSize : FontSize.sp_15)),
+                      OZTextWidget(title: 'Test@gmail.com', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.black)),
+                      VerticalSpacing(height: HeightDimensions.h_10),
+                    ],
+                  ),
+                );
+              })),
+              VerticalSpacing(height: HeightDimensions.h_10),
+              OzTextButton(title: "Raise Payroll Query",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_22,onTap: ()=> Get.toNamed(AppRoutes.createTicket),),
+              VerticalSpacing(height: HeightDimensions.h_10),
+            ],
+          ),
         ));
   }
 }

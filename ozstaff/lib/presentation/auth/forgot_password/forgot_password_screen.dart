@@ -23,6 +23,7 @@ class ForgotPassword extends StatelessWidget {
             padding:  EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
             child: OzContainer(
               width: double.infinity,
+              height: MediaQuery.of(context).size.height,
               child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,

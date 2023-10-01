@@ -8,4 +8,6 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String viewProfile = '/viewProfile';
   static const String createTicket = '/createTicket';
+  static const String jobDetail = '/jobDetail';
+  static const String shiftDetail = '/shiftDetail';
 }

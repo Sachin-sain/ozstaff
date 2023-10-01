@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/dimensions.dart';
+import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
+import 'package:ozstaff/widgets/oz_textFormField.dart';
+import 'package:ozstaff/widgets/oz_text_button.dart';
+import 'package:ozstaff/widgets/spacing.dart';
 
 class CreateTicket extends StatelessWidget {
   const CreateTicket({super.key});
@@ -12,6 +17,10 @@ class CreateTicket extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  OZScaffold(
+      bottomNavigationBar: Padding(
+        padding:  EdgeInsets.symmetric(horizontal: WidthDimensions.w_15,vertical: HeightDimensions.h_15),
+        child: OzTextButton(title: "Submit",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_22,onTap: ()=> const OzStaffDialog()),
+      ),
       bottom: false,
       safeArea: AppColors.white,
       appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_50), child: Stack(
@@ -29,6 +38,30 @@ class CreateTicket extends StatelessWidget {
               )),
         ],
       )),
-        body: Column());
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
+            child: Column(
+              children: [
+                VerticalSpacing(height: HeightDimensions.h_30),
+                OzTextField(label: 'Contact',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,),
+                VerticalSpacing(height: HeightDimensions.h_20),
+                OzTextField(label: 'Email',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12),
+                VerticalSpacing(height: HeightDimensions.h_20),
+                OzTextField(label: 'Date of Birth',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12),
+                VerticalSpacing(height: HeightDimensions.h_20),
+                OzTextField(label: 'Description',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,maxlines: 6,heightEnable: false),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: SizedBox(
+                    height: HeightDimensions.h_60,
+                    width: HeightDimensions.h_110,
+                    child: Image.asset(Images.attachFiles),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ));
   }
 }

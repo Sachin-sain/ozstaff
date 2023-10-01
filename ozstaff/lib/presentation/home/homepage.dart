@@ -33,7 +33,14 @@ class HomePage extends StatelessWidget {
               Row(
                 children: [
                   GestureDetector(
-                    // onTap: ()=> Get.toNamed(AppRoutes.profile),
+                    // onTap: ()=> showDialog(
+                    //   barrierDismissible: false,
+                    //   context: context,
+                    //   builder: (BuildContext context) {
+                    //     return const OzStaffDialog();
+                    //   },
+                    // ),
+                    onTap: ()=> Get.toNamed(AppRoutes.profile),
                     child: OzContainer(
                       height: HeightDimensions.h_50,
                       width: HeightDimensions.h_50,
@@ -54,7 +61,7 @@ class HomePage extends StatelessWidget {
                 ],
               ),
               GestureDetector(
-                // onTap: ()=> Get.toNamed(AppRoutes.notification),
+                onTap: ()=> Get.toNamed(AppRoutes.notification),
                 child: SizedBox(
                   height: HeightDimensions.h_20,
                   width: HeightDimensions.h_20,
@@ -100,6 +107,339 @@ class HomePage extends StatelessWidget {
               ],
             ),
           ),
+            VerticalSpacing(height: HeightDimensions.h_10),
+            OZTextWidget(title: 'Upcoming Shift', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14)),
+            Stack(
+              children: [
+                Positioned(
+                  bottom: HeightDimensions.h_5,
+                  right: -3,
+                  child: SizedBox(
+                    height: HeightDimensions.h_50,
+                    child: Image.asset(
+                        Images.directions),
+                  ),
+                ),
+                OzContainer(
+                  padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15,right: WidthDimensions.w_15),
+                  margin: EdgeInsets.only(top: HeightDimensions.h_8),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      color: AppColors.appColor.withOpacity(0.1),
+                      border: Border.all(color: AppColors.appColor,width: 0.3),
+                      borderRadius: BorderRadius.circular(20)
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              OZTextWidget(title: 'Mon, 19 Jul', style: AppTextStyle.themeBoldNormalTextStyle(
+                                fontSize: FontSize.sp_24,
+                              )),
+                              HorizontalSpacing(width: WidthDimensions.w_15),
+                              OzContainer(
+                                margin: EdgeInsets.only(top: HeightDimensions.h_5),
+                                padding: EdgeInsets.only(left: WidthDimensions.w_8,right: WidthDimensions.w_8,top: HeightDimensions.h_2,bottom: HeightDimensions.h_2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.appColor,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Center(
+                                  child: OZTextWidget(title: '9 hrs', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.white)),
+                                ),
+                              )
+                            ],
+                          ),
+                          const Icon(Icons.more_horiz),
+                        ],
+                      ),
+                      VerticalSpacing(height: HeightDimensions.h_10),
+                      Row(
+                        children: [
+                          SizedBox(
+                              height: HeightDimensions.h_15,
+                              width: HeightDimensions.h_15,
+                              child: Image.asset(Images.watch)),
+                          HorizontalSpacing(width: WidthDimensions.w_5),
+                          OZTextWidget(title: '09:00 AM to 06:00 PM', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
+                          HorizontalSpacing(width: WidthDimensions.w_10),
+                          OzContainer(
+                            height: HeightDimensions.h_10,
+                            width: 1,
+                            decoration: BoxDecoration(
+                                color: AppColors.black.withOpacity(0.3)
+                            ),
+                          ),
+                          HorizontalSpacing(width: WidthDimensions.w_10),
+                          SizedBox(
+                              height: HeightDimensions.h_15,
+                              width: HeightDimensions.h_15,
+                              child: Image.asset(Images.location)),
+                          HorizontalSpacing(width: WidthDimensions.w_5),
+                          OZTextWidget(title: 'Port Melbourne', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
+                        ],
+                      ),
+                      VerticalSpacing(height: HeightDimensions.h_15),
+                      OzContainer(
+                        decoration: BoxDecoration(
+                            color: AppColors.appColor,
+                            borderRadius: BorderRadius.circular(HeightDimensions.h_10)
+                        ),
+                        padding: EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10,left: WidthDimensions.w_25,right: WidthDimensions.w_25),
+                        child: OZTextWidget(title: 'Clock in', style: AppTextStyle.themeBoldNormalTextStyle(
+                            fontSize: FontSize.sp_12,
+                            color: AppColors.white
+                        ),),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            VerticalSpacing(height: HeightDimensions.h_10),
+            OZTextWidget(title: 'Ongoing Shift', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14)),
+            OzContainer(
+              padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15,right: WidthDimensions.w_15),
+              margin: EdgeInsets.only(top: HeightDimensions.h_8),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                  color: AppColors.appColor.withOpacity(0.1),
+                  border: Border.all(color: AppColors.appColor,width: 0.3),
+                  borderRadius: BorderRadius.circular(20)
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          OZTextWidget(title: 'Mon, 19 Jul', style: AppTextStyle.themeBoldNormalTextStyle(
+                            fontSize: FontSize.sp_24,
+                          )),
+                          HorizontalSpacing(width: WidthDimensions.w_15),
+                          OzContainer(
+                            margin: EdgeInsets.only(top: HeightDimensions.h_5),
+                            padding: EdgeInsets.only(left: WidthDimensions.w_8,right: WidthDimensions.w_8,top: HeightDimensions.h_2,bottom: HeightDimensions.h_2),
+                            decoration: BoxDecoration(
+                              color: AppColors.appColor,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Center(
+                              child: OZTextWidget(title: '9 hrs', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.white)),
+                            ),
+                          )
+                        ],
+                      ),
+                      const Icon(Icons.more_horiz),
+                    ],
+                  ),
+                  VerticalSpacing(height: HeightDimensions.h_10),
+                  Row(
+                    children: [
+                      SizedBox(
+                          height: HeightDimensions.h_15,
+                          width: HeightDimensions.h_15,
+                          child: Image.asset(Images.watch)),
+                      HorizontalSpacing(width: WidthDimensions.w_5),
+                      OZTextWidget(title: '09:00 AM to 06:00 PM', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
+                      HorizontalSpacing(width: WidthDimensions.w_10),
+                      OzContainer(
+                        height: HeightDimensions.h_10,
+                        width: 1,
+                        decoration: BoxDecoration(
+                            color: AppColors.black.withOpacity(0.3)
+                        ),
+                      ),
+                      HorizontalSpacing(width: WidthDimensions.w_10),
+                      SizedBox(
+                          height: HeightDimensions.h_15,
+                          width: HeightDimensions.h_15,
+                          child: Image.asset(Images.location)),
+                      HorizontalSpacing(width: WidthDimensions.w_5),
+                      OZTextWidget(title: 'Port Melbourne', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
+                    ],
+                  ),
+                  VerticalSpacing(height: HeightDimensions.h_18),
+                  SizedBox(
+                    height: HeightDimensions.h_20,
+                    child: Image.asset(Images.slider),
+                  ),
+                  VerticalSpacing(height: HeightDimensions.h_10),
+                  OzContainer(
+                    decoration: BoxDecoration(
+                      color: AppColors.appColor,
+                      borderRadius: BorderRadius.circular(HeightDimensions.h_10)
+                    ),
+                    padding: EdgeInsets.only(top: HeightDimensions.h_12,bottom: HeightDimensions.h_12,left: WidthDimensions.w_25,right: WidthDimensions.w_25),
+                    child: OZTextWidget(title: 'Clock Out', style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_12,
+                      color: AppColors.white
+                    ),),
+                  ),
+                ],
+              ),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_10),
+            OZTextWidget(title: 'Next Shift', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14)),
+            OzContainer(
+              padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15,right: WidthDimensions.w_15),
+              margin: EdgeInsets.only(top: HeightDimensions.h_8),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                  color: AppColors.borderColorLight,
+                  border: Border.all(color: AppColors.lightGrey),
+                  borderRadius: BorderRadius.circular(20)
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          OZTextWidget(title: 'Mon, 19 Jul', style: AppTextStyle.themeBoldNormalTextStyle(
+                            fontSize: FontSize.sp_24,
+                          )),
+                          HorizontalSpacing(width: WidthDimensions.w_10),
+                          OzContainer(
+                            margin: EdgeInsets.only(top: HeightDimensions.h_5),
+                            padding: EdgeInsets.only(left: WidthDimensions.w_8,right: WidthDimensions.w_8,top: HeightDimensions.h_2,bottom: HeightDimensions.h_2),
+                            decoration: BoxDecoration(
+                              color: AppColors.appColor,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Center(
+                              child: OZTextWidget(title: '9 hrs', style: AppTextStyle.normalTextStyle(FontSize.sp_13, AppColors.white)),
+                            ),
+                          )
+                        ],
+                      ),
+                      const Icon(Icons.more_horiz),
+                    ],
+                  ),
+                  VerticalSpacing(height: HeightDimensions.h_10),
+                  Row(
+                    children: [
+                      SizedBox(
+                          height: HeightDimensions.h_15,
+                          width: HeightDimensions.h_15,
+                          child: Image.asset(Images.watch)),
+                      HorizontalSpacing(width: WidthDimensions.w_5),
+                      OZTextWidget(title: '09:00 AM to 06:00 PM', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
+                      HorizontalSpacing(width: WidthDimensions.w_10),
+                      OzContainer(
+                        height: HeightDimensions.h_10,
+                        width: 1,
+                        decoration: BoxDecoration(
+                            color: AppColors.black.withOpacity(0.3)
+                        ),
+                      ),
+                      HorizontalSpacing(width: WidthDimensions.w_10),
+                      SizedBox(
+                          height: HeightDimensions.h_15,
+                          width: HeightDimensions.h_15,
+                          child: Image.asset(Images.location)),
+                      HorizontalSpacing(width: WidthDimensions.w_5),
+                      OZTextWidget(title: 'Port Melbourne', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.black)),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_10),
+            OzContainer(
+              padding: EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15,top: HeightDimensions.h_15,bottom: HeightDimensions.h_15),
+              decoration: BoxDecoration(
+                  color: AppColors.pinkLight,
+                  border: Border.all(
+                    color: AppColors.red,
+                    width: 0.3
+                  ),
+                  borderRadius: BorderRadius.circular(15)
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      SizedBox(
+                        height: HeightDimensions.h_20,
+                        width: HeightDimensions.h_20,
+                        child: Image.asset(Images.redBell),
+                      ),
+                      HorizontalSpacing(width: WidthDimensions.w_5),
+                      OZTextWidget(title: 'You have shift in 1 hours ', style: AppTextStyle.normalLightTextStyle(FontSize.sp_12,AppColors.black)),
+                    ],
+                  ),
+                  OzContainer(
+                    padding: EdgeInsets.zero,
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: AppColors.red,width: 0.5)
+                      )
+                    ),
+                      child: OZTextWidget(title: 'Check-Start', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.red))),
+                ],
+              ),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_12),
+            OzContainer(
+              padding: EdgeInsets.only(left: WidthDimensions.w_10,right: WidthDimensions.w_15,top: HeightDimensions.h_10,bottom: HeightDimensions.h_10),
+              decoration: BoxDecoration(
+                  color: AppColors.appColor,
+                  borderRadius: BorderRadius.circular(HeightDimensions.h_12)
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Stack(
+                        children: [
+                          Positioned(
+                            top: HeightDimensions.h_15,
+                            left: WidthDimensions.w_15,
+                            child: SizedBox(
+                              height: HeightDimensions.h_45,
+                              width: HeightDimensions.h_50,
+                              child: Image.asset(Images.vector),
+                            ),
+                          ),
+                          SizedBox(
+                            height: HeightDimensions.h_60,
+                            width: HeightDimensions.h_60,
+                            child: Image.asset(Images.speaker),
+                          ),
+                        ],
+                      ),
+                      HorizontalSpacing(width: WidthDimensions.w_10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          OZTextWidget(title: 'Messages', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_16, color: AppColors.white)),
+                          OZTextWidget(title: 'Your Shift is ready for 7-4 PM', style: AppTextStyle.normalLightTextStyle(FontSize.sp_10,AppColors.white)),
+                        ],
+                      ),
+                    ],
+                  ),
+                  OzContainer(
+                    height: HeightDimensions.h_33,
+                    width: HeightDimensions.h_33,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.appColorLight
+                    ),
+                    child: Icon(Icons.arrow_forward_ios_outlined,color: AppColors.white,size: HeightDimensions.h_12,),
+                  )
+                ],
+              ),
+            ),
           VerticalSpacing(height: HeightDimensions.h_15),
           OzContainer(
             padding: EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15,top: HeightDimensions.h_15,bottom: HeightDimensions.h_15),

@@ -105,7 +105,7 @@ class _LoginState extends State<Login> {
                                                     children: [
                                                       HorizontalSpacing(width: WidthDimensions.w_5),
                                                       OzContainer(
-                                                        padding: const EdgeInsets.all(5),
+                                                        padding:  EdgeInsets.all(HeightDimensions.h_5),
                                                         height: HeightDimensions.h_30,
                                                           width: HeightDimensions.h_30,
                                                           decoration: const BoxDecoration(
@@ -142,7 +142,7 @@ class _LoginState extends State<Login> {
                                                     children: [
                                                       HorizontalSpacing(width: WidthDimensions.w_5),
                                                       OzContainer(
-                                                          padding: const EdgeInsets.all(5),
+                                                          padding:  EdgeInsets.all(HeightDimensions.h_5),
                                                           height: HeightDimensions.h_30,
                                                           width: HeightDimensions.h_30,
                                                           decoration: const BoxDecoration(

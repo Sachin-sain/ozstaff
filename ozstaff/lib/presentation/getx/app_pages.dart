@@ -5,9 +5,11 @@ import 'package:ozstaff/presentation/auth/login/login.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
 import 'package:ozstaff/presentation/auth/otp/otp_screen.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
+import 'package:ozstaff/presentation/job_detail/job_detail.dart';
 import 'package:ozstaff/presentation/notification/notification.dart';
 import 'package:ozstaff/presentation/profile/profile.dart';
 import 'package:ozstaff/presentation/profile/view_profile.dart';
+import 'package:ozstaff/presentation/shift/shift_detail.dart';
 import 'package:ozstaff/presentation/ticket/create_ticket.dart';
 import 'package:ozstaff/widgets/onboarding_screen.dart';
 
@@ -80,5 +82,20 @@ class AppPages {
       name: AppRoutes.createTicket,
       page: () =>  const CreateTicket(),
     ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.jobDetail,
+      page: () =>  const JobDetails(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.shiftDetail,
+      page: () =>  const ShiftDetail(),
+    ),
+
   ];
 }

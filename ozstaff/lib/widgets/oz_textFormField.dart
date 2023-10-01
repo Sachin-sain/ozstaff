@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
+import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
-
 import '../constants/appcolors.dart';
 
 class OzTextField extends StatelessWidget {
@@ -9,33 +9,81 @@ class OzTextField extends StatelessWidget {
   final Widget? prefixIcon;
   final TextEditingController? controller;
   final Color? color;
+  final double? height;
+  final double? borderRadius;
   final Color? borderColor;
-  const OzTextField({super.key, this.label,this.prefixIcon,this.controller,this.color, this.borderColor});
+  final int? maxlines;
+  final bool heightEnable;
+  final String? hintText;
+
+  const OzTextField({
+    super.key,
+    this.height,
+    this.maxlines,
+    this.label,
+    this.prefixIcon,
+    this.controller,
+    this.color,
+    this.borderColor,
+    this.heightEnable = true,
+    this.borderRadius,
+    this.hintText});
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
+    return heightEnable ? SizedBox(
+      height: HeightDimensions.h_50,
+      child: TextFormField(
+        maxLines: maxlines ?? 1,
+        style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
+        cursorColor: AppColors.appColor,
+        controller: controller,
+        decoration:  InputDecoration(
+          prefixIcon: prefixIcon ?? null,
+            filled: true,
+            fillColor: color ?? AppColors.scaffold,
+            enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
+                borderSide:  BorderSide(
+                  color: borderColor ?? const Color(0xFFD8D8D8),
+                )),
+            focusedBorder:  OutlineInputBorder(
+                borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
+                borderSide:  BorderSide(
+                  color: borderColor ?? const Color(0xFFD8D8D8),
+                )),
+            border: const OutlineInputBorder(
+                borderSide: BorderSide.none
+            ),
+            labelText: label ?? '',
+            hintText: hintText ?? '',
+            floatingLabelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
+            labelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
+      ),
+    ): TextFormField(
+      maxLines: maxlines ?? 1,
       style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
       cursorColor: AppColors.appColor,
       controller: controller,
       decoration:  InputDecoration(
-        prefixIcon: prefixIcon ?? null,
+          prefixIcon: prefixIcon ?? null,
           filled: true,
           fillColor: color ?? AppColors.scaffold,
           enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
               borderSide:  BorderSide(
-                color: borderColor ?? Color(0xFFD8D8D8),
+                color: borderColor ?? const Color(0xFFD8D8D8),
               )),
           focusedBorder:  OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
               borderSide:  BorderSide(
-                color: borderColor ?? Color(0xFFD8D8D8),
+                color: borderColor ?? const Color(0xFFD8D8D8),
               )),
           border: const OutlineInputBorder(
               borderSide: BorderSide.none
           ),
           labelText: label ?? 'label',
+          alignLabelWithHint: true,
           floatingLabelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
           labelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
     );

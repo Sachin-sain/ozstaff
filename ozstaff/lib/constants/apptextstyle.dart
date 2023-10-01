@@ -12,6 +12,14 @@ class AppTextStyle {
     );
   }
 
+  static TextStyle normalLightTextStyle(double fontSize, Color textColor) {
+    return GoogleFonts.poppins(
+        fontSize: fontSize,
+        color: textColor,
+        fontWeight: FontWeight.w300
+    );
+  }
+
   static TextStyle themeBoldTextStyle({double? fontSize ,Color? color}) {
     return GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,

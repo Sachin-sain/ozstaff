@@ -6,6 +6,7 @@ import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
+import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_textFormField.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
@@ -22,53 +23,61 @@ class Chat extends StatelessWidget {
       ChatMessage(messageContent: "ehhhh, doing OK.", messageType: "receiver"),
       ChatMessage(messageContent: "Is there any thing wrong?", messageType: "sender"),
     ];
-    return Scaffold(
+    return OZScaffold(
+      bottomNavigationBar: Padding(
+        padding:  EdgeInsets.only(left: WidthDimensions.w_20,right: WidthDimensions.w_20),
+        child: OzContainer(
+          padding: EdgeInsets.only(bottom: HeightDimensions.h_10,top: HeightDimensions.h_8),
+          decoration: const BoxDecoration(color: AppColors.scaffold),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                  child: OzTextField(color: AppColors.borderColor.withOpacity(0.6),borderColor: AppColors.transParent,hintText: 'Message.....',)),
+              HorizontalSpacing(width: WidthDimensions.w_15),
+              OzContainer(
+                padding:  EdgeInsets.all(HeightDimensions.h_10),
+                height: HeightDimensions.h_40,
+                width: HeightDimensions.h_40,
+                decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.appColor
+                ),
+                child: Image.asset(Images.chatIcon),
+              )
+            ],
+          ),
+        ),
+      ),
         appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_50), child: const OzAppBar(title: 'Chat')),
         body: Padding(
           padding: EdgeInsets.only(left: WidthDimensions.w_20,right: WidthDimensions.w_20),
-          child: Column(
-            children: <Widget>[
-              ListView.builder(
-                itemCount: messages.length,
-                shrinkWrap: true,
-                padding:  EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10),
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index){
-                  return OzContainer(
-                    padding:  EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10),
-                    child: Align(
-                      alignment: (messages[index].messageType == "receiver"?Alignment.topLeft:Alignment.topRight),
-                      child: OzContainer(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          color: (messages[index].messageType  == "receiver"? AppColors.borderColor.withOpacity(0.6) : AppColors.appColor),
+          child: SingleChildScrollView(
+            child: Column(
+              children: <Widget>[
+                ListView.builder(
+                  itemCount: messages.length,
+                  shrinkWrap: true,
+                  padding:  EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10),
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index){
+                    return OzContainer(
+                      padding:  EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10),
+                      child: Align(
+                        alignment: (messages[index].messageType == "receiver"?Alignment.topLeft:Alignment.topRight),
+                        child: OzContainer(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: (messages[index].messageType  == "receiver"? AppColors.borderColor.withOpacity(0.6) : AppColors.appColor),
+                          ),
+                          padding: const EdgeInsets.all(16),
+                          child: OZTextWidget(title: messages[index].messageContent, style: AppTextStyle.normalTextStyle(FontSize.sp_15, messages[index].messageType  == "receiver"? AppColors.black: AppColors.white),),
                         ),
-                        padding: const EdgeInsets.all(16),
-                        child: OZTextWidget(title: messages[index].messageContent, style: AppTextStyle.normalTextStyle(FontSize.sp_15, messages[index].messageType  == "receiver"? AppColors.black: AppColors.white),),
                       ),
-                    ),
-                  );
-                },
-              ),
-              VerticalSpacing(height: HeightDimensions.h_130),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: OzTextField(color: AppColors.borderColor.withOpacity(0.6),borderColor: AppColors.transParent,label: 'Message....',)),
-                  HorizontalSpacing(width: WidthDimensions.w_15),
-                  OzContainer(
-                    padding: const EdgeInsets.all(15),
-                    height: HeightDimensions.h_40,
-                    width: HeightDimensions.h_40,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.appColor
-                    ),
-                    child: Image.asset(Images.chatIcon),
-                  )
-                ],
-              ),
-            ],
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
     );
