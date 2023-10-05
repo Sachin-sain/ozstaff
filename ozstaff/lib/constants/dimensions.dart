@@ -135,6 +135,7 @@ class WidthDimensions{
   static final w_300 = 300.0.w;
   static final w_320 = 320.0.w;
   static final w_270 = 270.0.w;
+  static final w_250 = 250.0.w;
   static final w_290 = 290.0.w;
   static final w_200 = 200.0.w;
   static final w_220 = 220.0.w;

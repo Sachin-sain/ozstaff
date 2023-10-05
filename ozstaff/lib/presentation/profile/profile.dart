@@ -6,6 +6,7 @@ import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
@@ -176,7 +177,17 @@ class Profile extends StatelessWidget {
                 child: OZTextWidget(title: 'Help Desk', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_15)),
               ),
               const Spacer(),
-              OzTextButton(title: "Logout",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,borderRadius: BorderRadius.circular(15),),
+              OzTextButton(onTap: () {
+                showDialog(context: context, builder: (context) {
+                  return const OzStaffDialog(
+                    title: 'Are you sure you want to logout ?',
+                    fontSize: FontSize.sp_20,
+                    doubleEnable: true,
+                    cancel: 'Cancel',
+                    logout: 'Logout',
+                  );
+                });
+              },title: "Logout",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,borderRadius: BorderRadius.circular(15),),
               VerticalSpacing(height: HeightDimensions.h_8)
             ],
           ),

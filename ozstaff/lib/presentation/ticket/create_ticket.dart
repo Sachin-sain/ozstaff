@@ -19,7 +19,7 @@ class CreateTicket extends StatelessWidget {
     return  OZScaffold(
       bottomNavigationBar: Padding(
         padding:  EdgeInsets.symmetric(horizontal: WidthDimensions.w_15,vertical: HeightDimensions.h_15),
-        child: OzTextButton(title: "Submit",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_22,onTap: ()=> const OzStaffDialog()),
+        child: OzTextButton(title: "Submit",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_22,onTap: ()=> Get.back()),
       ),
       bottom: false,
       safeArea: AppColors.white,

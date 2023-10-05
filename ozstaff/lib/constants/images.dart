@@ -51,4 +51,5 @@ class Images{
   static const String redBell = 'assets/images/red_bell.png';
   static const String slider = 'assets/images/slider_image.png';
   static const String directions = 'assets/images/directions_image.png';
+  static const String splashBottom = 'assets/images/splash_bottom.png';
 }

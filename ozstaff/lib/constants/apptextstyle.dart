@@ -37,6 +37,16 @@ class AppTextStyle {
 
 
   }
+
+  static TextStyle themeBoldSixTextStyle({double? fontSize ,Color? color}) {
+    return  GoogleFonts.poppins(
+        fontSize: fontSize ?? FontSize.sp_24,
+        color: color ?? Colors.black,
+        fontWeight: FontWeight.w600
+    );
+
+
+  }
   static buttonTextStyle({Color? color}) =>  GoogleFonts.poppins(
       fontSize: FontSize.sp_16,
       color: color ?? AppColors.white,

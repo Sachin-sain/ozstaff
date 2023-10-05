@@ -109,7 +109,7 @@ class ShiftDetail extends StatelessWidget {
                      OZTextWidget(title: 'to cancel shift', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight)),
                    ],
                  ),
-                  VerticalSpacing(height: HeightDimensions.h_40),
+                  Spacer(),
                   Padding(
                     padding:  EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
                     child: Row(
@@ -120,7 +120,6 @@ class ShiftDetail extends StatelessWidget {
                       ],
                     ),
                   ),
-                  VerticalSpacing(height: HeightDimensions.h_30),
                 ],
               ),
             ),

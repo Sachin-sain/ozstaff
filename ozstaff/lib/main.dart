@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
           initialBinding: InitialBinding(),
           debugShowCheckedModeBanner: false,
           title: "OZSTAFF",
-          initialRoute: AppRoutes.onBoarding,
+          initialRoute: AppRoutes.splash,
           getPages: AppPages.list,
         );
       },

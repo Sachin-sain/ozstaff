@@ -10,6 +10,7 @@ import 'package:ozstaff/presentation/notification/notification.dart';
 import 'package:ozstaff/presentation/profile/profile.dart';
 import 'package:ozstaff/presentation/profile/view_profile.dart';
 import 'package:ozstaff/presentation/shift/shift_detail.dart';
+import 'package:ozstaff/presentation/splash/splash_screen.dart';
 import 'package:ozstaff/presentation/ticket/create_ticket.dart';
 import 'package:ozstaff/widgets/onboarding_screen.dart';
 
@@ -95,6 +96,13 @@ class AppPages {
       transition: transition,
       name: AppRoutes.shiftDetail,
       page: () =>  const ShiftDetail(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.splash,
+      page: () =>  const SplashScreen(),
     ),
 
   ];

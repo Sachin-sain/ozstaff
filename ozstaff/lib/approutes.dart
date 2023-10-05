@@ -10,4 +10,5 @@ class AppRoutes {
   static const String createTicket = '/createTicket';
   static const String jobDetail = '/jobDetail';
   static const String shiftDetail = '/shiftDetail';
+  static const String splash = '/splash';
 }

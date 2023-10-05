@@ -15,6 +15,7 @@ class OZScaffold extends StatelessWidget {
   final bool isLoading;
   final Widget? floatingActionButton;
   final bool bottom;
+  final bool top;
   final Color? safeArea;
 
   const OZScaffold(
@@ -31,6 +32,7 @@ class OZScaffold extends StatelessWidget {
         this.isLoading = false,
         this.floatingActionButton,
         this.bottom = true,
+        this.top = true,
         this.safeArea})
       : super(key: key);
 
@@ -39,6 +41,7 @@ class OZScaffold extends StatelessWidget {
     return  Container(
       color: safeArea ?? AppColors.scaffold,
       child: SafeArea(
+        top: top,
         bottom: bottom,
         child: Scaffold(
             endDrawerEnableOpenDragGesture: false,

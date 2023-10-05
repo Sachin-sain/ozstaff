@@ -16,4 +16,5 @@ class AppColors{
   static const blackLight = Color(0xff333333);
   static const pinkLight = Color(0xffFFD4D4);
   static const red = Color(0xffFF2C2C);
+  static const splashColor = Color(0xff23BB38);
 }

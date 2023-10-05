@@ -4,12 +4,28 @@ import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
 class OzStaffDialog extends StatelessWidget {
-  const OzStaffDialog({super.key});
+  final String title;
+  final double? fontSize;
+  final String ? buttonTitle;
+  final bool doubleEnable;
+  final String? logout;
+  final String? cancel;
+
+  const OzStaffDialog({
+    super.key,
+    required this.title,
+    this.fontSize,
+    this.buttonTitle,
+    this.doubleEnable = false,
+    this.logout,
+    this.cancel
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,16 +53,194 @@ class OzStaffDialog extends StatelessWidget {
            Flexible(
              child: Padding(
                padding: EdgeInsets.only(right: WidthDimensions.w_15),
-               child: OZTextWidget(textAlign: TextAlign.center,textOverflow: TextOverflow.visible,title: 'You have been assigned to new roster, please click on view to\ncheck', style: AppTextStyle.themeBoldNormalTextStyle(
-                 fontSize: FontSize.sp_14
+               child: OZTextWidget(textAlign: TextAlign.center,textOverflow: TextOverflow.visible,title: title, style: AppTextStyle.themeBoldNormalTextStyle(
+                 fontSize: fontSize ?? FontSize.sp_14
                )),
              ),
            ),
             VerticalSpacing(height: HeightDimensions.h_25),
-             Padding(
+            doubleEnable ? Padding(
+                    padding: EdgeInsets.only(
+                        left: WidthDimensions.w_15,
+                        right: WidthDimensions.w_15),
+                    child: Row(
+                      children: [
+                        Expanded(
+                            child: OzTextButton(
+                                height: HeightDimensions.h_45,
+                                padding: EdgeInsets.zero,
+                                title: logout ?? "Yes",
+                                margin: EdgeInsets.zero,
+                                buttonColor: AppColors.appColor,
+                                fontSize: FontSize.sp_15,
+                                onTap: () {})),
+                        HorizontalSpacing(width: WidthDimensions.w_10),
+                        Expanded(
+                            child: OzTextButton(
+                                height: HeightDimensions.h_45,
+                                borderColor:
+                                    AppColors.appColor.withOpacity(0.3),
+                                textColor: AppColors.appColor,
+                                title: cancel ?? "No",
+                                margin: EdgeInsets.zero,
+                                buttonColor:
+                                    AppColors.appColor.withOpacity(0.1),
+                                fontSize: FontSize.sp_15,
+                                onTap: () {})),
+                      ],
+                    ),
+                  )
+                :  Padding(
                padding: EdgeInsets.only(right: WidthDimensions.w_15),
-               child: OzTextButton(title: 'view',margin: EdgeInsets.zero,buttonColor: AppColors.appColor,height: HeightDimensions.h_45),
-             )
+               child: OzTextButton(title: buttonTitle ?? 'view',margin: EdgeInsets.zero,buttonColor: AppColors.appColor,height: HeightDimensions.h_45),
+             ),
+            VerticalSpacing(height: HeightDimensions.h_15),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+class OzStaffCheckDialog extends StatelessWidget {
+  const OzStaffCheckDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      shape:  RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(HeightDimensions.h_15))),
+      contentPadding:  EdgeInsets.only(top: HeightDimensions.h_10,left: WidthDimensions.w_20,right: WidthDimensions.w_10,bottom: HeightDimensions.h_10),
+      content: SizedBox(
+        width: WidthDimensions.w_300,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+           Row(
+             mainAxisAlignment: MainAxisAlignment.end,
+             children: [
+               OZTextWidget(title: 'Select Reason', style: AppTextStyle.themeBoldSixTextStyle(fontSize: FontSize.sp_20)),
+               HorizontalSpacing(width: WidthDimensions.w_20),
+               GestureDetector(
+                 onTap: ()=> Navigator.of(context).pop(),
+                 child: Align(
+                   alignment: Alignment.topRight,
+                   child: SizedBox(
+                     height: HeightDimensions.h_40,
+                     width: HeightDimensions.h_50,
+                     child: Image.asset(Images.closeIcon),
+                   ),
+                 ),
+               ),
+             ],
+           ),
+            VerticalSpacing(height: HeightDimensions.h_10),
+            OzContainer(
+              padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_10),
+              decoration:  BoxDecoration(
+                borderRadius: BorderRadius.circular(HeightDimensions.h_8),
+                color: AppColors.lightColor
+              ),
+              child: Row(
+                children: [
+                  OzContainer(
+                    height: HeightDimensions.h_15,
+                    width: HeightDimensions.h_15,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(HeightDimensions.h_5),
+                      border: Border.all(color: AppColors.appColor),
+                      color: AppColors.appColorLight.withOpacity(0.3)
+                    ),
+                  ),
+                  HorizontalSpacing(width: WidthDimensions.w_10),
+                  OZTextWidget(title: 'Personal Reason', style: AppTextStyle.themeBoldNormalTextStyle(
+                    fontSize: FontSize.sp_12
+                  ))
+                ],
+              ),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_8),
+            OzContainer(
+              padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_10),
+              decoration:  BoxDecoration(
+                  borderRadius: BorderRadius.circular(HeightDimensions.h_8),
+                  color: AppColors.lightColor
+              ),
+              child: Row(
+                children: [
+                  OzContainer(
+                    height: HeightDimensions.h_15,
+                    width: HeightDimensions.h_15,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(HeightDimensions.h_5),
+                        border: Border.all(color: AppColors.appColor),
+                        color: AppColors.appColorLight.withOpacity(0.3)
+                    ),
+                  ),
+                  HorizontalSpacing(width: WidthDimensions.w_10),
+                  OZTextWidget(title: 'Not Well', style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_12
+                  ))
+                ],
+              ),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_8),
+            OzContainer(
+              padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_10),
+              decoration:  BoxDecoration(
+                  borderRadius: BorderRadius.circular(HeightDimensions.h_8),
+                  color: AppColors.lightColor
+              ),
+              child: Row(
+                children: [
+                  OzContainer(
+                    height: HeightDimensions.h_15,
+                    width: HeightDimensions.h_15,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(HeightDimensions.h_5),
+                        border: Border.all(color: AppColors.appColor),
+                        color: AppColors.appColorLight.withOpacity(0.3)
+                    ),
+                  ),
+                  HorizontalSpacing(width: WidthDimensions.w_10),
+                  OZTextWidget(title: 'Other', style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_12
+                  ))
+                ],
+              ),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_8),
+            OzContainer(
+              padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_10),
+              decoration:  BoxDecoration(
+                  borderRadius: BorderRadius.circular(HeightDimensions.h_8),
+                  color: AppColors.lightColor
+              ),
+              child: Row(
+                children: [
+                  OzContainer(
+                    height: HeightDimensions.h_15,
+                    width: HeightDimensions.h_15,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(HeightDimensions.h_5),
+                        border: Border.all(color: AppColors.appColor),
+                        color: AppColors.appColorLight.withOpacity(0.3)
+                    ),
+                  ),
+                  HorizontalSpacing(width: WidthDimensions.w_10),
+                  OZTextWidget(title: 'Working elsewhere', style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_12
+                  ))
+                ],
+              ),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_20),
+            Padding(
+              padding: EdgeInsets.only(right: WidthDimensions.w_15),
+              child: OzTextButton(title: 'Submit',margin: EdgeInsets.zero,buttonColor: AppColors.appColor,height: HeightDimensions.h_45),
+            ),
+            VerticalSpacing(height: HeightDimensions.h_10)
           ],
         ),
       ),
