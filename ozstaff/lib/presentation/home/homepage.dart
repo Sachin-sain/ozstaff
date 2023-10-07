@@ -114,7 +114,7 @@ class HomePage extends StatelessWidget {
             ),
           ),
             VerticalSpacing(height: HeightDimensions.h_10),
-            OZTextWidget(title: 'Upcoming Shift', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14)),
+            OZTextWidget(title: 'Upcoming Shift', style: AppTextStyle.themeBoldSixTextStyle(fontSize: FontSize.sp_14)),
             Stack(
               children: [
                 Positioned(
@@ -205,8 +205,8 @@ class HomePage extends StatelessWidget {
                 ),
               ],
             ),
-            VerticalSpacing(height: HeightDimensions.h_10),
-            OZTextWidget(title: 'Ongoing Shift', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14)),
+            VerticalSpacing(height: HeightDimensions.h_20),
+            OZTextWidget(title: 'Ongoing Shift', style: AppTextStyle.themeBoldSixTextStyle(fontSize: FontSize.sp_14)),
             OzContainer(
               padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15,right: WidthDimensions.w_15),
               margin: EdgeInsets.only(top: HeightDimensions.h_8),
@@ -290,8 +290,8 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
-            VerticalSpacing(height: HeightDimensions.h_10),
-            OZTextWidget(title: 'Next Shift', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14)),
+            VerticalSpacing(height: HeightDimensions.h_20),
+            OZTextWidget(title: 'Next Shift', style: AppTextStyle.themeBoldSixTextStyle(fontSize: FontSize.sp_14)),
             OzContainer(
               padding: EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15,right: WidthDimensions.w_15),
               margin: EdgeInsets.only(top: HeightDimensions.h_8),

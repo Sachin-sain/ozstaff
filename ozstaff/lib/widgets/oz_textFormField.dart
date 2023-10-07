@@ -14,6 +14,7 @@ class OzTextField extends StatelessWidget {
   final Color? borderColor;
   final int? maxlines;
   final bool heightEnable;
+  final bool boldStyle;
   final String? hintText;
 
   const OzTextField({
@@ -26,6 +27,7 @@ class OzTextField extends StatelessWidget {
     this.color,
     this.borderColor,
     this.heightEnable = true,
+    this.boldStyle = false,
     this.borderRadius,
     this.hintText});
 
@@ -57,8 +59,92 @@ class OzTextField extends StatelessWidget {
             ),
             labelText: label ?? '',
             hintText: hintText ?? '',
-            floatingLabelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
+            floatingLabelStyle:  boldStyle ? AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_18, color: Colors.black) : AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
             labelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
+      ),
+    ): TextFormField(
+      maxLines: maxlines ?? 1,
+      style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
+      cursorColor: AppColors.appColor,
+      controller: controller,
+      decoration:  InputDecoration(
+          prefixIcon: prefixIcon ?? null,
+          filled: true,
+          fillColor: color ?? AppColors.scaffold,
+          enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
+              borderSide:  BorderSide(
+                color: borderColor ?? const Color(0xFFD8D8D8),
+              )),
+          focusedBorder:  OutlineInputBorder(
+              borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
+              borderSide:  BorderSide(
+                color: borderColor ?? const Color(0xFFD8D8D8),
+              )),
+          border: const OutlineInputBorder(
+              borderSide: BorderSide.none
+          ),
+          labelText: label ?? 'label',
+          alignLabelWithHint: true,
+          floatingLabelStyle:  boldStyle ? AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_18, color: Colors.black) :AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
+          labelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
+    );
+  }
+}
+
+class OzTextLabelField extends StatelessWidget {
+  final String? label;
+  final Widget? prefixIcon;
+  final TextEditingController? controller;
+  final Color? color;
+  final double? height;
+  final double? borderRadius;
+  final Color? borderColor;
+  final int? maxlines;
+  final bool heightEnable;
+  final String? hintText;
+
+  const OzTextLabelField({
+    super.key,
+    this.height,
+    this.maxlines,
+    this.label,
+    this.prefixIcon,
+    this.controller,
+    this.color,
+    this.borderColor,
+    this.heightEnable = true,
+    this.borderRadius,
+    this.hintText});
+
+  @override
+  Widget build(BuildContext context) {
+    return heightEnable ? SizedBox(
+      height: HeightDimensions.h_50,
+      child: TextFormField(
+        maxLines: maxlines ?? 1,
+        style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
+        cursorColor: AppColors.appColor,
+        controller: controller,
+        decoration:  InputDecoration(
+            prefixIcon: prefixIcon ?? null,
+            filled: true,
+            fillColor: color ?? AppColors.scaffold,
+            enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
+                borderSide:  BorderSide(
+                  color: borderColor ?? const Color(0xFFD8D8D8),
+                )),
+            focusedBorder:  OutlineInputBorder(
+                borderRadius: BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
+                borderSide:  BorderSide(
+                  color: borderColor ?? const Color(0xFFD8D8D8),
+                )),
+            border: const OutlineInputBorder(
+                borderSide: BorderSide.none
+            ),
+            hintText: hintText ?? '',
+            ),
       ),
     ): TextFormField(
       maxLines: maxlines ?? 1,

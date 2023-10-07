@@ -83,7 +83,7 @@ class ForgotPassword extends StatelessWidget {
                                 ,
                               )),
                               VerticalSpacing(height: HeightDimensions.h_25),
-                               const OzTextField(label: "Email"),
+                              OzTextField(label: "Email",prefixIcon: Image.asset(Images.emailIcon,scale: 2.5)),
                                VerticalSpacing(height: HeightDimensions.h_30),
                                const OzTextButton(title: 'Submit',margin: EdgeInsets.zero,)
                             ]

@@ -169,9 +169,9 @@ class _LoginState extends State<Login> {
                                   VerticalSpacing(height: HeightDimensions.h_15),
                                   controller.email ? Column(
                                     children: [
-                                      const OzTextField(label: "Email"),
+                                       OzTextField(label: "Email",prefixIcon: Image.asset(Images.emailIcon,scale: 2.5)),
                                       VerticalSpacing(height: HeightDimensions.h_20),
-                                      const OzTextField(label: "Password"),
+                                       OzTextField(label: "Password",prefixIcon: Image.asset(Images.password,scale: 2.5)),
                                       VerticalSpacing(height: HeightDimensions.h_15),
                                       Padding(
                                         padding: const EdgeInsets.only(left: 5.0,),
@@ -207,7 +207,7 @@ class _LoginState extends State<Login> {
                                     ],
                                   ) :  Column(
                                     children: [
-                                      const OzTextField(label: "Phone"),
+                                       OzTextField(label: "Phone",prefixIcon: Image.asset(Images.phoneIcon,scale: 2.5)),
                                       VerticalSpacing(height: HeightDimensions.h_25),
                                        OzTextButton(title: 'Send OTP',margin: EdgeInsets.zero,onTap: ()=> Get.toNamed(AppRoutes.otp)),
                                     ],

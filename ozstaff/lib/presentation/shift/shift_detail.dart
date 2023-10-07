@@ -62,7 +62,7 @@ class ShiftDetail extends StatelessWidget {
                     ],
                   ),
                   VerticalSpacing(height: HeightDimensions.h_15),
-                  OZTextWidget(title: 'Time to Gear Up! We’ve got the deets on your\nupcoming shift.', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13,AppColors.blackLight)),
+                  OZTextWidget(title: 'Time to Gear Up! We’ve got the dates on your\nupcoming shift.', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13,AppColors.blackLight)),
                   VerticalSpacing(height: HeightDimensions.h_15),
                   OzContainer(
                     padding: EdgeInsets.only(left: WidthDimensions.w_20,top: HeightDimensions.h_15,bottom: HeightDimensions.h_15),
@@ -81,7 +81,7 @@ class ShiftDetail extends StatelessWidget {
                         VerticalSpacing(height: HeightDimensions.h_10),
                         buildRow('Department :','Production'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Shift :','09:00 AM to 06:PM'),
+                        buildRow('Shift :','09:00 AM to 06:00 PM'),
                         VerticalSpacing(height: HeightDimensions.h_10),
                         buildRow('Duration : ','2 Weeks'),
                         VerticalSpacing(height: HeightDimensions.h_10),
@@ -109,7 +109,7 @@ class ShiftDetail extends StatelessWidget {
                      OZTextWidget(title: 'to cancel shift', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight)),
                    ],
                  ),
-                  Spacer(),
+                  const Spacer(),
                   Padding(
                     padding:  EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
                     child: Row(
@@ -144,7 +144,7 @@ class ShiftDetail extends StatelessWidget {
               style: AppTextStyle.themeBoldNormalTextStyle(
                   fontSize: FontSize.sp_13, color: AppColors.black)),
         ),
-        HorizontalSpacing(width: WidthDimensions.w_50)
+        HorizontalSpacing(width: WidthDimensions.w_40)
         
       ],
     );

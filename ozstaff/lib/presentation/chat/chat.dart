@@ -32,7 +32,7 @@ class Chat extends StatelessWidget {
           child: Row(
             children: <Widget>[
               Expanded(
-                  child: OzTextField(color: AppColors.borderColor.withOpacity(0.6),borderColor: AppColors.transParent,hintText: 'Message.....',)),
+                  child: OzTextLabelField(color: AppColors.borderColor.withOpacity(0.6),borderColor: AppColors.transParent,hintText: 'Message.....',)),
               HorizontalSpacing(width: WidthDimensions.w_15),
               OzContainer(
                 padding:  EdgeInsets.all(HeightDimensions.h_10),

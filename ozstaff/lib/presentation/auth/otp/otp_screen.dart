@@ -59,6 +59,8 @@ class OtpScreen extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(left: 20.0,right: 20),
                         child: PinCodeTextField(
+                          hintCharacter: '_',
+                          hintStyle: AppTextStyle.themeBoldNormalTextStyle(),
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           autoDisposeControllers: false,
                           errorTextSpace: 22,

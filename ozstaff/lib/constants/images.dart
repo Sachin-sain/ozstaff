@@ -52,4 +52,8 @@ class Images{
   static const String slider = 'assets/images/slider_image.png';
   static const String directions = 'assets/images/directions_image.png';
   static const String splashBottom = 'assets/images/splash_bottom.png';
+  static const String emailIcon = 'assets/images/email_icon.png';
+  static const String password = 'assets/images/password_lock.png';
+  static const String phoneIcon = 'assets/images/phone_icon.png';
+
 }

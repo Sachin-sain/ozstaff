@@ -28,6 +28,16 @@ class AppTextStyle {
     );
 
   }
+
+  static TextStyle themeBoldSevenTextStyle({double? fontSize ,Color? color}) {
+    return GoogleFonts.poppins(
+        fontSize: fontSize ?? FontSize.sp_24,
+        color: color ?? Colors.black,
+        fontWeight: FontWeight.w700
+    );
+
+  }
+
   static TextStyle themeBoldNormalTextStyle({double? fontSize ,Color? color}) {
     return  GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,

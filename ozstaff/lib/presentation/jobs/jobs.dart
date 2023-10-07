@@ -145,7 +145,7 @@ class Jobs extends StatelessWidget {
                                 ],
                               ),
                               VerticalSpacing(height: HeightDimensions.h_15),
-                              OZTextWidget(title: '\$24-\$26/hr', style: AppTextStyle.themeBoldNormalTextStyle(fontSize:FontSize.sp_26,color:AppColors.black)),
+                              OZTextWidget(title: '\$24-\$26/hr', style: AppTextStyle.themeBoldSevenTextStyle(fontSize:FontSize.sp_22,color:AppColors.black)),
                               VerticalSpacing(height: HeightDimensions.h_8),
                               Row(
                                 children: [

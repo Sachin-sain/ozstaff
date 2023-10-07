@@ -14,9 +14,6 @@ void main() async {
   ]);
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent
-  ));
   runApp(const MyApp());
 }
 

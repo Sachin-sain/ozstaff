@@ -18,6 +18,7 @@ class JobDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  OZScaffold(
+      safeArea: AppColors.white,
       bottomNavigationBar: Padding(
         padding:  EdgeInsets.only(left: WidthDimensions.w_15,right:WidthDimensions.w_15, top: HeightDimensions.h_15),
         child: OzContainer(
@@ -143,15 +144,15 @@ class JobDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 OzContainer(
-                  margin: EdgeInsets.only(top: HeightDimensions.h_4),
-                  height: HeightDimensions.h_10,
-                  width: HeightDimensions.h_10,
+                  margin: EdgeInsets.only(top: HeightDimensions.h_6),
+                  height: HeightDimensions.h_5,
+                  width: HeightDimensions.h_5,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.borderColor
                   ),
                 ),
-                HorizontalSpacing(width: WidthDimensions.w_6),
+                HorizontalSpacing(width: WidthDimensions.w_10),
                 Flexible(child: OZTextWidget(textOverflow: TextOverflow.visible,title: title, style: AppTextStyle.normalLightTextStyle(FontSize.sp_14,AppColors.blackLight))),
               ],
             );

@@ -26,7 +26,7 @@ class Ticket extends StatelessWidget {
           child: Column(
             children: [
               VerticalSpacing(height: HeightDimensions.h_20),
-              OzTextField(prefixIcon: Image.asset(Images.search,scale: 3),label: 'Search',color: AppColors.borderColorLight),
+              OzTextLabelField(prefixIcon: Image.asset(Images.search,scale: 3),hintText: 'Search',color: AppColors.borderColorLight),
               Expanded(
                   child: ListView.builder(
                     itemCount: 3,
