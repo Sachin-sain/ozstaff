@@ -65,7 +65,7 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                       title:
                           'Lorem Ipsum is simply printing and\ntypesetting industry.',
                       style: AppTextStyle.normalTextStyle(
-                          FontSize.sp_14, AppColors.blackButton)),
+                          FontSize.sp_14, AppColors.blackLight)),
                   VerticalSpacing(height: HeightDimensions.h_50),
                   SizedBox(
                       height: HeightDimensions.h_280,
@@ -86,7 +86,7 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                       title:
                           'Lorem Ipsum is simply printing and\ntypesetting industry.',
                       style: AppTextStyle.normalTextStyle(
-                          FontSize.sp_14, AppColors.blackButton)),
+                          FontSize.sp_14, AppColors.blackLight)),
                   VerticalSpacing(height: HeightDimensions.h_20),
                   SizedBox(
                       height: HeightDimensions.h_300,
@@ -107,7 +107,7 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                       title:
                           'Lorem Ipsum is simply printing and\ntypesetting industry.',
                       style: AppTextStyle.normalTextStyle(
-                          FontSize.sp_14, AppColors.blackButton)),
+                          FontSize.sp_14, AppColors.blackLight)),
                   VerticalSpacing(height: HeightDimensions.h_20),
                   SizedBox(
                       height: HeightDimensions.h_300,
@@ -128,7 +128,7 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                       title:
                           'Lorem Ipsum is simply printing and\ntypesetting industry.',
                       style: AppTextStyle.normalTextStyle(
-                          FontSize.sp_14, AppColors.blackButton)),
+                          FontSize.sp_14, AppColors.blackLight)),
                   VerticalSpacing(height: HeightDimensions.h_50),
                   SizedBox(
                       height: HeightDimensions.h_280,
@@ -149,7 +149,7 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                       title:
                           'Lorem Ipsum is simply printing and\ntypesetting industry.',
                       style: AppTextStyle.normalTextStyle(
-                          FontSize.sp_14, AppColors.blackButton)),
+                          FontSize.sp_14, AppColors.blackLight)),
                   VerticalSpacing(height: HeightDimensions.h_20),
                   SizedBox(
                       height: HeightDimensions.h_300,

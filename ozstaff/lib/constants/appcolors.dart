@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-class AppColors{
+class AppColors {
   static const appColor = Color(0xff7CB125);
   static const appColorLight = Color(0xff96C051);
   static const white = Color(0xffFFFFFF);
@@ -17,4 +17,5 @@ class AppColors{
   static const pinkLight = Color(0xffFFD4D4);
   static const red = Color(0xffFF2C2C);
   static const splashColor = Color(0xff23BB38);
+  static const grayishBackground = Color(0xffF3F3F3);
 }

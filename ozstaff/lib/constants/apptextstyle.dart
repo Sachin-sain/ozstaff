@@ -6,66 +6,66 @@ import 'package:ozstaff/constants/fontsize.dart';
 class AppTextStyle {
   static TextStyle normalTextStyle(double fontSize, Color textColor) {
     return GoogleFonts.poppins(
-        fontSize: fontSize,
-        color: textColor,
-        fontWeight: FontWeight.normal
+      fontSize: fontSize,
+      color: textColor,
+      fontWeight: FontWeight.normal,
     );
   }
 
   static TextStyle normalLightTextStyle(double fontSize, Color textColor) {
     return GoogleFonts.poppins(
-        fontSize: fontSize,
-        color: textColor,
-        fontWeight: FontWeight.w300
-    );
+        fontSize: fontSize, color: textColor, fontWeight: FontWeight.w300);
   }
 
-  static TextStyle themeBoldTextStyle({double? fontSize ,Color? color}) {
+  static TextStyle themeBoldTextStyle({double? fontSize, Color? color}) {
     return GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,
         color: color ?? Colors.black,
-        fontWeight: FontWeight.bold
-    );
-
+        fontWeight: FontWeight.bold);
   }
 
-  static TextStyle themeBoldSevenTextStyle({double? fontSize ,Color? color}) {
+  static TextStyle themeBoldSevenTextStyle({double? fontSize, Color? color}) {
     return GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,
         color: color ?? Colors.black,
-        fontWeight: FontWeight.w700
-    );
-
+        fontWeight: FontWeight.w700);
   }
 
-  static TextStyle themeBoldNormalTextStyle({double? fontSize ,Color? color}) {
-    return  GoogleFonts.poppins(
+  static TextStyle themeNormalLightTextStyle({double? fontSize, Color? color}) {
+    return GoogleFonts.poppins(
+        fontSize: fontSize ?? FontSize.sp_16,
+        color: color ?? Colors.black,
+        fontWeight: FontWeight.w400);
+  }
+
+  static TextStyle themeBoldNormalTextStyle({double? fontSize, Color? color}) {
+    return GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,
         color: color ?? Colors.black,
-        fontWeight: FontWeight.w500
-    );
-
-
+        fontWeight: FontWeight.w500);
   }
 
-  static TextStyle themeBoldSixTextStyle({double? fontSize ,Color? color}) {
-    return  GoogleFonts.poppins(
+  static TextStyle themeBoldInterTextStyle({double? fontSize, Color? color}) {
+    return GoogleFonts.inter(
+        fontSize: fontSize ?? FontSize.sp_20,
+        color: color ?? Colors.black,
+        fontWeight: FontWeight.w700);
+  }
+
+  static TextStyle themeBoldSixTextStyle({double? fontSize, Color? color}) {
+    return GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,
         color: color ?? Colors.black,
-        fontWeight: FontWeight.w600
-    );
-
-
+        fontWeight: FontWeight.w600);
   }
-  static buttonTextStyle({Color? color}) =>  GoogleFonts.poppins(
+
+  static buttonTextStyle({Color? color}) => GoogleFonts.poppins(
       fontSize: FontSize.sp_16,
       color: color ?? AppColors.white,
-      fontWeight: FontWeight.w600
-  );
+      fontWeight: FontWeight.w600);
 
-  static bodyMediumTextStyle({Color? color}) =>  GoogleFonts.barlow(
+  static bodyMediumTextStyle({Color? color}) => GoogleFonts.barlow(
       fontSize: FontSize.sp_14,
       color: color ?? Colors.black,
-      fontWeight: FontWeight.w500
-  );
+      fontWeight: FontWeight.w500);
 }

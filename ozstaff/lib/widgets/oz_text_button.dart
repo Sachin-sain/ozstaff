@@ -20,37 +20,43 @@ class OzTextButton extends StatelessWidget {
   final double? fontSize;
   final Color? borderColor;
   final BorderRadiusGeometry? borderRadius;
-  const OzTextButton({super.key,this.height,
-    this.width,
-    this.margin,
-    this.padding,
-    this.decoration,
-    required this.title,
-    this.textColor,
-    this.onTap,
-    this.isIcon = false, this.fontSize,this.buttonColor, this.borderRadius, this.borderColor});
+  const OzTextButton(
+      {super.key,
+      this.height,
+      this.width,
+      this.margin,
+      this.padding,
+      this.decoration,
+      required this.title,
+      this.textColor,
+      this.onTap,
+      this.isIcon = false,
+      this.fontSize,
+      this.buttonColor,
+      this.borderRadius,
+      this.borderColor});
 
   @override
   Widget build(BuildContext context) {
-    return  GestureDetector(
+    return GestureDetector(
       onTap: onTap,
       child: OzContainer(
         height: height ?? HeightDimensions.h_50,
         width: width ?? double.infinity,
         padding: padding ?? const EdgeInsets.all(5),
         margin: margin ?? const EdgeInsets.all(15),
-        decoration: decoration ?? BoxDecoration(
-          border: Border.all(
-            color: borderColor ?? AppColors.transParent
-          ),
-          borderRadius: borderRadius ??  BorderRadius.circular(15),
-          color: buttonColor ?? AppColors.blackButton,
-        ),
+        decoration: decoration ??
+            BoxDecoration(
+              border: Border.all(color: borderColor ?? AppColors.transParent),
+              borderRadius: borderRadius ?? BorderRadius.circular(15),
+              color: buttonColor ?? AppColors.blackButton,
+            ),
         child: Center(
-            child: OZTextWidget(title: title ,style:  AppTextStyle.themeBoldNormalTextStyle(
-              fontSize: fontSize ?? FontSize.sp_15,
-              color: textColor ?? Colors.white
-            ))),
+            child: OZTextWidget(
+                title: title,
+                style: AppTextStyle.themeNormalLightTextStyle(
+                    fontSize: fontSize ?? FontSize.sp_14,
+                    color: textColor ?? AppColors.white))),
       ),
     );
   }
