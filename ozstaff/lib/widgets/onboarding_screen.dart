@@ -56,8 +56,8 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                 children: [
                   OZTextWidget(
                       title: 'Communication',
-                      style: AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_22,
+                      style: AppTextStyle.themeBoldSevenTextStyle(
+                          fontSize: FontSize.sp_26,
                           color: AppColors.blackButton)),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   OZTextWidget(
@@ -77,8 +77,8 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                 children: [
                   OZTextWidget(
                       title: 'Shifts',
-                      style: AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_22,
+                      style: AppTextStyle.themeBoldSevenTextStyle(
+                          fontSize: FontSize.sp_26,
                           color: AppColors.blackButton)),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   OZTextWidget(
@@ -98,8 +98,8 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                 children: [
                   OZTextWidget(
                       title: 'Job Board',
-                      style: AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_22,
+                      style: AppTextStyle.themeBoldSevenTextStyle(
+                          fontSize: FontSize.sp_26,
                           color: AppColors.blackButton)),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   OZTextWidget(
@@ -119,8 +119,8 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                 children: [
                   OZTextWidget(
                       title: 'Location',
-                      style: AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_22,
+                      style: AppTextStyle.themeBoldSevenTextStyle(
+                          fontSize: FontSize.sp_26,
                           color: AppColors.blackButton)),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   OZTextWidget(
@@ -140,8 +140,8 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                 children: [
                   OZTextWidget(
                       title: 'Clock In / Clock Out',
-                      style: AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_22,
+                      style: AppTextStyle.themeBoldSevenTextStyle(
+                          fontSize: FontSize.sp_26,
                           color: AppColors.blackButton)),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   OZTextWidget(

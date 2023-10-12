@@ -44,13 +44,13 @@ class CreateTicket extends StatelessWidget {
             child: Column(
               children: [
                 VerticalSpacing(height: HeightDimensions.h_30),
-                OzTextField(label: 'Contact',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,boldStyle: true,hintText: 'Type here',),
+                OzTextField(label: 'Contact',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,boldStyle: true,hintText: 'Type here...',),
                 VerticalSpacing(height: HeightDimensions.h_20),
-                OzTextField(label: 'Email',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,boldStyle: true,hintText: 'Type here'),
+                OzTextField(label: 'Email',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,boldStyle: true,hintText: 'Type here...'),
                 VerticalSpacing(height: HeightDimensions.h_20),
-                OzTextField(label: 'Date of Birth',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,boldStyle: true,hintText: 'Type here'),
+                OzTextField(label: 'Date of Birth',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,boldStyle: true,hintText: 'Type here...'),
                 VerticalSpacing(height: HeightDimensions.h_20),
-                OzTextField(label: 'Description',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,maxlines: 6,boldStyle : true,heightEnable: false,hintText: 'Type here'),
+                OzTextField(label: 'Description',color: AppColors.borderColorLight,borderRadius: HeightDimensions.h_12,maxlines: 6,boldStyle : true,heightEnable: false,hintText: 'Type here...'),
                 Align(
                   alignment: Alignment.centerRight,
                   child: SizedBox(

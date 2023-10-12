@@ -51,7 +51,7 @@ class OtpScreen extends StatelessWidget {
                         fontSize: FontSize.sp_24,
                       )),
                       VerticalSpacing(height: HeightDimensions.h_8),
-                      OZTextWidget(title: 'Enter OPT we just sent to your phone number.', style: AppTextStyle.normalTextStyle(
+                      OZTextWidget(title: 'Enter OTP we just sent to your phone number.', style: AppTextStyle.normalTextStyle(
                         FontSize.sp_14,Colors.black
                         ,
                       )),

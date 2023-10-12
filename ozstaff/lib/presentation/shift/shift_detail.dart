@@ -106,7 +106,7 @@ class ShiftDetail extends StatelessWidget {
                      HorizontalSpacing(width: WidthDimensions.w_3),
                      OZTextWidget(title: 'PASS', style: AppTextStyle.themeBoldNormalTextStyle(fontSize:FontSize.sp_14, color:AppColors.black)),
                      HorizontalSpacing(width: WidthDimensions.w_3),
-                     OZTextWidget(title: 'to cancel shift', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight)),
+                     OZTextWidget(title: 'to cancel shift .', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight)),
                    ],
                  ),
                   const Spacer(),

@@ -25,6 +25,7 @@ class Shift extends StatelessWidget {
       id: ControllerBuilders.shiftController,
       builder: (controller) {
         return OZScaffold(
+          backgroundColor: AppColors.white,
             appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_60), child: const OzAppBar(title: 'Shift')),
             body: SingleChildScrollView(
               child: Padding(

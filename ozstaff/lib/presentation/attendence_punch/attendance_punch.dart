@@ -18,6 +18,7 @@ class AttendancePunch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  OZScaffold(
+      safeArea: AppColors.white,
       bottomNavigationBar: Padding(
         padding:  EdgeInsets.symmetric(horizontal: WidthDimensions.w_15,vertical: HeightDimensions.h_15),
         child: OzTextButton(title: "Clock In",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_22,onTap: (){}),

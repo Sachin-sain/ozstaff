@@ -1,4 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:ozstaff/constants/appcolors.dart';
+import 'package:ozstaff/constants/dimensions.dart';
 
 class OzSwitch extends StatefulWidget {
   const OzSwitch({
@@ -85,11 +87,70 @@ class OzSwitchState extends State<OzSwitch>
               return ClipRRect(
                 borderRadius: widget.borderRadius,
                 clipBehavior: Clip.antiAlias,
-                child: Container(
-                  width: widget.width,
-                  height: widget.height,
-                  color: _colorAnimation.value,
-                  child: child,
+                child: Stack(
+                  children: [
+                    Container(
+                      width: widget.width,
+                      height: widget.height,
+                      color: _colorAnimation.value,
+                      child: child,
+                    ),
+                    Positioned(
+                      top: HeightDimensions.h_6,
+                        left: WidthDimensions.w_6,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.white,
+                          ),
+                          height: HeightDimensions.h_1,
+                          width: HeightDimensions.h_1,
+                        )),
+                    Positioned(
+                      top: HeightDimensions.h_10,
+                        left: WidthDimensions.w_12,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.white,
+                          ),
+                          height: HeightDimensions.h_3,
+                          width: HeightDimensions.h_3,
+                        )),
+                    Positioned(
+                        top: HeightDimensions.h_3,
+                        left: WidthDimensions.w_15,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.white,
+                          ),
+                          height: HeightDimensions.h_1,
+                          width: HeightDimensions.h_1,
+                        )),
+                    Positioned(
+                      left: WidthDimensions.w_8,
+                        top: HeightDimensions.h_18,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.white,
+                          ),
+                          height: HeightDimensions.h_1,
+                      width: HeightDimensions.h_1,
+                    )),
+                    Positioned(
+                        left: WidthDimensions.w_18,
+                        top: HeightDimensions.h_18,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.white,
+                          ),
+                          height: HeightDimensions.h_1,
+                          width: HeightDimensions.h_1,
+                        )),
+                  ],
                 ),
               );
             },

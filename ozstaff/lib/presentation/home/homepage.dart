@@ -119,7 +119,7 @@ class HomePage extends StatelessWidget {
               children: [
                 Positioned(
                   bottom: HeightDimensions.h_5,
-                  right: -3,
+                  right: -HeightDimensions.h_3,
                   child: SizedBox(
                     height: HeightDimensions.h_50,
                     child: Image.asset(Images.directions),
@@ -142,7 +142,7 @@ class HomePage extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              OZTextWidget(title: 'Mon, 19 Jul', style: AppTextStyle.themeBoldNormalTextStyle(
+                              OZTextWidget(title: 'Mon, 19 Jul', style: AppTextStyle.themeBoldSixTextStyle(
                                 fontSize: FontSize.sp_24,
                               )),
                               HorizontalSpacing(width: WidthDimensions.w_15),
@@ -189,16 +189,23 @@ class HomePage extends StatelessWidget {
                         ],
                       ),
                       VerticalSpacing(height: HeightDimensions.h_15),
-                      OzContainer(
-                        decoration: BoxDecoration(
-                            color: AppColors.appColor,
-                            borderRadius: BorderRadius.circular(HeightDimensions.h_10)
+                      GestureDetector(
+                        onTap: () {
+                          showDialog(context: context, builder: (context) {
+                            return const OzStaffImageDialog(title: 'Check-Start Alert',doubleEnable: true,);
+                          });
+                        },
+                        child: OzContainer(
+                          decoration: BoxDecoration(
+                              color: AppColors.appColor,
+                              borderRadius: BorderRadius.circular(HeightDimensions.h_10)
+                          ),
+                          padding: EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10,left: WidthDimensions.w_25,right: WidthDimensions.w_25),
+                          child: OZTextWidget(title: 'Clock In', style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_12,
+                              color: AppColors.white
+                          ),),
                         ),
-                        padding: EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10,left: WidthDimensions.w_25,right: WidthDimensions.w_25),
-                        child: OZTextWidget(title: 'Clock in', style: AppTextStyle.themeBoldNormalTextStyle(
-                            fontSize: FontSize.sp_12,
-                            color: AppColors.white
-                        ),),
                       ),
                     ],
                   ),
@@ -224,7 +231,7 @@ class HomePage extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          OZTextWidget(title: 'Mon, 19 Jul', style: AppTextStyle.themeBoldNormalTextStyle(
+                          OZTextWidget(title: 'Mon, 19 Jul', style: AppTextStyle.themeBoldSixTextStyle(
                             fontSize: FontSize.sp_24,
                           )),
                           HorizontalSpacing(width: WidthDimensions.w_15),
@@ -276,16 +283,23 @@ class HomePage extends StatelessWidget {
                     child: Image.asset(Images.slider),
                   ),
                   VerticalSpacing(height: HeightDimensions.h_10),
-                  OzContainer(
-                    decoration: BoxDecoration(
-                      color: AppColors.appColor,
-                      borderRadius: BorderRadius.circular(HeightDimensions.h_10)
+                  GestureDetector(
+                    onTap: () {
+                      showDialog(context: context, builder: (context) {
+                        return const OzStaffDialog(title: "Your Today's Shift has been ended please click button to clock out",buttonTitle: 'Clock out',);
+                      });
+                    },
+                    child: OzContainer(
+                      decoration: BoxDecoration(
+                        color: AppColors.appColor,
+                        borderRadius: BorderRadius.circular(HeightDimensions.h_10)
+                      ),
+                      padding: EdgeInsets.only(top: HeightDimensions.h_12,bottom: HeightDimensions.h_12,left: WidthDimensions.w_25,right: WidthDimensions.w_25),
+                      child: OZTextWidget(title: 'Clock Out', style: AppTextStyle.themeBoldNormalTextStyle(
+                        fontSize: FontSize.sp_12,
+                        color: AppColors.white
+                      ),),
                     ),
-                    padding: EdgeInsets.only(top: HeightDimensions.h_12,bottom: HeightDimensions.h_12,left: WidthDimensions.w_25,right: WidthDimensions.w_25),
-                    child: OZTextWidget(title: 'Clock Out', style: AppTextStyle.themeBoldNormalTextStyle(
-                      fontSize: FontSize.sp_12,
-                      color: AppColors.white
-                    ),),
                   ),
                 ],
               ),
@@ -382,14 +396,21 @@ class HomePage extends StatelessWidget {
                       OZTextWidget(title: 'You have shift in 1 hours ', style: AppTextStyle.normalLightTextStyle(FontSize.sp_12,AppColors.black)),
                     ],
                   ),
-                  OzContainer(
-                    padding: EdgeInsets.zero,
-                    decoration: const BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(color: AppColors.red,width: 0.5)
-                      )
-                    ),
-                      child: OZTextWidget(title: 'Check-Start', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.red))),
+                  GestureDetector(
+                    onTap: () {
+                      showDialog(context: context, builder: (context) {
+                        return const OzStaffImageDialog(title: 'Sorry! Can’t Login ',subtitle: 'You’re far from from your work\nlocation',image: Images.cantLogin,isLogout: true,);
+                      });
+                    },
+                    child: OzContainer(
+                      padding: EdgeInsets.zero,
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(color: AppColors.red,width: 0.5)
+                        )
+                      ),
+                        child: OZTextWidget(title: 'Check-Start', style: AppTextStyle.normalTextStyle(FontSize.sp_12,AppColors.red))),
+                  ),
                 ],
               ),
             ),
@@ -478,7 +499,7 @@ class HomePage extends StatelessWidget {
             ),
           ),
           VerticalSpacing(height: HeightDimensions.h_20),
-          OZTextWidget(title: 'Jobs you may like', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_15, color: AppColors.black)),
+          OZTextWidget(title: 'Jobs you may like', style: AppTextStyle.themeBoldSixTextStyle(fontSize: FontSize.sp_15, color: AppColors.black)),
             VerticalSpacing(height: HeightDimensions.h_15),
             ListView.builder(
               itemCount: 5,
@@ -496,7 +517,7 @@ class HomePage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  OZTextWidget(title: 'Store Person', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_26, color: AppColors.black)),
+                  OZTextWidget(title: 'Store Person', style: AppTextStyle.themeBoldSixTextStyle(fontSize: FontSize.sp_26, color: AppColors.black)),
                   VerticalSpacing(height: HeightDimensions.h_6),
                   OZTextWidget(title: 'Hiring Store person for Day shifts!!! It is an\nongoing role, Mon-Fri.', style: AppTextStyle.normalTextStyle(FontSize.sp_14,AppColors.black)),
                   VerticalSpacing(height: HeightDimensions.h_15),
@@ -543,7 +564,7 @@ class HomePage extends StatelessWidget {
                   VerticalSpacing(height: HeightDimensions.h_15),
                   Row(
                     children: [
-                      OZTextWidget(title: '\$24-\$26/hr', style: AppTextStyle.themeBoldNormalTextStyle(fontSize:FontSize.sp_26,color:AppColors.black)),
+                      OZTextWidget(title: '\$24-\$26/hr', style: AppTextStyle.themeBoldSevenTextStyle(fontSize:FontSize.sp_26,color:AppColors.black)),
                       HorizontalSpacing(width: WidthDimensions.w_15),
                       Padding(
                         padding:  EdgeInsets.only(top: HeightDimensions.h_6),

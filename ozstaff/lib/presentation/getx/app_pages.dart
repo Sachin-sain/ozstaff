@@ -1,10 +1,13 @@
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
+import 'package:ozstaff/presentation/attendence_punch/attendance_punch.dart';
 import 'package:ozstaff/presentation/auth/forgot_password/forgot_password_screen.dart';
 import 'package:ozstaff/presentation/auth/login/login.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
 import 'package:ozstaff/presentation/auth/otp/otp_screen.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
+import 'package:ozstaff/presentation/face_punch/face_controller.dart';
+import 'package:ozstaff/presentation/face_punch/face_punch.dart';
 import 'package:ozstaff/presentation/job_detail/job_detail.dart';
 import 'package:ozstaff/presentation/notification/notification.dart';
 import 'package:ozstaff/presentation/profile/profile.dart';
@@ -103,6 +106,23 @@ class AppPages {
       transition: transition,
       name: AppRoutes.splash,
       page: () =>  const SplashScreen(),
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.facePunch,
+      page: () =>  const FacePunch(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<FaceController>(() => FaceController());
+        })
+    ),
+
+    GetPage(
+      transitionDuration: duration,
+      transition: transition,
+      name: AppRoutes.attendancePunch,
+      page: () =>  const AttendancePunch(),
     ),
 
   ];

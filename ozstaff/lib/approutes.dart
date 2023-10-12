@@ -11,4 +11,6 @@ class AppRoutes {
   static const String jobDetail = '/jobDetail';
   static const String shiftDetail = '/shiftDetail';
   static const String splash = '/splash';
+  static const String facePunch = '/facePunch';
+  static const String attendancePunch = '/attendancePunch';
 }

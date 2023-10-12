@@ -27,7 +27,7 @@ class Profile extends StatelessWidget {
       appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_60),
           child: Stack(
             children: [
-              const OzAppBar(title: 'Profile Settings',backButton: true),
+              const OzAppBar(title: 'Profile',backButton: true),
               Positioned(
                   top: HeightDimensions.h_13,
                   left: WidthDimensions.w_10,

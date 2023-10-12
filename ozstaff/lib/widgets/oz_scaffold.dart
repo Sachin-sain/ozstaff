@@ -54,7 +54,7 @@ class OZScaffold extends StatelessWidget {
             key: scaffoldKey,
             bottomNavigationBar: bottomNavigationBar,
             drawer: drawer,
-            backgroundColor: AppColors.scaffold,
+            backgroundColor: backgroundColor ?? AppColors.scaffold,
             extendBody: true,
             floatingActionButton: floatingActionButton,
             floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

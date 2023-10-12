@@ -13,4 +13,5 @@ class ControllerBuilders {
   static String loginController = 'LoginController';
   static String jobController = 'JobController';
   static String shiftController = 'ShiftController';
+  static String faceController = 'FaceController';
 }

@@ -7,6 +7,7 @@ import '../constants/appcolors.dart';
 class OzTextField extends StatelessWidget {
   final String? label;
   final Widget? prefixIcon;
+  final Widget? sufixIcon;
   final TextEditingController? controller;
   final Color? color;
   final double? height;
@@ -29,7 +30,7 @@ class OzTextField extends StatelessWidget {
     this.heightEnable = true,
     this.boldStyle = false,
     this.borderRadius,
-    this.hintText});
+    this.hintText, this.sufixIcon});
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +43,7 @@ class OzTextField extends StatelessWidget {
         controller: controller,
         decoration:  InputDecoration(
           prefixIcon: prefixIcon ?? null,
+            suffixIcon: sufixIcon ?? null,
             filled: true,
             fillColor: color ?? AppColors.scaffold,
             enabledBorder: OutlineInputBorder(
@@ -69,6 +71,7 @@ class OzTextField extends StatelessWidget {
       controller: controller,
       decoration:  InputDecoration(
           prefixIcon: prefixIcon ?? null,
+          suffixIcon: sufixIcon ?? null,
           filled: true,
           fillColor: color ?? AppColors.scaffold,
           enabledBorder: OutlineInputBorder(
@@ -86,6 +89,7 @@ class OzTextField extends StatelessWidget {
           ),
           labelText: label ?? 'label',
           alignLabelWithHint: true,
+          hintText: hintText ?? '',
           floatingLabelStyle:  boldStyle ? AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_18, color: Colors.black) :AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
           labelStyle:  AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
     );

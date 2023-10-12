@@ -171,7 +171,7 @@ class _LoginState extends State<Login> {
                                     children: [
                                        OzTextField(label: "Email",prefixIcon: Image.asset(Images.emailIcon,scale: 2.5)),
                                       VerticalSpacing(height: HeightDimensions.h_20),
-                                       OzTextField(label: "Password",prefixIcon: Image.asset(Images.password,scale: 2.5)),
+                                       OzTextField(label: "Password",prefixIcon: Image.asset(Images.password,scale: 2.5),sufixIcon: Image.asset(Images.passwordVisible,scale: 2.8),),
                                       VerticalSpacing(height: HeightDimensions.h_15),
                                       Padding(
                                         padding: const EdgeInsets.only(left: 5.0,),
