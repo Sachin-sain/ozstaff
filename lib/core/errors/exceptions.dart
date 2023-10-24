@@ -9,8 +9,17 @@ class ServerException implements Exception {
   }
 }
 
-class LogoutException implements Exception {
-  String? message;
+abstract class ApiException implements Exception {
+  String message = '';
+  ExceptionType type = ExceptionType.custom;
+}
+
+
+class LogoutException implements ApiException {
+  @override
+  String message;
+  @override
+  ExceptionType type = ExceptionType.logout;
 
   LogoutException(this.message);
 
@@ -20,8 +29,11 @@ class LogoutException implements Exception {
   }
 }
 
-class CustomMessageException implements Exception {
-  String? message;
+class CustomMessageException implements ApiException {
+  @override
+  String message;
+  @override
+  ExceptionType type = ExceptionType.custom;
 
   CustomMessageException(this.message);
 
@@ -31,8 +43,11 @@ class CustomMessageException implements Exception {
   }
 }
 
-class ApiFailedException implements Exception {
-  String? message;
+class ApiFailedException implements ApiException {
+  @override
+  String message;
+  @override
+  ExceptionType type = ExceptionType.apiFailed;
 
   ApiFailedException(this.message);
 
@@ -42,3 +57,18 @@ class ApiFailedException implements Exception {
   }
 }
 
+class DioException implements ApiException {
+  @override
+  String message;
+  @override
+  ExceptionType type = ExceptionType.dio;
+
+  DioException(this.message);
+
+  @override
+  String toString() {
+    return message.toString();
+  }
+}
+
+enum ExceptionType { apiFailed, connection, logout, custom, server, dio}

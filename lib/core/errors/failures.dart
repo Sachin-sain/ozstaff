@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:ozstaff/core/errors/exceptions.dart';
 
 abstract class Failure extends Equatable {
   const Failure([List properties = const <dynamic>[]]);
@@ -6,12 +7,13 @@ abstract class Failure extends Equatable {
 }
 
 class ServerFailure extends Failure {
-  final String? message;
+  final String message;
+  final ExceptionType type;
 
-  const ServerFailure(this.message);
+  const ServerFailure(this.message, this.type);
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [message, type];
 }
 
 class NoDataFailure extends Failure {

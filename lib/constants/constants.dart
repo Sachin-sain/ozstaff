@@ -1,5 +1,7 @@
 class GetXStorageConstants {
   static const authToken = "Authorization";
+  static const onBoarding = "onBoarding";
+  static const userId = "userId";
 }
 
 class Constants {
@@ -14,4 +16,8 @@ class ControllerBuilders {
   static String jobController = 'JobController';
   static String shiftController = 'ShiftController';
   static String faceController = 'FaceController';
+  static String forgotPassword = 'ForgotPassword';
+  static String otp = 'Otp';
+  static String createPassword = 'CreatePassword';
+  static String reportController = 'reportController';
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
@@ -20,6 +21,7 @@ class OzTextButton extends StatelessWidget {
   final double? fontSize;
   final Color? borderColor;
   final BorderRadiusGeometry? borderRadius;
+  final bool loading;
   const OzTextButton(
       {super.key,
       this.height,
@@ -34,7 +36,8 @@ class OzTextButton extends StatelessWidget {
       this.fontSize,
       this.buttonColor,
       this.borderRadius,
-      this.borderColor});
+      this.borderColor,
+      this.loading = false});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +55,7 @@ class OzTextButton extends StatelessWidget {
               color: buttonColor ?? AppColors.blackButton,
             ),
         child: Center(
-            child: OZTextWidget(
+            child:  loading ? const CupertinoActivityIndicator(color: AppColors.appColor) :  OZTextWidget(
                 title: title,
                 style: AppTextStyle.themeNormalLightTextStyle(
                     fontSize: fontSize ?? FontSize.sp_14,

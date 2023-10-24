@@ -365,8 +365,7 @@ class HomePage extends StatelessWidget {
                               context: context,
                               builder: (context) {
                                 return const OzStaffDialog(
-                                  title:
-                                      "Your Today's Shift has been ended please click button to clock out",
+                                  title: "Your Today's Shift has been ended please click button to clock out",
                                   buttonTitle: 'Clock out',
                                 );
                               });

@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
+import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
@@ -183,7 +185,10 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
                             right: WidthDimensions.w_60),
                         height: HeightDimensions.h_45,
                         title: 'Get Started',
-                        onTap: () => Get.toNamed(AppRoutes.login)),
+                        onTap: () {
+                          LocalStorage.writeBool(GetXStorageConstants.onBoarding, true);
+                          Get.toNamed(AppRoutes.login);
+                        }),
                     Positioned(
                       top: HeightDimensions.h_15,
                       right: WidthDimensions.w_100,

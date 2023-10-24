@@ -1,11 +1,12 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/appcolors.dart';
+import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 
@@ -27,7 +28,8 @@ class _SplashScreenState extends State<SplashScreen> {
   _loadWidget() async {
     var duration =  const Duration(seconds: 3);
     return Timer(duration, () {
-      Get.toNamed(AppRoutes.onBoarding);
+      LocalStorage.getBool(GetXStorageConstants.onBoarding) == true ?
+      Get.toNamed(AppRoutes.login) : Get.toNamed(AppRoutes.onBoarding);
     });
   }
 

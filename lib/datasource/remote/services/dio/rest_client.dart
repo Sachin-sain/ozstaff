@@ -1,6 +1,8 @@
+import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:ozstaff/constants/constants.dart';
-import 'package:ozstaff/core/errors/exceptions.dart';
+import 'package:ozstaff/core/errors/exceptions.dart' as Dio;
 import 'package:ozstaff/datasource/remote/services/base_client.dart';
 import 'package:ozstaff/datasource/remote/services/base_services.dart';
 
@@ -16,10 +18,19 @@ class RestClient implements BaseService {
           .get(url, queryParameters: params);
       return response.data;
     } catch (e) {
+      if (e is DioError) {
+        if (e.error is Dio.LogoutException) {
+          throw Dio.LogoutException(e.error.toString());
+        } else {
+          Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
+          final String message = errorResponse['message'];
+          throw Dio.DioException(message);
+        }
+      }
       if (kDebugMode) {
         print(e);
       }
-      throw ServerException(Constants.someThingWentWrong);
+      throw Dio.ServerException(Constants.someThingWentWrong);
     }
   }
 
@@ -35,10 +46,19 @@ class RestClient implements BaseService {
       );
       return response.data;
     } catch (e) {
+      if (e is DioError) {
+        if (e.error is Dio.LogoutException) {
+          throw Dio.LogoutException(e.error.toString());
+        } else {
+          Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
+          final String message = errorResponse['message'];
+          throw Dio.DioException(message);
+        }
+      }
       if (kDebugMode) {
         print(e.toString());
       }
-      throw ServerException(Constants.someThingWentWrong);
+      throw Dio.ServerException(e.toString());
     }
   }
 
@@ -51,10 +71,19 @@ class RestClient implements BaseService {
           .put(url, data: request);
       return response.data;
     } catch (e) {
+      if (e is DioError) {
+        if (e.error is Dio.LogoutException) {
+          throw Dio.LogoutException(e.error.toString());
+        } else {
+          Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
+          final String message = errorResponse['message'];
+          throw Dio.ServerException(message);
+        }
+      }
       if (kDebugMode) {
         print(e);
       }
-      throw ServerException(Constants.someThingWentWrong);
+      throw Dio.ServerException(Constants.someThingWentWrong);
     }
   }
 
@@ -71,7 +100,7 @@ class RestClient implements BaseService {
         print(e);
       }
     }
-    throw ServerException(Constants.someThingWentWrong);
+    throw Dio.ServerException(Constants.someThingWentWrong);
   }
 
 }

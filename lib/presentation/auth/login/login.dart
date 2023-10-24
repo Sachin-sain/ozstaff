@@ -8,7 +8,7 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
-import 'package:ozstaff/presentation/getx/app_pages.dart';
+import 'package:ozstaff/utils/validators.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_textFormField.dart';
@@ -32,6 +32,7 @@ class _LoginState extends State<Login> {
       id: ControllerBuilders.loginController,
       builder: (controller) {
         return OZScaffold(
+          bottom: false,
             body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.only(
@@ -237,100 +238,116 @@ class _LoginState extends State<Login> {
                               ),
                               VerticalSpacing(height: HeightDimensions.h_45),
                               controller.email
-                                  ? Column(
-                                      children: [
-                                        OzTextField(
-                                            label: "Email",
+                                  ? Form(
+                                key: controller.formKey,
+                                    child: Column(
+                                        children: [
+                                          OzTextField(
+                                            heightEnable: true,
+                                            height: HeightDimensions.h_50,
+                                            controller: controller.emailTextController,
+                                              label: "Email",
+                                              validator: Validator.emailValidate,
+                                              prefixIcon: Image.asset(
+                                                  Images.emailIcon,
+                                                  scale: 3.5)),
+                                          VerticalSpacing(
+                                              height: HeightDimensions.h_20),
+                                          OzTextField(
+                                            heightEnable: true,
+                                            height: HeightDimensions.h_50,
+                                            controller: controller.passwordTextController,
+                                            label: "Password",
+                                            isObscureText: true,
+                                            validator: Validator.passwordValidate,
                                             prefixIcon: Image.asset(
-                                                Images.emailIcon,
-                                                scale: 3.5)),
-                                        VerticalSpacing(
-                                            height: HeightDimensions.h_20),
-                                        OzTextField(
-                                          label: "Password",
-                                          isObscureText: true,
-                                          prefixIcon: Image.asset(
-                                              Images.password,
-                                              scale: 3.5),
-                                          sufixIcon: Image.asset(
-                                              Images.passwordVisible,
-                                              scale: 3.5),
-                                        ),
-                                        VerticalSpacing(
-                                            height: HeightDimensions.h_15),
-                                        Padding(
-                                          padding: EdgeInsets.only(
-                                            left: WidthDimensions.w_15,
+                                                Images.password,
+                                                scale: 3.5),
+                                            sufixIcon: Image.asset(
+                                                Images.passwordVisible,
+                                                scale: 3.5),
                                           ),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  OzContainer(
-                                                    height:
-                                                        HeightDimensions.h_10,
-                                                    width:
-                                                        HeightDimensions.h_10,
-                                                    decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(4),
-                                                        border: Border.all(
-                                                            color: AppColors
-                                                                .appColor)),
-                                                  ),
-                                                  HorizontalSpacing(
+                                          VerticalSpacing(
+                                              height: HeightDimensions.h_15),
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                              left: WidthDimensions.w_15,
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Row(
+                                                  children: [
+                                                    OzContainer(
+                                                      height:
+                                                          HeightDimensions.h_10,
                                                       width:
-                                                          WidthDimensions.w_8),
-                                                  OZTextWidget(
-                                                      title: 'Remember me',
-                                                      style: AppTextStyle
-                                                          .normalTextStyle(
-                                                              FontSize.sp_14,
-                                                              Colors.black)),
-                                                ],
-                                              ),
-                                              GestureDetector(
-                                                  onTap: () {
-                                                    Get.toNamed(
-                                                        AppRoutes.forgot);
-                                                  },
-                                                  child: OZTextWidget(
-                                                      title: 'Forgot password?',
-                                                      style: AppTextStyle
-                                                          .normalTextStyle(
-                                                              FontSize.sp_14,
-                                                              Colors.black))),
-                                            ],
+                                                          HeightDimensions.h_10,
+                                                      decoration: BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(4),
+                                                          border: Border.all(
+                                                              color: AppColors
+                                                                  .appColor)),
+                                                    ),
+                                                    HorizontalSpacing(
+                                                        width:
+                                                            WidthDimensions.w_8),
+                                                    OZTextWidget(
+                                                        title: 'Remember me',
+                                                        style: AppTextStyle
+                                                            .normalTextStyle(
+                                                                FontSize.sp_14,
+                                                                Colors.black)),
+                                                  ],
+                                                ),
+                                                GestureDetector(
+                                                    onTap: () {
+                                                      Get.toNamed(AppRoutes.forgot);
+                                                    },
+                                                    child: OZTextWidget(
+                                                        title: 'Forgot password?',
+                                                        style: AppTextStyle
+                                                            .normalTextStyle(
+                                                                FontSize.sp_14,
+                                                                Colors.black))),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                        VerticalSpacing(
-                                            height: HeightDimensions.h_45),
-                                        OzTextButton(
-                                            title: 'Login',
-                                            margin: EdgeInsets.zero,
-                                            onTap: () => Get.toNamed(
-                                                AppRoutes.dashBoard)),
-                                      ],
-                                    )
-                                  : Column(
-                                      children: [
-                                        OzTextField(
-                                            label: "Phone",
-                                            prefixIcon: Image.asset(
-                                                Images.phoneIcon,
-                                                scale: 2.5)),
-                                        VerticalSpacing(
-                                            height: HeightDimensions.h_45),
-                                        OzTextButton(
-                                            title: 'Send OTP',
-                                            margin: EdgeInsets.zero,
-                                            onTap: () =>
-                                                Get.toNamed(AppRoutes.otp)),
-                                      ],
-                                    )
+                                          VerticalSpacing(height: HeightDimensions.h_30),
+                                          OzTextButton(
+                                            loading: controller.buttonLoading,
+                                              title: 'Login',
+                                              margin: EdgeInsets.zero,
+                                              onTap: () => controller.login(context)),
+                                        ],
+                                      ),
+                                  )
+                                  : Form(
+                                key: controller.phoneKey,
+                                    child: Column(
+                                        children: [
+                                          OzTextField(
+                                            heightEnable: true,
+                                              height: HeightDimensions.h_50,
+                                              label: "Phone",
+                                              validator: Validator.phoneNumberValidate,
+                                              controller: controller.phoneController,
+                                              prefixIcon: Image.asset(
+                                                  Images.phoneIcon,
+                                                  scale: 2.5)),
+                                          VerticalSpacing(
+                                              height: HeightDimensions.h_45),
+                                          OzTextButton(
+                                            loading: controller.buttonLoading,
+                                              title: 'Send OTP',
+                                              margin: EdgeInsets.zero,
+                                              onTap: () => controller.phoneLogin(context)),
+                                        ],
+                                      ),
+                                  )
                             ]),
                       ),
                     )

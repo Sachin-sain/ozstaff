@@ -20,6 +20,7 @@ class OzTextField extends StatelessWidget {
   final bool? isObscureText;
   final FloatingLabelBehavior floatingLabelBehavior;
   final TextStyle? style;
+  final String? Function(String?)? validator;
 
   const OzTextField({
     super.key,
@@ -38,6 +39,7 @@ class OzTextField extends StatelessWidget {
     this.sufixIcon,
     this.isObscureText,
     this.floatingLabelBehavior = FloatingLabelBehavior.auto,
+    this.validator,
   });
 
   @override
@@ -46,6 +48,8 @@ class OzTextField extends StatelessWidget {
         ? SizedBox(
             height: HeightDimensions.h_50,
             child: TextFormField(
+              validator: validator,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               obscureText: isObscureText ?? false,
               enableSuggestions: !(isObscureText ?? false),
               autocorrect: !(isObscureText ?? false),
@@ -62,6 +66,18 @@ class OzTextField extends StatelessWidget {
                   filled: true,
                   fillColor: color ?? AppColors.scaffold,
                   enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                          borderRadius ?? HeightDimensions.h_20),
+                      borderSide: BorderSide(
+                        color: borderColor ?? const Color(0xFFD8D8D8),
+                      )),
+                  errorBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                          borderRadius ?? HeightDimensions.h_20),
+                      borderSide: BorderSide(
+                        color: borderColor ?? const Color(0xFFD8D8D8),
+                      )),
+                  focusedErrorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(
                           borderRadius ?? HeightDimensions.h_20),
                       borderSide: BorderSide(
@@ -90,6 +106,8 @@ class OzTextField extends StatelessWidget {
             style: style ??
                 AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
             cursorColor: AppColors.appColor,
+            validator: validator,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             controller: controller,
             obscuringCharacter: "*",
             obscureText: isObscureText ?? false,
@@ -101,6 +119,18 @@ class OzTextField extends StatelessWidget {
                 floatingLabelBehavior: floatingLabelBehavior,
                 filled: true,
                 fillColor: color ?? AppColors.scaffold,
+                errorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                        borderRadius ?? HeightDimensions.h_20),
+                    borderSide: BorderSide(
+                      color: borderColor ?? const Color(0xFFD8D8D8),
+                    )),
+                focusedErrorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                        borderRadius ?? HeightDimensions.h_20),
+                    borderSide: BorderSide(
+                      color: borderColor ?? const Color(0xFFD8D8D8),
+                    )),
                 enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
                         borderRadius ?? HeightDimensions.h_20),
@@ -139,12 +169,14 @@ class OzTextLabelField extends StatelessWidget {
   final int? maxlines;
   final bool heightEnable;
   final String? hintText;
+  final String? Function(String?)? validator;
 
   const OzTextLabelField(
       {super.key,
       this.height,
       this.maxlines,
       this.label,
+      this.validator,
       this.prefixIcon,
       this.controller,
       this.color,
@@ -160,6 +192,8 @@ class OzTextLabelField extends StatelessWidget {
             height: HeightDimensions.h_50,
             child: TextFormField(
               maxLines: maxlines ?? 1,
+              validator: validator,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
               cursorColor: AppColors.appColor,
               controller: controller,
@@ -186,6 +220,8 @@ class OzTextLabelField extends StatelessWidget {
           )
         : TextFormField(
             maxLines: maxlines ?? 1,
+            validator: validator,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
             cursorColor: AppColors.appColor,
             controller: controller,

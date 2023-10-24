@@ -1,9 +1,11 @@
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/presentation/attendence_punch/attendance_punch.dart';
+import 'package:ozstaff/presentation/auth/forgot_password/forgot_controller.dart';
 import 'package:ozstaff/presentation/auth/forgot_password/forgot_password_screen.dart';
 import 'package:ozstaff/presentation/auth/login/login.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
+import 'package:ozstaff/presentation/auth/otp/otp_controller.dart';
 import 'package:ozstaff/presentation/auth/otp/otp_screen.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/presentation/face_punch/face_controller.dart';
@@ -43,6 +45,9 @@ class AppPages {
       transition: transition,
       name: AppRoutes.forgot,
       page: () => const ForgotPassword(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<ForgotPasswordController>(() => ForgotPasswordController());
+        })
     ),
 
     GetPage(
@@ -50,6 +55,9 @@ class AppPages {
       transition: transition,
       name: AppRoutes.otp,
       page: () => const OtpScreen(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<OtpController>(() => OtpController());
+        })
     ),
 
     GetPage(

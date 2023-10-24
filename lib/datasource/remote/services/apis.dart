@@ -1,0 +1,10 @@
+class Apis {
+  static const baseUrl = 'http://ozstaff.erginous.com/api/v1';
+  static const login = '$baseUrl/login';
+  static const phoneLogin = '$baseUrl/send-otp';
+  static const forgotPassword = '$baseUrl/forgot-password';
+  static const otp = '$baseUrl/verify-otp';
+  static const createPassword = '$baseUrl/create-password';
+  static const reportTypes = '$baseUrl/report-types';
+  static const sessionLogin = '$baseUrl/session-login';
+}

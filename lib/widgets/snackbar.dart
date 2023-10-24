@@ -1,0 +1,75 @@
+import 'dart:async';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:ozstaff/constants/apptextstyle.dart';
+import 'package:ozstaff/constants/dimensions.dart';
+import 'package:ozstaff/constants/fontsize.dart';
+
+class ToastUtils {
+  static Timer? toastTimer;
+  static OverlayEntry? _overlayEntry;
+  static void showCustomToast(
+      BuildContext context, String message, bool isSuccess) {
+    if (toastTimer == null || !(toastTimer?.isActive ?? false)) {
+      _overlayEntry = createOverlayEntry(context, message, isSuccess);
+      Overlay.of(context).insert(_overlayEntry!);
+      toastTimer = Timer(const Duration(seconds: 2), () {
+        if (_overlayEntry != null) {
+          _overlayEntry?.remove();
+        }
+      });
+    }
+  }
+
+  static OverlayEntry createOverlayEntry(
+      BuildContext context, String message, bool isSuccess) {
+    return OverlayEntry(
+      builder: (context) => Positioned(
+        top: HeightDimensions.h_80,
+        right: WidthDimensions.w_25,
+        left: WidthDimensions.w_25,
+        child: Material(
+          elevation: 1.0,
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(4),
+          child: Container(
+            width: MediaQuery.of(context).size.width - WidthDimensions.w_50,
+            padding: EdgeInsets.only(
+                left: WidthDimensions.w_10,
+                right: WidthDimensions.w_10,
+                top: HeightDimensions.h_15,
+                bottom: HeightDimensions.h_15),
+            decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(15)),
+            child: Align(
+              alignment: Alignment.center,
+              child: Row(
+                children: <Widget>[
+                  Visibility(
+                    visible: isSuccess,
+                    child:  Icon(
+                      isSuccess ? CupertinoIcons.checkmark_circle_fill : Icons.cancel,
+                      color: isSuccess ? Colors.green : Colors.red,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 12, right: 8),
+                    child: SizedBox(
+                      width: 210,
+                      child: Text(
+                          message,
+                          maxLines: 3,
+                          style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_12,color: isSuccess ? Colors.green : Colors.red)
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
