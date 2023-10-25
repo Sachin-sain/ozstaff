@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 
 class Logging extends Interceptor {
@@ -13,9 +14,10 @@ class Logging extends Interceptor {
       print('QUERY PARAMETER -:> ${options.queryParameters}');
       log('REQUEST-:> ${options.data}');
     }
-
-    options.headers['Authorization']= 'Bearer ${LocalStorage.getAuthToken()}';
-
+    if(LocalStorage.getString(GetXStorageConstants.userId).isNotEmpty) {
+      options.headers['id'] = LocalStorage.getString(GetXStorageConstants.userId);
+      options.headers['token']= LocalStorage.getAuthToken();
+    }
     log('HEADERS -:> ${options.headers}');
     return super.onRequest(options, handler);
   }

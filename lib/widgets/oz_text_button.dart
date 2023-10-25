@@ -22,6 +22,7 @@ class OzTextButton extends StatelessWidget {
   final Color? borderColor;
   final BorderRadiusGeometry? borderRadius;
   final bool loading;
+  final Color? loadingColor;
   const OzTextButton(
       {super.key,
       this.height,
@@ -37,7 +38,7 @@ class OzTextButton extends StatelessWidget {
       this.buttonColor,
       this.borderRadius,
       this.borderColor,
-      this.loading = false});
+      this.loading = false, this.loadingColor});
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +56,7 @@ class OzTextButton extends StatelessWidget {
               color: buttonColor ?? AppColors.blackButton,
             ),
         child: Center(
-            child:  loading ? const CupertinoActivityIndicator(color: AppColors.appColor) :  OZTextWidget(
+            child:  loading ?  CupertinoActivityIndicator(color: loadingColor ?? AppColors.appColor) :  OZTextWidget(
                 title: title,
                 style: AppTextStyle.themeNormalLightTextStyle(
                     fontSize: fontSize ?? FontSize.sp_14,

@@ -59,5 +59,6 @@ class Images{
   static const String cantLogin= 'assets/images/cant_login.png';
   static const String passwordVisible= 'assets/images/password_visible.png';
   static const String facePunch= 'assets/images/facePunch.png';
+  static const String eyesOff= 'assets/images/eye.png';
 
 }

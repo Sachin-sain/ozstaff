@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
+import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/attendence_punch/attendance_punch.dart';
 import 'package:ozstaff/presentation/auth/forgot_password/forgot_controller.dart';
 import 'package:ozstaff/presentation/auth/forgot_password/forgot_password_screen.dart';
@@ -13,6 +15,7 @@ import 'package:ozstaff/presentation/face_punch/face_punch.dart';
 import 'package:ozstaff/presentation/job_detail/job_detail.dart';
 import 'package:ozstaff/presentation/notification/notification.dart';
 import 'package:ozstaff/presentation/profile/profile.dart';
+import 'package:ozstaff/presentation/profile/profile_controller.dart';
 import 'package:ozstaff/presentation/profile/view_profile.dart';
 import 'package:ozstaff/presentation/shift/shift_detail.dart';
 import 'package:ozstaff/presentation/splash/splash_screen.dart';
@@ -79,6 +82,9 @@ class AppPages {
       transition: transition,
       name: AppRoutes.profile,
       page: () =>  const Profile(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<ProfileController>(() => ProfileController());
+        })
     ),
 
     GetPage(

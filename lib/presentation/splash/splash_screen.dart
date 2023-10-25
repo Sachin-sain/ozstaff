@@ -28,8 +28,14 @@ class _SplashScreenState extends State<SplashScreen> {
   _loadWidget() async {
     var duration =  const Duration(seconds: 3);
     return Timer(duration, () {
-      LocalStorage.getBool(GetXStorageConstants.onBoarding) == true ?
-      Get.toNamed(AppRoutes.login) : Get.toNamed(AppRoutes.onBoarding);
+      if( LocalStorage.getBool(GetXStorageConstants.isUserLogged) == true) {
+        Get.toNamed(AppRoutes.dashBoard);
+      }
+      else {
+        LocalStorage.getBool(GetXStorageConstants.onBoarding) == true ?
+        Get.toNamed(AppRoutes.login) : Get.toNamed(AppRoutes.onBoarding);
+      }
+
     });
   }
 

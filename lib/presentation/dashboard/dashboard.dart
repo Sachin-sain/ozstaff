@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
-import 'package:ozstaff/presentation/attendence_punch/attendance_punch.dart';
 import 'package:ozstaff/presentation/chat/chat.dart';
 import 'package:ozstaff/presentation/home/homepage.dart';
-import 'package:ozstaff/presentation/job_detail/job_detail.dart';
 import 'package:ozstaff/presentation/jobs/jobs.dart';
 import 'package:ozstaff/presentation/shift/shift.dart';
-import 'package:ozstaff/presentation/shift/shift_detail.dart';
 import 'package:ozstaff/presentation/ticket/ticket.dart';
 import 'package:ozstaff/widgets/navbar.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
+
+import '../../datasource/remote/models/response/otp_response.dart';
 
 class DashBoard extends StatefulWidget {
   int index;
@@ -25,9 +25,10 @@ class DashBoard extends StatefulWidget {
 }
 
 class _DashBoardState extends State<DashBoard> {
-
+   List<AvailabilityReason>? reason;
   @override
   void initState() {
+    reason = Get.arguments['reason'];
     super.initState();
   }
 
@@ -38,7 +39,7 @@ class _DashBoardState extends State<DashBoard> {
       child: OZScaffold(
         safeArea: widget.index == 0 ? AppColors.scaffold : AppColors.white,
         bottom: false,
-          body:  callPage(widget.index),
+          body:  callPage(widget.index,reason: reason),
           bottomNavigationBar: OzBottomBar(
             currentIndex: widget.index,
             backgroundColor: AppColors.blackButton,
@@ -122,10 +123,10 @@ class _DashBoardState extends State<DashBoard> {
   }
 }
 
-Widget? callPage(int i) {
+Widget? callPage(int i, {List<AvailabilityReason>? reason}) {
   switch (i) {
     case 0:
-      return const HomePage();
+      return  HomePage(reason: reason);
 
     case 1:
       return const Jobs();

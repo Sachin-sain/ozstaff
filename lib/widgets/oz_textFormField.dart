@@ -44,117 +44,60 @@ class OzTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return heightEnable
-        ? SizedBox(
-            height: HeightDimensions.h_50,
-            child: TextFormField(
-              validator: validator,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              obscureText: isObscureText ?? false,
-              enableSuggestions: !(isObscureText ?? false),
-              autocorrect: !(isObscureText ?? false),
-              maxLines: maxlines ?? 1,
-              obscuringCharacter: "*",
-              style: style ??
-                  AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
-              cursorColor: AppColors.appColor,
-              controller: controller,
-              decoration: InputDecoration(
-                  floatingLabelBehavior: floatingLabelBehavior,
-                  prefixIcon: prefixIcon,
-                  suffixIcon: sufixIcon,
-                  filled: true,
-                  fillColor: color ?? AppColors.scaffold,
-                  enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          borderRadius ?? HeightDimensions.h_20),
-                      borderSide: BorderSide(
-                        color: borderColor ?? const Color(0xFFD8D8D8),
-                      )),
-                  errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          borderRadius ?? HeightDimensions.h_20),
-                      borderSide: BorderSide(
-                        color: borderColor ?? const Color(0xFFD8D8D8),
-                      )),
-                  focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          borderRadius ?? HeightDimensions.h_20),
-                      borderSide: BorderSide(
-                        color: borderColor ?? const Color(0xFFD8D8D8),
-                      )),
-                  focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          borderRadius ?? HeightDimensions.h_20),
-                      borderSide: BorderSide(
-                        color: borderColor ?? const Color(0xFFD8D8D8),
-                      )),
-                  border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  labelText: label ?? '',
-                  hintText: hintText ?? '',
-                  floatingLabelStyle: boldStyle
-                      ? AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_18, color: Colors.black)
-                      : AppTextStyle.normalTextStyle(
-                          FontSize.sp_18, Colors.black),
-                  labelStyle: AppTextStyle.normalTextStyle(
-                      FontSize.sp_14, Colors.black)),
-            ),
-          )
-        : TextFormField(
-            maxLines: maxlines ?? 1,
-            style: style ??
-                AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
-            cursorColor: AppColors.appColor,
-            validator: validator,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            controller: controller,
-            obscuringCharacter: "*",
-            obscureText: isObscureText ?? false,
-            enableSuggestions: !(isObscureText ?? false),
-            autocorrect: !(isObscureText ?? false),
-            decoration: InputDecoration(
-                prefixIcon: prefixIcon,
-                suffixIcon: sufixIcon,
-                floatingLabelBehavior: floatingLabelBehavior,
-                filled: true,
-                fillColor: color ?? AppColors.scaffold,
-                errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                focusedErrorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                border: const OutlineInputBorder(borderSide: BorderSide.none),
-                labelText: label ?? 'label',
-                alignLabelWithHint: true,
-                hintText: hintText ?? '',
-                floatingLabelStyle: boldStyle
-                    ? AppTextStyle.themeBoldNormalTextStyle(
-                        fontSize: FontSize.sp_18, color: Colors.black)
-                    : AppTextStyle.normalTextStyle(
-                        FontSize.sp_18, Colors.black),
-                labelStyle:
-                    AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
-          );
+    return  TextFormField(
+      validator: validator,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      obscureText: isObscureText ?? false,
+      enableSuggestions: !(isObscureText ?? false),
+      autocorrect: !(isObscureText ?? false),
+      maxLines: maxlines ?? 1,
+      obscuringCharacter: "*",
+      style: style ??
+          AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
+      cursorColor: AppColors.appColor,
+      controller: controller,
+      decoration: InputDecoration(
+          isDense: true,
+          floatingLabelBehavior: floatingLabelBehavior,
+          prefixIcon: prefixIcon,
+          suffixIcon: sufixIcon,
+          filled: true,
+          fillColor: color ?? AppColors.scaffold,
+          enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(
+                  borderRadius ?? HeightDimensions.h_20),
+              borderSide: BorderSide(
+                color: borderColor ?? const Color(0xFFD8D8D8),
+              )),
+          errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(
+                  borderRadius ?? HeightDimensions.h_20),
+              borderSide: BorderSide(
+                color: borderColor ?? const Color(0xFFD8D8D8),
+              )),
+          focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(
+                  borderRadius ?? HeightDimensions.h_20),
+              borderSide: BorderSide(
+                color: borderColor ?? const Color(0xFFD8D8D8),
+              )),
+          focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(
+                  borderRadius ?? HeightDimensions.h_20),
+              borderSide: BorderSide(
+                color: borderColor ?? const Color(0xFFD8D8D8),
+              )),
+          border: const OutlineInputBorder(borderSide: BorderSide.none),
+          labelText: label ?? '',
+          hintText: hintText ?? '',
+          floatingLabelStyle: boldStyle
+              ? AppTextStyle.themeBoldNormalTextStyle(
+                  fontSize: FontSize.sp_18, color: Colors.black)
+              : AppTextStyle.normalTextStyle(
+                  FontSize.sp_18, Colors.black),
+          labelStyle: AppTextStyle.normalTextStyle(
+              FontSize.sp_14, Colors.black)),
+    );
   }
 }
 
@@ -171,83 +114,49 @@ class OzTextLabelField extends StatelessWidget {
   final String? hintText;
   final String? Function(String?)? validator;
 
-  const OzTextLabelField(
-      {super.key,
-      this.height,
-      this.maxlines,
-      this.label,
-      this.validator,
-      this.prefixIcon,
-      this.controller,
-      this.color,
-      this.borderColor,
-      this.heightEnable = true,
-      this.borderRadius,
-      this.hintText});
+  const OzTextLabelField({super.key,
+    this.height,
+    this.maxlines,
+    this.label,
+    this.validator,
+    this.prefixIcon,
+    this.controller,
+    this.color,
+    this.borderColor,
+    this.heightEnable = true,
+    this.borderRadius,
+    this.hintText});
 
   @override
   Widget build(BuildContext context) {
-    return heightEnable
-        ? SizedBox(
-            height: HeightDimensions.h_50,
-            child: TextFormField(
-              maxLines: maxlines ?? 1,
-              validator: validator,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
-              cursorColor: AppColors.appColor,
-              controller: controller,
-              decoration: InputDecoration(
-                prefixIcon: prefixIcon,
-                filled: true,
-                fillColor: color ?? AppColors.scaffold,
-                enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                border: const OutlineInputBorder(borderSide: BorderSide.none),
-                hintText: hintText ?? '',
-              ),
-            ),
-          )
-        : TextFormField(
-            maxLines: maxlines ?? 1,
-            validator: validator,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
-            cursorColor: AppColors.appColor,
-            controller: controller,
-            decoration: InputDecoration(
-                prefixIcon: prefixIcon,
-                filled: true,
-                fillColor: color ?? AppColors.scaffold,
-                enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        borderRadius ?? HeightDimensions.h_20),
-                    borderSide: BorderSide(
-                      color: borderColor ?? const Color(0xFFD8D8D8),
-                    )),
-                border: const OutlineInputBorder(borderSide: BorderSide.none),
-                labelText: label ?? 'label',
-                alignLabelWithHint: true,
-                floatingLabelStyle:
-                    AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
-                labelStyle:
-                    AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
-          );
+    return TextFormField(
+      maxLines: maxlines ?? 1,
+      validator: validator,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
+      cursorColor: AppColors.appColor,
+      controller: controller,
+      decoration: InputDecoration(
+        isDense: true,
+        helperText: " ",
+        prefixIcon: prefixIcon,
+        filled: true,
+        fillColor: color ?? AppColors.scaffold,
+        enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(
+                borderRadius ?? HeightDimensions.h_20),
+            borderSide: BorderSide(
+              color: borderColor ?? const Color(0xFFD8D8D8),
+            )),
+        focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(
+                borderRadius ?? HeightDimensions.h_20),
+            borderSide: BorderSide(
+              color: borderColor ?? const Color(0xFFD8D8D8),
+            )),
+        border: const OutlineInputBorder(borderSide: BorderSide.none),
+        hintText: hintText ?? '',
+      ),
+    );
   }
 }

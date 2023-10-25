@@ -2,6 +2,11 @@ class GetXStorageConstants {
   static const authToken = "Authorization";
   static const onBoarding = "onBoarding";
   static const userId = "userId";
+  static const userName = "userName";
+  static const email = "email";
+  static const isUserLogged = "isUserLogged";
+  static const profilePic = "profilePic";
+  static const availability = "availability";
 }
 
 class Constants {
@@ -20,4 +25,6 @@ class ControllerBuilders {
   static String otp = 'Otp';
   static String createPassword = 'CreatePassword';
   static String reportController = 'reportController';
+  static String logoutController = 'logoutController';
+  static String homeController = 'homeController';
 }

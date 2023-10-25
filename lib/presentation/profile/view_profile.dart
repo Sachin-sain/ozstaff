@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
+import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
@@ -54,14 +56,14 @@ class ViewProfile extends StatelessWidget {
               OzContainer(
                   height: HeightDimensions.h_120,
                   width: HeightDimensions.h_120,
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     shape: BoxShape.circle,
-                    image: DecorationImage(image: AssetImage(Images.person3))
+                    image: DecorationImage(fit: BoxFit.cover,image: NetworkImage(LocalStorage.getString(GetXStorageConstants.profilePic)))
                   ),
                   ),
               VerticalSpacing(height: HeightDimensions.h_5),
-              OZTextWidget(title: 'Allie Grater', style: AppTextStyle.themeBoldTextStyle(fontSize: FontSize.sp_20)),
-              OZTextWidget(title: 'Alliegrater@gmail.com', style: AppTextStyle.normalTextStyle( FontSize.sp_12,AppColors.black)),
+              OZTextWidget(title: LocalStorage.getString(GetXStorageConstants.userName), style: AppTextStyle.themeBoldTextStyle(fontSize: FontSize.sp_20)),
+              OZTextWidget(title: LocalStorage.getString(GetXStorageConstants.email), style: AppTextStyle.normalTextStyle( FontSize.sp_12,AppColors.black)),
               VerticalSpacing(height: HeightDimensions.h_15),
               OzContainer(
                 padding: EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15,top: HeightDimensions.h_12,bottom: HeightDimensions.h_12),

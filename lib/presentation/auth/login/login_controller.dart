@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/failures.dart';
-import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/login_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/phone_login_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
@@ -14,6 +13,8 @@ class LoginController extends GetxController {
   bool email = true;
   bool phone = false;
   bool buttonLoading = false;
+  bool isEyeON = true;
+  bool isRemember = false;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
   TextEditingController emailTextController = TextEditingController();
@@ -32,6 +33,15 @@ class LoginController extends GetxController {
     update([ControllerBuilders.loginController]);
   }
 
+  onEye() {
+    isEyeON = !isEyeON;
+    update([ControllerBuilders.loginController]);
+  }
+
+  onRemember() {
+    isRemember = !isRemember;
+    update([ControllerBuilders.loginController]);
+  }
 
   login(BuildContext context) async {
     if(formKey.currentState!.validate()) {
@@ -52,8 +62,6 @@ class LoginController extends GetxController {
         }
       }, (r) {
         String message = r.message ?? '';
-        LocalStorage.writeString(GetXStorageConstants.userId, r.data?.id.toString() ?? '');
-        LocalStorage.setAuthToken(r.data?.token ?? '');
         ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
         Get.toNamed(AppRoutes.otp,arguments: {

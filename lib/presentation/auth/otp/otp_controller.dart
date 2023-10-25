@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/failures.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/otp_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
@@ -37,7 +38,16 @@ class OtpController extends GetxController {
         String message = r.message ?? '';
         ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
-        Get.toNamed(AppRoutes.dashBoard);
+        LocalStorage.writeString(GetXStorageConstants.userId, r.data?.id.toString() ?? '');
+        LocalStorage.writeString(GetXStorageConstants.userName, "${r.data?.firstName.toString()} ${r.data?.lastName.toString()}" ?? '');
+        LocalStorage.writeString(GetXStorageConstants.email, r.data?.email ?? '');
+        LocalStorage.setAuthToken(r.data?.token ?? '');
+        LocalStorage.writeBool(GetXStorageConstants.isUserLogged, true);
+        LocalStorage.writeString(GetXStorageConstants.availability, r.data?.employeeType.toString() ?? '');
+        LocalStorage.writeString(GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
+        Get.toNamed(AppRoutes.dashBoard,arguments: {
+          'reason' : r.data?.availabilityReason
+        });
         update([ControllerBuilders.otp]);
       }
       );

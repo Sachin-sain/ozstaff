@@ -7,4 +7,6 @@ class Apis {
   static const createPassword = '$baseUrl/create-password';
   static const reportTypes = '$baseUrl/report-types';
   static const sessionLogin = '$baseUrl/session-login';
+  static const logout = '$baseUrl/logout';
+  static const changeAvailabiltiy = '$baseUrl/change-availability';
 }

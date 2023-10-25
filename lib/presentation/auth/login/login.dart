@@ -243,8 +243,8 @@ class _LoginState extends State<Login> {
                                     child: Column(
                                         children: [
                                           OzTextField(
-                                            heightEnable: true,
                                             height: HeightDimensions.h_50,
+                                            floatingLabelBehavior: FloatingLabelBehavior.auto,
                                             controller: controller.emailTextController,
                                               label: "Email",
                                               validator: Validator.emailValidate,
@@ -258,14 +258,24 @@ class _LoginState extends State<Login> {
                                             height: HeightDimensions.h_50,
                                             controller: controller.passwordTextController,
                                             label: "Password",
-                                            isObscureText: true,
+                                            isObscureText: controller.isEyeON,
                                             validator: Validator.passwordValidate,
                                             prefixIcon: Image.asset(
                                                 Images.password,
                                                 scale: 3.5),
-                                            sufixIcon: Image.asset(
-                                                Images.passwordVisible,
-                                                scale: 3.5),
+                                            sufixIcon: controller.isEyeON == true ? GestureDetector(
+                                              onTap: () {
+                                                controller.onEye();
+                                              },
+                                                child: Image.asset(Images.eyesOff,scale: 6.5,)) :
+                                            GestureDetector(
+                                              onTap: () {
+                                                controller.onEye();
+                                              },
+                                              child: Image.asset(
+                                                  Images.passwordVisible,
+                                                  scale: 3.5),
+                                            ),
                                           ),
                                           VerticalSpacing(
                                               height: HeightDimensions.h_15),
@@ -279,26 +289,22 @@ class _LoginState extends State<Login> {
                                               children: [
                                                 Row(
                                                   children: [
-                                                    OzContainer(
-                                                      height:
-                                                          HeightDimensions.h_10,
-                                                      width:
-                                                          HeightDimensions.h_10,
-                                                      decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(4),
-                                                          border: Border.all(
-                                                              color: AppColors
-                                                                  .appColor)),
-                                                    ),
-                                                    HorizontalSpacing(
+                                                    GestureDetector(
+                                                      onTap : ()=> controller.onRemember(),
+                                                      child: OzContainer(
+                                                        height:
+                                                            HeightDimensions.h_10,
                                                         width:
-                                                            WidthDimensions.w_8),
+                                                            HeightDimensions.h_10,
+                                                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(4),
+                                                            border: Border.all(color: AppColors.appColor)),
+                                                        child: controller.isRemember ? const Icon(Icons.check,size: 8,color: AppColors.appColor,) : const SizedBox.shrink(),
+                                                      ),
+                                                    ),
+                                                    HorizontalSpacing(width: WidthDimensions.w_8),
                                                     OZTextWidget(
                                                         title: 'Remember me',
-                                                        style: AppTextStyle
-                                                            .normalTextStyle(
+                                                        style: AppTextStyle.normalTextStyle(
                                                                 FontSize.sp_14,
                                                                 Colors.black)),
                                                   ],

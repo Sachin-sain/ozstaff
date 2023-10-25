@@ -1,4 +1,3 @@
-
 import 'package:dartz/dartz.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/constants.dart';
@@ -13,6 +12,7 @@ import 'package:ozstaff/datasource/remote/models/request/phone_login_request.dar
 import 'package:ozstaff/datasource/remote/models/request/session_login_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/commonResponse.dart';
 import 'package:ozstaff/datasource/remote/models/response/login_response.dart';
+import 'package:ozstaff/datasource/remote/models/response/otp_response.dart';
 import 'package:ozstaff/datasource/remote/services/apis.dart';
 import 'package:ozstaff/datasource/remote/services/dio/rest_client.dart';
 import 'package:ozstaff/domain/repository/auth_repository.dart';
@@ -54,10 +54,10 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, CommonResponse>> otp(OtpRequest request) async{
+  Future<Either<Failure, OtpResponse>> otp(OtpRequest request) async{
     try{
       final response = await _restClient.post(url: Apis.otp, request: request.toJson());
-      return Right(commonResponseFromJson(response));
+      return Right(otpResponseFromJson(response));
     } on ApiException catch (e) {
       return Left(ServerFailure(e.message ?? '',e.type));
     }
@@ -81,6 +81,16 @@ class AuthRepositoryImpl implements AuthRepository {
       final response = await _restClient.post(url: Apis.sessionLogin, request: request.toJson(),params: {
         "id" : int.parse(LocalStorage.getString(GetXStorageConstants.userId))
       });
+      return Right(commonResponseFromJson(response));
+    } on ApiException catch (e) {
+      return Left(ServerFailure(e.message ?? '' , e.type));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CommonResponse>> logout() async {
+    try{
+      final response = await _restClient.get(url: Apis.logout);
       return Right(commonResponseFromJson(response));
     } on ApiException catch (e) {
       return Left(ServerFailure(e.message ?? '' , e.type));
