@@ -27,6 +27,7 @@ class ProfileController extends GetxController {
         ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
         Get.toNamed(AppRoutes.login);
+        Get.reset();
         LocalStorage.clear();
         update([ControllerBuilders.logoutController]);
       }
