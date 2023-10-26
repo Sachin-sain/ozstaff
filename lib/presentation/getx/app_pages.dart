@@ -92,6 +92,9 @@ class AppPages {
       transition: transition,
       name: AppRoutes.viewProfile,
       page: () =>  const ViewProfile(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<ProfileController>(() => ProfileController());
+        })
     ),
 
     GetPage(

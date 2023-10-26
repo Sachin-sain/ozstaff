@@ -9,4 +9,5 @@ class Apis {
   static const sessionLogin = '$baseUrl/session-login';
   static const logout = '$baseUrl/logout';
   static const changeAvailabiltiy = '$baseUrl/change-availability';
+  static const profile = '$baseUrl/profile';
 }
