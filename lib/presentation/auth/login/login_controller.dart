@@ -65,8 +65,8 @@ class LoginController extends GetxController {
           update([ControllerBuilders.loginController]);
         }
       }, (r) {
-        String message = r.message ?? '';
-        ToastUtils.showCustomToast(context, message, true);
+        // String message = r.message ?? '';
+        // ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
         Get.toNamed(AppRoutes.otp,
             arguments: {'email': emailTextController.text, 'type': "email"});

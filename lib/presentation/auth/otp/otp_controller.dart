@@ -36,8 +36,8 @@ class OtpController extends GetxController {
           update([ControllerBuilders.otp]);
         }
       }, (r) {
-        String message = r.message ?? '';
-        ToastUtils.showCustomToast(context, message, true);
+        // String message = r.message ?? '';
+        // ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
         LocalStorage.writeString(
             GetXStorageConstants.userId, r.data?.id.toString() ?? '');
