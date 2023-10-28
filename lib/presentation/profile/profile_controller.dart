@@ -1,58 +1,64 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/response/profile_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/profile_repository_impl.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class ProfileController extends GetxController {
   bool buttonLoading = false;
+
   Data? profile;
   final AuthRepositoryImpl authRepositoryImpl = AuthRepositoryImpl();
   final ProfileRepositoryImpl profileRepositoryImpl = ProfileRepositoryImpl();
 
   logout(BuildContext context) async {
-      buttonLoading = true;
-      update([ControllerBuilders.logoutController]);
-      var data = await authRepositoryImpl.logout();
-      data.fold((l) {
-        if (l is ServerFailure) {
-          ToastUtils.showCustomToast(context, l.message ?? '', false);
-          buttonLoading = false;
-          Navigator.pop(context);
-          update([ControllerBuilders.loginController]);
-        }
-      }, (r) {
-        String message = r.message ?? '';
-        ToastUtils.showCustomToast(context, message, true);
+    buttonLoading = true;
+    update([ControllerBuilders.logoutController]);
+    var data = await authRepositoryImpl.logout();
+    data.fold((l) {
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message ?? '', false);
         buttonLoading = false;
-        Get.toNamed(AppRoutes.login);
-        Get.reset();
-        LocalStorage.clear();
-        update([ControllerBuilders.logoutController]);
+        Navigator.pop(context);
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.loginController]);
       }
-      );
+    }, (r) {
+      String message = r.message ?? '';
+      ToastUtils.showCustomToast(context, message, true);
+      buttonLoading = false;
+      logoutUser();
       update([ControllerBuilders.logoutController]);
-    }
+    });
+    update([ControllerBuilders.logoutController]);
+  }
 
   getProfile(BuildContext context) async {
     buttonLoading = true;
     var data = await profileRepositoryImpl.getProfile();
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message ?? '', false);
+        ToastUtils.showCustomToast(context, l.message, false);
         buttonLoading = false;
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
         update([ControllerBuilders.loginController]);
       }
     }, (r) {
       profile = r.data;
       update([ControllerBuilders.logoutController]);
-    }
-    );
+    });
     update([ControllerBuilders.logoutController]);
   }
-  }
+}

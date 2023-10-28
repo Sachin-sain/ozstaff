@@ -8,20 +8,18 @@ import 'package:ozstaff/datasource/remote/services/base_client.dart';
 import 'package:ozstaff/datasource/remote/services/base_services.dart';
 
 class RestClient implements BaseService {
-
   var dioInstance = BaseNetworkClient();
 
   @override
   Future get({required String url, Map<String, dynamic>? params}) async {
     try {
-      final response = await dioInstance
-          .getNetworkClient
-          .get(url, queryParameters: params);
+      final response =
+          await dioInstance.getNetworkClient.get(url, queryParameters: params);
       return response.data;
     } catch (e) {
       if (e is DioError) {
-        if (e.error is Dio.LogoutException) {
-          throw Dio.LogoutException(e.error.toString());
+        if (e.response?.statusCode == 401) {
+          throw Dio.LogoutException(Constants.logoutMessage);
         } else {
           Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
           final String message = errorResponse['message'];
@@ -35,21 +33,19 @@ class RestClient implements BaseService {
     }
   }
 
-
   @override
   Future post(
-      {required String url, required Map<String, dynamic> request,Map<String, dynamic>? params}) async {
+      {required String url,
+      required Map<String, dynamic> request,
+      Map<String, dynamic>? params}) async {
     try {
-      final response = await dioInstance.getNetworkClient.post(
-          url,
-          data: request,
-          queryParameters: params
-      );
+      final response = await dioInstance.getNetworkClient
+          .post(url, data: request, queryParameters: params);
       return response.data;
     } catch (e) {
       if (e is DioError) {
-        if (e.error is Dio.LogoutException) {
-          throw Dio.LogoutException(e.error.toString());
+        if (e.response?.statusCode == 401) {
+          throw Dio.LogoutException(Constants.logoutMessage);
         } else {
           Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
           final String message = errorResponse['message'];
@@ -67,14 +63,13 @@ class RestClient implements BaseService {
   Future put(
       {required String url, required Map<String, dynamic> request}) async {
     try {
-      final response = await dioInstance
-          .getNetworkClient
-          .put(url, data: request);
+      final response =
+          await dioInstance.getNetworkClient.put(url, data: request);
       return response.data;
     } catch (e) {
       if (e is DioError) {
-        if (e.error is Dio.LogoutException) {
-          throw Dio.LogoutException(e.error.toString());
+        if (e.response?.statusCode == 401) {
+          throw Dio.LogoutException(Constants.logoutMessage);
         } else {
           Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
           final String message = errorResponse['message'];
@@ -92,16 +87,14 @@ class RestClient implements BaseService {
   Future delete(
       {required String url, required Map<String, dynamic> request}) async {
     try {
-      final response = await dioInstance
-          .getNetworkClient
-          .delete(url, data: request);
+      final response =
+          await dioInstance.getNetworkClient.delete(url, data: request);
       return response.data;
-    } catch(e){
+    } catch (e) {
       if (kDebugMode) {
         print(e);
       }
     }
     throw Dio.ServerException(Constants.someThingWentWrong);
   }
-
 }

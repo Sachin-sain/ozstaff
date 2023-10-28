@@ -13,7 +13,7 @@ class ToastUtils {
     if (toastTimer == null || !(toastTimer?.isActive ?? false)) {
       _overlayEntry = createOverlayEntry(context, message, isSuccess);
       Overlay.of(context).insert(_overlayEntry!);
-      toastTimer = Timer(const Duration(seconds: 2), () {
+      toastTimer = Timer(const Duration(seconds: 3), () {
         if (_overlayEntry != null) {
           _overlayEntry?.remove();
         }
@@ -48,8 +48,10 @@ class ToastUtils {
                 children: <Widget>[
                   Visibility(
                     visible: isSuccess,
-                    child:  Icon(
-                      isSuccess ? CupertinoIcons.checkmark_circle_fill : Icons.cancel,
+                    child: Icon(
+                      isSuccess
+                          ? CupertinoIcons.checkmark_circle_fill
+                          : Icons.cancel,
                       color: isSuccess ? Colors.green : Colors.red,
                     ),
                   ),
@@ -57,11 +59,11 @@ class ToastUtils {
                     padding: const EdgeInsets.only(left: 12, right: 8),
                     child: SizedBox(
                       width: 210,
-                      child: Text(
-                          message,
+                      child: Text(message,
                           maxLines: 3,
-                          style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_12,color: isSuccess ? Colors.green : Colors.red)
-                      ),
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_12,
+                              color: isSuccess ? Colors.green : Colors.red)),
                     ),
                   )
                 ],

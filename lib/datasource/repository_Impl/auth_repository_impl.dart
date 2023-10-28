@@ -18,7 +18,6 @@ import 'package:ozstaff/datasource/remote/services/dio/rest_client.dart';
 import 'package:ozstaff/domain/repository/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-
   final _restClient = Get.find<RestClient>();
 
   @override
@@ -28,25 +27,16 @@ class AuthRepositoryImpl implements AuthRepository {
           url: Apis.login, request: loginParams.toJson());
       return Right(loginResponseFromJson(response));
     } on ApiException catch (e) {
-      return Left(ServerFailure(e.message ?? '' , e.type));
+      return Left(ServerFailure(e.message ?? '', e.type));
     }
   }
 
   @override
-  Future<Either<Failure, CommonResponse>> phoneLogin(PhoneLoginRequest phoneParams) async {
+  Future<Either<Failure, CommonResponse>> phoneLogin(
+      PhoneLoginRequest phoneParams) async {
     try {
       final response = await _restClient.post(
           url: Apis.phoneLogin, request: phoneParams.toJson());
-      return Right(commonResponseFromJson(response));
-    } on ApiException catch (e) {
-      return Left(ServerFailure(e.message ?? '' , e.type));
-    }
-  }
-
-  @override
-  Future<Either<Failure, CommonResponse>> forgotPassword(ForgotPasswordRequest forgotPasswordRequest) async {
-    try{
-      final response = await _restClient.post(url: Apis.forgotPassword, request: forgotPasswordRequest.toJson());
       return Right(commonResponseFromJson(response));
     } on ApiException catch (e) {
       return Left(ServerFailure(e.message ?? '', e.type));
@@ -54,46 +44,67 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, OtpResponse>> otp(OtpRequest request) async{
-    try{
-      final response = await _restClient.post(url: Apis.otp, request: request.toJson());
+  Future<Either<Failure, CommonResponse>> forgotPassword(
+      ForgotPasswordRequest forgotPasswordRequest) async {
+    try {
+      final response = await _restClient.post(
+          url: Apis.forgotPassword, request: forgotPasswordRequest.toJson());
+      return Right(commonResponseFromJson(response));
+    } on ApiException catch (e) {
+      return Left(ServerFailure(e.message ?? '', e.type));
+    }
+  }
+
+  @override
+  Future<Either<Failure, OtpResponse>> otp(OtpRequest request) async {
+    try {
+      final response =
+          await _restClient.post(url: Apis.otp, request: request.toJson());
       return Right(otpResponseFromJson(response));
     } on ApiException catch (e) {
-      return Left(ServerFailure(e.message ?? '',e.type));
+      return Left(ServerFailure(e.message ?? '', e.type));
     }
   }
 
   @override
-  Future<Either<Failure, CommonResponse>> createPassword(CreatePasswordRequest request) async {
-    try{
-      final response = await _restClient.post(url: Apis.createPassword, request: request.toJson(),params: {
-        "id" : int.parse(LocalStorage.getString(GetXStorageConstants.userId))
-      });
+  Future<Either<Failure, CommonResponse>> createPassword(
+      CreatePasswordRequest request) async {
+    try {
+      final response = await _restClient.post(
+          url: Apis.createPassword,
+          request: request.toJson(),
+          params: {
+            "id": int.parse(LocalStorage.getString(GetXStorageConstants.userId))
+          });
       return Right(commonResponseFromJson(response));
     } on ApiException catch (e) {
-      return Left(ServerFailure(e.message ?? '' , e.type));
+      return Left(ServerFailure(e.message ?? '', e.type));
     }
   }
 
   @override
-  Future<Either<Failure, CommonResponse>> sessionLogin(SessionLoginRequest request) async {
-    try{
-      final response = await _restClient.post(url: Apis.sessionLogin, request: request.toJson(),params: {
-        "id" : int.parse(LocalStorage.getString(GetXStorageConstants.userId))
-      });
+  Future<Either<Failure, CommonResponse>> sessionLogin(
+      SessionLoginRequest request) async {
+    try {
+      final response = await _restClient.post(
+          url: Apis.sessionLogin,
+          request: request.toJson(),
+          params: {
+            "id": int.parse(LocalStorage.getString(GetXStorageConstants.userId))
+          });
       return Right(commonResponseFromJson(response));
     } on ApiException catch (e) {
-      return Left(ServerFailure(e.message ?? '' , e.type));
+      return Left(ServerFailure(e.message ?? '', e.type));
     }
   }
 
   @override
   Future<Either<Failure, CommonResponse>> logout() async {
-    try{
+    try {
       final response = await _restClient.get(url: Apis.logout);
       return Right(commonResponseFromJson(response));
     } on ApiException catch (e) {
-      return Left(ServerFailure(e.message ?? '' , e.type));
+      return Left(ServerFailure(e.message, e.type));
     }
   }
 }

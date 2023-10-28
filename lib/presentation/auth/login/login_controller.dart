@@ -17,9 +17,11 @@ class LoginController extends GetxController {
   bool isRemember = false;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
-  TextEditingController emailTextController = TextEditingController();
+  TextEditingController emailTextController =
+      TextEditingController(text: kDebugMode ? 'test@ozstaff.com' : '');
   TextEditingController phoneController = TextEditingController();
-  TextEditingController passwordTextController = TextEditingController();
+  TextEditingController passwordTextController =
+      TextEditingController(text: kDebugMode ? 'Demo@2023' : '');
   AuthRepositoryImpl repositoryImpl = AuthRepositoryImpl();
 
   onEmail() {
@@ -27,6 +29,7 @@ class LoginController extends GetxController {
     phone = false;
     update([ControllerBuilders.loginController]);
   }
+
   onPhone() {
     email = false;
     phone = true;
@@ -44,15 +47,16 @@ class LoginController extends GetxController {
   }
 
   login(BuildContext context) async {
-    if(formKey.currentState!.validate()) {
+    if (formKey.currentState!.validate()) {
       buttonLoading = true;
       update([ControllerBuilders.loginController]);
       var request = LoginRequest(
           email: emailTextController.text,
           password: passwordTextController.text,
           deviceToken: 'abc',
-          deviceType: defaultTargetPlatform == TargetPlatform.android ? "android" : 'ios'
-      );
+          deviceType: defaultTargetPlatform == TargetPlatform.android
+              ? "android"
+              : 'ios');
       var data = await repositoryImpl.login(request);
       data.fold((l) {
         if (l is ServerFailure) {
@@ -64,26 +68,19 @@ class LoginController extends GetxController {
         String message = r.message ?? '';
         ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
-        Get.toNamed(AppRoutes.otp,arguments: {
-          'email' : emailTextController.text,
-          'type' : "email"
-        });
+        Get.toNamed(AppRoutes.otp,
+            arguments: {'email': emailTextController.text, 'type': "email"});
         update([ControllerBuilders.loginController]);
-      }
-      );
+      });
       update([ControllerBuilders.loginController]);
-    }
-    else{}
-
+    } else {}
   }
 
   phoneLogin(BuildContext context) async {
     if (phoneKey.currentState!.validate()) {
       buttonLoading = true;
       update([ControllerBuilders.loginController]);
-      var request = PhoneLoginRequest(
-          mobile: phoneController.text
-      );
+      var request = PhoneLoginRequest(mobile: phoneController.text);
       var data = await repositoryImpl.phoneLogin(request);
       data.fold((l) {
         if (l is ServerFailure) {
@@ -95,15 +92,13 @@ class LoginController extends GetxController {
         String message = r.message ?? '';
         ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
-        Get.toNamed(AppRoutes.otp,arguments: {
-          'mobile' : phoneController.text,
-          'type' : "mobile",
+        Get.toNamed(AppRoutes.otp, arguments: {
+          'mobile': phoneController.text,
+          'type': "mobile",
         });
         update([ControllerBuilders.loginController]);
-      }
-      );
+      });
       update([ControllerBuilders.loginController]);
     } else {}
   }
-
 }

@@ -17,17 +17,24 @@ import '../../datasource/remote/models/response/otp_response.dart';
 
 class DashBoard extends StatefulWidget {
   int index;
-  DashBoard({Key? key,this.index = 0}) : super(key: key);
+  DashBoard({Key? key, this.index = 0}) : super(key: key);
 
   @override
   State<DashBoard> createState() => _DashBoardState();
 }
 
 class _DashBoardState extends State<DashBoard> {
-   List<AvailabilityReason>? reason;
+  List<AvailabilityReason>? reason;
   @override
   void initState() {
-    reason = Get.arguments['reason'];
+    // reason = Get.arguments['reason'];
+    reason = [
+      AvailabilityReason(reasonName: 'Personal Reasons'),
+      AvailabilityReason(reasonName: 'Not Well'),
+      AvailabilityReason(reasonName: 'Other'),
+      AvailabilityReason(reasonName: 'working elsewhere'),
+      AvailabilityReason(reasonName: 'working outside Ozstaff')
+    ];
     super.initState();
   }
 
@@ -36,9 +43,9 @@ class _DashBoardState extends State<DashBoard> {
     return WillPopScope(
       onWillPop: () async => false,
       child: OZScaffold(
-        safeArea: widget.index == 0 ? AppColors.scaffold : AppColors.white,
-        bottom: false,
-          body:  callPage(widget.index,reason: reason),
+          safeArea: widget.index == 0 ? AppColors.scaffold : AppColors.white,
+          bottom: false,
+          body: callPage(widget.index, reason: reason),
           bottomNavigationBar: OzBottomBar(
             currentIndex: widget.index,
             backgroundColor: AppColors.blackButton,
@@ -52,53 +59,64 @@ class _DashBoardState extends State<DashBoard> {
                 activeIcon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
-                    child: Image.asset(Images.home,color: AppColors.white)),
+                    child: Image.asset(Images.home, color: AppColors.white)),
                 icon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
                     child: Image.asset(Images.home)),
-                title: OZTextWidget(title: "Home",style: AppTextStyle.themeBoldNormalTextStyle(
-                    fontSize: FontSize.sp_15,color: AppColors.white
-                ),),
+                title: OZTextWidget(
+                  title: "Home",
+                  style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_15, color: AppColors.white),
+                ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
-                    child: Image.asset(Images.job,color: AppColors.white)),
+                    child: Image.asset(Images.job, color: AppColors.white)),
                 icon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
                     child: Image.asset(Images.job)),
-                title: OZTextWidget(title: "Jobs",style: AppTextStyle.themeBoldNormalTextStyle(
-                    fontSize: FontSize.sp_15,color: AppColors.white
-                ),),
+                title: OZTextWidget(
+                  title: "Jobs",
+                  style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_15, color: AppColors.white),
+                ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
-                    child: Image.asset(Images.shift,color: AppColors.white,)),
+                    child: Image.asset(
+                      Images.shift,
+                      color: AppColors.white,
+                    )),
                 icon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
                     child: Image.asset(Images.shift)),
-                title: OZTextWidget(title: "Shift",style: AppTextStyle.themeBoldNormalTextStyle(
-                    fontSize: FontSize.sp_15,color: AppColors.white
-                ),),
+                title: OZTextWidget(
+                  title: "Shift",
+                  style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_15, color: AppColors.white),
+                ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
-                    child: Image.asset(Images.ticket,color: AppColors.white)),
+                    child: Image.asset(Images.ticket, color: AppColors.white)),
                 icon: SizedBox(
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
                     child: Image.asset(Images.ticket)),
-                title: OZTextWidget(title: "Ticket",style: AppTextStyle.themeBoldNormalTextStyle(
-                    fontSize: FontSize.sp_15,color: AppColors.white
-                ),),
+                title: OZTextWidget(
+                  title: "Ticket",
+                  style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_15, color: AppColors.white),
+                ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
@@ -112,9 +130,11 @@ class _DashBoardState extends State<DashBoard> {
                     height: HeightDimensions.h_20,
                     width: HeightDimensions.h_20,
                     child: Image.asset(Images.chat)),
-                title:  OZTextWidget(title: "Chat",style: AppTextStyle.themeBoldNormalTextStyle(
-                    fontSize: FontSize.sp_15,color: AppColors.white
-                ),),
+                title: OZTextWidget(
+                  title: "Chat",
+                  style: AppTextStyle.themeBoldNormalTextStyle(
+                      fontSize: FontSize.sp_15, color: AppColors.white),
+                ),
               ),
             ],
           )),
@@ -125,7 +145,7 @@ class _DashBoardState extends State<DashBoard> {
 Widget? callPage(int i, {List<AvailabilityReason>? reason}) {
   switch (i) {
     case 0:
-      return  HomePage(reason: reason);
+      return HomePage(reason: reason);
 
     case 1:
       return const Jobs();

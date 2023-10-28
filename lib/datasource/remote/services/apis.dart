@@ -10,4 +10,5 @@ class Apis {
   static const logout = '$baseUrl/logout';
   static const changeAvailabiltiy = '$baseUrl/change-availability';
   static const profile = '$baseUrl/profile';
+  static const similarJobs = '$baseUrl/similar-jobs';
 }

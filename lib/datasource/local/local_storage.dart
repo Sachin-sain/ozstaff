@@ -4,7 +4,6 @@ import 'package:ozstaff/constants/constants.dart';
 class LocalStorage {
   static final box = GetStorage();
 
-
   static void writeString(String key, String v) {
     box.write(key, v);
   }
@@ -14,13 +13,12 @@ class LocalStorage {
   }
 
   static void writeBool(String key, bool v) {
-    box.write(key, v );
+    box.write(key, v);
   }
 
   static bool getBool(String key) {
     return box.read(key) ?? false;
   }
-
 
   static void clearValueByKey(String key) {
     box.remove(key);
@@ -29,7 +27,6 @@ class LocalStorage {
   static void setAuthToken(String token) {
     box.write(GetXStorageConstants.authToken, token);
   }
-
 
   static String getAuthToken() {
     return box.read(GetXStorageConstants.authToken) ?? "";

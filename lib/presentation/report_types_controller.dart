@@ -1,9 +1,11 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/remote/models/response/report_types_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/report_repository_impl.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class ReportController extends GetxController {
@@ -18,6 +20,9 @@ class ReportController extends GetxController {
       if (l is ServerFailure) {
         ToastUtils.showCustomToast(context, l.message ?? '', false);
         isLoading = false;
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
         update([ControllerBuilders.reportController]);
       }
     }, (r) {
@@ -27,10 +32,7 @@ class ReportController extends GetxController {
       reportTypesList.addAll(r.data ?? []);
       ToastUtils.showCustomToast(context, message, true);
       update([ControllerBuilders.reportController]);
-    }
-    );
+    });
     update([ControllerBuilders.reportController]);
-
   }
-
 }
