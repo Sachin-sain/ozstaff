@@ -35,7 +35,7 @@ class Job {
   final String? locationName;
   final String? locationLatitude;
   final String? locationLongitude;
-  final Type? type;
+  final String? type;
   final String? positionName;
   final String? createdDate;
   final String? publishedOn;

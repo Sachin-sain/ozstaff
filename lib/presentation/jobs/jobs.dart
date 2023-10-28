@@ -7,27 +7,42 @@ import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/presentation/jobs/jobcontroller.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
+import 'package:ozstaff/utils/extensions.dart';
 
-class Jobs extends StatelessWidget {
+class Jobs extends StatefulWidget {
   const Jobs({super.key});
 
   @override
+  State<Jobs> createState() => _JobsState();
+}
+
+class _JobsState extends State<Jobs> {
+  final JobController jobController = Get.put(JobController());
+  @override
+  void initState() {
+    jobController.jobs(context);
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final JobController jobController = Get.put(JobController());
     return GetBuilder(
       id: ControllerBuilders.jobController,
       init: jobController,
       builder: (controller) {
+        final jobs = controller.getapplicableJobs();
         return OZScaffold(
             appBar: PreferredSize(
                 preferredSize: Size.fromHeight(HeightDimensions.h_60),
-                child: OzAppBar(title: controller.job ? 'Jobs' : 'My Jobs')),
+                child:
+                    OzAppBar(title: controller.isAllJob ? 'Jobs' : 'My Jobs')),
             body: SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.only(
@@ -55,7 +70,7 @@ class Jobs extends StatelessWidget {
                             },
                             child: OzContainer(
                               decoration: BoxDecoration(
-                                  color: controller.job
+                                  color: controller.isAllJob
                                       ? AppColors.appColor
                                       : AppColors.borderColorLight,
                                   borderRadius: BorderRadius.circular(12)),
@@ -64,7 +79,7 @@ class Jobs extends StatelessWidget {
                                   title: 'Jobs',
                                   style: AppTextStyle.themeBoldNormalTextStyle(
                                       fontSize: FontSize.sp_14,
-                                      color: controller.job
+                                      color: controller.isAllJob
                                           ? AppColors.white
                                           : Colors.black),
                                 ),
@@ -98,14 +113,18 @@ class Jobs extends StatelessWidget {
                       ),
                     ),
                     VerticalSpacing(height: HeightDimensions.h_20),
-                    controller.job
+                    controller.isAllJob
                         ? ListView.builder(
-                            itemCount: 5,
+                            itemCount: jobs.length,
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             itemBuilder: (c, i) {
+                              final job = jobs[i];
                               return GestureDetector(
-                                onTap: () => Get.toNamed(AppRoutes.jobDetail),
+                                onTap: () => Get.toNamed(AppRoutes.jobDetail,
+                                    arguments: {
+                                      'job': job,
+                                    }),
                                 child: OzContainer(
                                   margin: EdgeInsets.only(
                                       bottom: HeightDimensions.h_10),
@@ -125,7 +144,8 @@ class Jobs extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       OZTextWidget(
-                                          title: 'Store Person',
+                                          title: job.positionName ?? '',
+                                          maxLines: 2,
                                           style: AppTextStyle
                                               .themeBoldNormalTextStyle(
                                                   fontSize: FontSize.sp_26,
@@ -133,8 +153,8 @@ class Jobs extends StatelessWidget {
                                       VerticalSpacing(
                                           height: HeightDimensions.h_6),
                                       OZTextWidget(
-                                          title:
-                                              'Hiring Store person for Day shifts!!! It is an\nongoing role, Mon-Fri.',
+                                          title: job.shortDescription ?? '',
+                                          maxLines: 5,
                                           style: AppTextStyle.normalTextStyle(
                                               FontSize.sp_14, AppColors.black)),
                                       VerticalSpacing(
@@ -149,7 +169,10 @@ class Jobs extends StatelessWidget {
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_5),
                                           OZTextWidget(
-                                              title: '27 Nov',
+                                              title: job.publishDate
+                                                      ?.toDateString(DateFormats
+                                                          .ddMMMWithSpace) ??
+                                                  '',
                                               style:
                                                   AppTextStyle.normalTextStyle(
                                                       FontSize.sp_13,
@@ -171,12 +194,15 @@ class Jobs extends StatelessWidget {
                                               child: Image.asset(Images.watch)),
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_5),
-                                          OZTextWidget(
-                                              title: 'Casual',
-                                              style:
-                                                  AppTextStyle.normalTextStyle(
-                                                      FontSize.sp_13,
-                                                      AppColors.black)),
+                                          Expanded(
+                                            child: OZTextWidget(
+                                                title: job.type ?? '',
+                                                maxLines: 2,
+                                                style: AppTextStyle
+                                                    .normalTextStyle(
+                                                        FontSize.sp_13,
+                                                        AppColors.black)),
+                                          ),
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_10),
                                           OzContainer(
@@ -195,18 +221,22 @@ class Jobs extends StatelessWidget {
                                                   Image.asset(Images.location)),
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_5),
-                                          OZTextWidget(
-                                              title: 'Port Melbourne',
-                                              style:
-                                                  AppTextStyle.normalTextStyle(
-                                                      FontSize.sp_13,
-                                                      AppColors.black)),
+                                          Expanded(
+                                            child: OZTextWidget(
+                                                title: job.locationName ?? '',
+                                                maxLines: 2,
+                                                style: AppTextStyle
+                                                    .normalTextStyle(
+                                                        FontSize.sp_13,
+                                                        AppColors.black)),
+                                          ),
                                         ],
                                       ),
                                       VerticalSpacing(
                                           height: HeightDimensions.h_15),
                                       OZTextWidget(
-                                          title: '\$24-\$26/hr',
+                                          title:
+                                              '\$${job.minSalary}-\$${job.maxSalary}/hr',
                                           style: AppTextStyle
                                               .themeBoldSevenTextStyle(
                                                   fontSize: FontSize.sp_22,

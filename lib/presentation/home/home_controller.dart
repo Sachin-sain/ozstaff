@@ -19,7 +19,7 @@ import 'package:ozstaff/widgets/snackbar.dart';
 class HomeController extends GetxController {
   final HomeRepositoryImpl homeRepositoryImpl = HomeRepositoryImpl();
   final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
-  List<Job>? jobsList;
+  List<Job> jobsList = [];
 
   final controller = ValueNotifier<bool>(true);
   changeAvailability(BuildContext context, AvailabilityRequest req) async {
@@ -43,18 +43,23 @@ class HomeController extends GetxController {
     var data = await jobRepositoryImpl.jobs();
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message ?? '', false);
+        ToastUtils.showCustomToast(context, l.message, false);
         // loading = false;
       }
     }, (r) {
       String message = r.message ?? '';
-      if (message == 'Jobs') {
-        jobsList?.clear();
-        jobsList?.addAll(r.data ?? []);
-      }
+      // if (message == 'Jobs') {
+      jobsList.clear();
+      jobsList = r.data ?? [];
+      update([
+        ControllerBuilders.homeController,
+      ]);
+      //}
       ToastUtils.showCustomToast(context, message, true);
       //loading = false;
-      update([ControllerBuilders.homeController]);
+      update([
+        ControllerBuilders.homeController,
+      ]);
     });
   }
 }

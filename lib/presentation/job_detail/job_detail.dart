@@ -5,6 +5,7 @@ import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
@@ -12,149 +13,224 @@ import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
-class JobDetails extends StatelessWidget {
+class JobDetails extends StatefulWidget {
   const JobDetails({super.key});
 
   @override
+  State<JobDetails> createState() => _JobDetailsState();
+}
+
+class _JobDetailsState extends State<JobDetails> {
+  Job? job;
+  @override
+  void initState() {
+    job = Get.arguments['job'];
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return  OZScaffold(
+    return OZScaffold(
       safeArea: AppColors.white,
       bottomNavigationBar: Padding(
-        padding:  EdgeInsets.only(left: WidthDimensions.w_15,right:WidthDimensions.w_15, top: HeightDimensions.h_15),
+        padding: EdgeInsets.only(
+            left: WidthDimensions.w_15,
+            right: WidthDimensions.w_15,
+            top: HeightDimensions.h_15),
         child: OzContainer(
           padding: EdgeInsets.only(bottom: HeightDimensions.h_10),
-          decoration: const BoxDecoration(
-            color: AppColors.white
-          ),
+          decoration: const BoxDecoration(color: AppColors.white),
           child: Row(
             children: [
-              Expanded(child: OzTextButton(height: HeightDimensions.h_45,padding: EdgeInsets.zero,title: "Apply",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_15,onTap: (){})),
+              Expanded(
+                  child: OzTextButton(
+                      height: HeightDimensions.h_45,
+                      padding: EdgeInsets.zero,
+                      title: "Apply",
+                      margin: EdgeInsets.zero,
+                      buttonColor: AppColors.appColor,
+                      fontSize: FontSize.sp_15,
+                      onTap: () {})),
               HorizontalSpacing(width: WidthDimensions.w_10),
-              Expanded(child: OzTextButton(height: HeightDimensions.h_45,borderColor: AppColors.appColor.withOpacity(0.3),textColor: AppColors.appColor,title: "Skip",margin: EdgeInsets.zero,buttonColor: AppColors.appColor.withOpacity(0.1),fontSize: FontSize.sp_15,onTap: (){})),
+              Expanded(
+                  child: OzTextButton(
+                      height: HeightDimensions.h_45,
+                      borderColor: AppColors.appColor.withOpacity(0.3),
+                      textColor: AppColors.appColor,
+                      title: "Skip",
+                      margin: EdgeInsets.zero,
+                      buttonColor: AppColors.appColor.withOpacity(0.1),
+                      fontSize: FontSize.sp_15,
+                      onTap: () {})),
             ],
           ),
         ),
       ),
-      appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_50), child: Stack(
-        children: [
-          const OzAppBar(title: 'Job Detail',backButton: true),
-          Positioned(
-              top: HeightDimensions.h_13,
-              left: WidthDimensions.w_10,
-              child: GestureDetector(
-                onTap: ()=> Get.back(),
-                child: SizedBox(
-                    height: HeightDimensions.h_28,
-                    width: HeightDimensions.h_28,
-                    child: Image.asset(Images.backIcon)),
-              )),
-        ],
-      )),
-        body: Padding(
-          padding:  EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
-          child: SingleChildScrollView(
-            child: SizedBox(
-              height: MediaQuery.of(context).size.height,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  VerticalSpacing(height: HeightDimensions.h_20),
-                  OZTextWidget(title: 'Production Worker', style: AppTextStyle.themeBoldNormalTextStyle(
-                    fontSize: FontSize.sp_24,
+      appBar: PreferredSize(
+          preferredSize: Size.fromHeight(HeightDimensions.h_50),
+          child: Stack(
+            children: [
+              const OzAppBar(title: 'Job Detail', backButton: true),
+              Positioned(
+                  top: HeightDimensions.h_13,
+                  left: WidthDimensions.w_10,
+                  child: GestureDetector(
+                    onTap: () => Get.back(),
+                    child: SizedBox(
+                        height: HeightDimensions.h_28,
+                        width: HeightDimensions.h_28,
+                        child: Image.asset(Images.backIcon)),
                   )),
-              OzContainer(
-                          padding: EdgeInsets.only(top: HeightDimensions.h_12,bottom: HeightDimensions.h_12,left: WidthDimensions.w_35,right: WidthDimensions.w_15),
-                          margin: EdgeInsets.only(top: HeightDimensions.h_15),
-                          width: double.infinity,
-                          decoration: BoxDecoration(
+            ],
+          )),
+      body: job != null
+          ? Padding(
+              padding: EdgeInsets.only(
+                  left: WidthDimensions.w_15, right: WidthDimensions.w_15),
+              child: SingleChildScrollView(
+                child: SizedBox(
+                  height: MediaQuery.of(context).size.height,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      VerticalSpacing(height: HeightDimensions.h_20),
+                      OZTextWidget(
+                          title: job?.positionName ?? '',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                            fontSize: FontSize.sp_24,
+                          )),
+                      OzContainer(
+                        padding: EdgeInsets.only(
+                            top: HeightDimensions.h_12,
+                            bottom: HeightDimensions.h_12,
+                            left: WidthDimensions.w_35,
+                            right: WidthDimensions.w_15),
+                        margin: EdgeInsets.only(top: HeightDimensions.h_15),
+                        width: double.infinity,
+                        decoration: BoxDecoration(
                             color: AppColors.appColor,
-                            borderRadius: BorderRadius.circular(HeightDimensions.h_13)
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                             Column(
-                               children: [
-                                 SizedBox(
-                                   height: HeightDimensions.h_20,
-                                     width: HeightDimensions.h_20,
-                                     child: Image.asset(Images.dollar)),
-                                 VerticalSpacing(height: HeightDimensions.h_5),
-                                 OZTextWidget(title: "\$24", style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14,color: AppColors.white))
-                               ],
-                             ),
-                              OzContainer(
-                                height: HeightDimensions.h_35,
-                                width: 1,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.white
-                                ),
-                              ),
-                              Column(
-                                children: [
-                                  SizedBox(
-                                      height: HeightDimensions.h_20,
-                                      width: HeightDimensions.h_20,
-                                      child: Image.asset(Images.clockWhite)),
-                                  VerticalSpacing(height: HeightDimensions.h_5),
-                                  OZTextWidget(title: "Casual", style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14,color: AppColors.white))
-                                ],
-                              ),
-                              OzContainer(
-                                height: HeightDimensions.h_35,
-                                width: 1,
-                                decoration: const BoxDecoration(
-                                    color: AppColors.white
-                                ),
-                              ),
-                              Column(
-                                children: [
-                                  SizedBox(
-                                      height: HeightDimensions.h_20,
-                                      width: HeightDimensions.h_20,
-                                      child: Image.asset(Images.locationWhite)),
-                                  VerticalSpacing(height: HeightDimensions.h_5),
-                                  OZTextWidget(title: "Melbourne", style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_14,color: AppColors.white))
-                                ],
-                              ),
-                            ],
-                          ),
+                            borderRadius:
+                                BorderRadius.circular(HeightDimensions.h_13)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              children: [
+                                SizedBox(
+                                    height: HeightDimensions.h_20,
+                                    width: HeightDimensions.h_20,
+                                    child: Image.asset(Images.dollar)),
+                                VerticalSpacing(height: HeightDimensions.h_5),
+                                OZTextWidget(
+                                    title:
+                                        '\$${job!.minSalary}-\$${job!.maxSalary}',
+                                    maxLines: 2,
+                                    style:
+                                        AppTextStyle.themeBoldNormalTextStyle(
+                                            fontSize: FontSize.sp_14,
+                                            color: AppColors.white))
+                              ],
+                            ),
+                            OzContainer(
+                              height: HeightDimensions.h_35,
+                              width: 1,
+                              decoration:
+                                  const BoxDecoration(color: AppColors.white),
+                            ),
+                            Column(
+                              children: [
+                                SizedBox(
+                                    height: HeightDimensions.h_20,
+                                    width: HeightDimensions.h_20,
+                                    child: Image.asset(Images.clockWhite)),
+                                VerticalSpacing(height: HeightDimensions.h_5),
+                                OZTextWidget(
+                                    title: job?.type ?? '',
+                                    maxLines: 2,
+                                    style:
+                                        AppTextStyle.themeBoldNormalTextStyle(
+                                            fontSize: FontSize.sp_14,
+                                            color: AppColors.white))
+                              ],
+                            ),
+                            OzContainer(
+                              height: HeightDimensions.h_35,
+                              width: 1,
+                              decoration:
+                                  const BoxDecoration(color: AppColors.white),
+                            ),
+                            Column(
+                              children: [
+                                SizedBox(
+                                    height: HeightDimensions.h_20,
+                                    width: HeightDimensions.h_20,
+                                    child: Image.asset(Images.locationWhite)),
+                                VerticalSpacing(height: HeightDimensions.h_5),
+                                OZTextWidget(
+                                    title: job?.locationName ?? '',
+                                    maxLines: 2,
+                                    style:
+                                        AppTextStyle.themeBoldNormalTextStyle(
+                                            fontSize: FontSize.sp_14,
+                                            color: AppColors.white))
+                              ],
+                            ),
+                          ],
                         ),
-                  VerticalSpacing(height: HeightDimensions.h_20),
-                  OZTextWidget(title: 'Job Detail', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_20)),
-                  VerticalSpacing(height: HeightDimensions.h_10),
-                  buildRow('Freezer and chiller environments'),
-                  VerticalSpacing(height: HeightDimensions.h_4),
-                  buildRow('Consistent on-going work on day and afternoon shift with overtime'),
-                  VerticalSpacing(height: HeightDimensions.h_4),
-                  buildRow('Industry leading fully automated workplace'),
-                  VerticalSpacing(height: HeightDimensions.h_15),
-                  OZTextWidget(title: 'Description', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_16)),
-                  VerticalSpacing(height: HeightDimensions.h_5),
-                  Flexible(child: OZTextWidget(textOverflow: TextOverflow.visible,title: 'We are hiring for production working with power tools experience located in dandenong south. It is an ongoing role (Mon-fri) and the timing in 6AM to 2PM. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur', style: AppTextStyle.normalLightTextStyle(FontSize.sp_12,AppColors.blackLight))),
-                ],
+                      ),
+                      VerticalSpacing(height: HeightDimensions.h_20),
+                      OZTextWidget(
+                          title: 'Job Detail',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_20)),
+                      VerticalSpacing(height: HeightDimensions.h_10),
+                      buildRow('Freezer and chiller environments'),
+                      VerticalSpacing(height: HeightDimensions.h_4),
+                      buildRow(
+                          'Consistent on-going work on day and afternoon shift with overtime'),
+                      VerticalSpacing(height: HeightDimensions.h_4),
+                      buildRow('Industry leading fully automated workplace'),
+                      VerticalSpacing(height: HeightDimensions.h_15),
+                      OZTextWidget(
+                          title: 'Description',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_16)),
+                      VerticalSpacing(height: HeightDimensions.h_5),
+                      Flexible(
+                          child: OZTextWidget(
+                              textOverflow: TextOverflow.visible,
+                              title:
+                                  'We are hiring for production working with power tools experience located in dandenong south. It is an ongoing role (Mon-fri) and the timing in 6AM to 2PM. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur',
+                              style: AppTextStyle.normalLightTextStyle(
+                                  FontSize.sp_12, AppColors.blackLight))),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        ));
+            )
+          : const OzContainer(),
+    );
   }
 
   Row buildRow(String title) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                OzContainer(
-                  margin: EdgeInsets.only(top: HeightDimensions.h_6),
-                  height: HeightDimensions.h_5,
-                  width: HeightDimensions.h_5,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.borderColor
-                  ),
-                ),
-                HorizontalSpacing(width: WidthDimensions.w_10),
-                Flexible(child: OZTextWidget(textOverflow: TextOverflow.visible,title: title, style: AppTextStyle.normalLightTextStyle(FontSize.sp_14,AppColors.blackLight))),
-              ],
-            );
+      children: [
+        OzContainer(
+          margin: EdgeInsets.only(top: HeightDimensions.h_6),
+          height: HeightDimensions.h_5,
+          width: HeightDimensions.h_5,
+          decoration: const BoxDecoration(
+              shape: BoxShape.circle, color: AppColors.borderColor),
+        ),
+        HorizontalSpacing(width: WidthDimensions.w_10),
+        Flexible(
+            child: OZTextWidget(
+                textOverflow: TextOverflow.visible,
+                title: title,
+                style: AppTextStyle.normalLightTextStyle(
+                    FontSize.sp_14, AppColors.blackLight))),
+      ],
+    );
   }
 }

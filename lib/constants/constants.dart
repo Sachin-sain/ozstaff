@@ -16,6 +16,7 @@ class Constants {
   static const reCaptchaSiteKey = '6LdpybgmAAAAAISLIzZ5Orj6922divJgT3_EeYJh';
   static const logoutMessage =
       'You have logged in on another device. Please login again to continue on this device.';
+  static const nonApplied = 'notapplied';
 }
 
 class ControllerBuilders {
@@ -29,4 +30,9 @@ class ControllerBuilders {
   static String reportController = 'reportController';
   static String logoutController = 'logoutController';
   static String homeController = 'homeController';
+}
+
+class DateFormats {
+  static String yyyyMMddWithDash = 'YYYY-MM-dd';
+  static String ddMMMWithSpace = 'dd MMM';
 }
