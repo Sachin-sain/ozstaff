@@ -20,7 +20,7 @@ class HomeController extends GetxController {
   final HomeRepositoryImpl homeRepositoryImpl = HomeRepositoryImpl();
   final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
   List<Job> jobsList = [];
-
+  bool isLoading = false;
   final controller = ValueNotifier<bool>(true);
   changeAvailability(BuildContext context, AvailabilityRequest req) async {
     var data = await homeRepositoryImpl.changeAvailability(req);
@@ -38,28 +38,23 @@ class HomeController extends GetxController {
     update([ControllerBuilders.homeController]);
   }
 
-  jobs(BuildContext context) async {
-    //loading = true;
+  requestSimilarJobs(BuildContext context) async {
+    isLoading = true;
     var data = await jobRepositoryImpl.jobs();
     data.fold((l) {
       if (l is ServerFailure) {
         ToastUtils.showCustomToast(context, l.message, false);
-        // loading = false;
+        isLoading = false;
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.homeController]);
       }
     }, (r) {
-      String message = r.message ?? '';
-      // if (message == 'Jobs') {
       jobsList.clear();
       jobsList = r.data ?? [];
-      update([
-        ControllerBuilders.homeController,
-      ]);
-      //}
-      ToastUtils.showCustomToast(context, message, true);
-      //loading = false;
-      update([
-        ControllerBuilders.homeController,
-      ]);
+      isLoading = false;
+      update([ControllerBuilders.homeController]);
     });
   }
 }

@@ -37,7 +37,7 @@ class _JobsState extends State<Jobs> {
       id: ControllerBuilders.jobController,
       init: jobController,
       builder: (controller) {
-        final jobs = controller.getapplicableJobs();
+        final jobs = controller.getaAplicableJobs();
         return OZScaffold(
             appBar: PreferredSize(
                 preferredSize: Size.fromHeight(HeightDimensions.h_60),
@@ -160,6 +160,8 @@ class _JobsState extends State<Jobs> {
                                       VerticalSpacing(
                                           height: HeightDimensions.h_15),
                                       Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           SizedBox(
                                               height: HeightDimensions.h_15,
@@ -313,122 +315,158 @@ class _JobsState extends State<Jobs> {
                                       color: AppColors.black)),
                               VerticalSpacing(height: HeightDimensions.h_8),
                               ListView.builder(
-                                  itemCount: 5,
+                                  itemCount: jobs.length,
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   itemBuilder: (c, i) {
-                                    return OzContainer(
-                                      margin: EdgeInsets.only(
-                                          bottom: HeightDimensions.h_10),
-                                      width: double.infinity,
-                                      padding: EdgeInsets.only(
-                                          left: WidthDimensions.w_15,
-                                          right: WidthDimensions.w_12,
-                                          top: HeightDimensions.h_15,
-                                          bottom: HeightDimensions.h_15),
-                                      decoration: BoxDecoration(
-                                          color: AppColors.borderColorLight,
-                                          borderRadius:
-                                              BorderRadius.circular(15),
-                                          border: Border.all(
-                                              color: AppColors.lightGrey)),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          OZTextWidget(
-                                              title: 'Store Person',
-                                              style: AppTextStyle
-                                                  .themeBoldNormalTextStyle(
-                                                      fontSize: FontSize.sp_26,
-                                                      color: AppColors.black)),
-                                          VerticalSpacing(
-                                              height: HeightDimensions.h_6),
-                                          OZTextWidget(
-                                              title:
-                                                  'Hiring Store person for Day shifts!!! It is an\nongoing role, Mon-Fri.',
-                                              style:
-                                                  AppTextStyle.normalTextStyle(
-                                                      FontSize.sp_14,
-                                                      AppColors.black)),
-                                          VerticalSpacing(
-                                              height: HeightDimensions.h_15),
-                                          Row(
-                                            children: [
-                                              SizedBox(
-                                                  height: HeightDimensions.h_15,
-                                                  width: HeightDimensions.h_15,
-                                                  child: Image.asset(
-                                                      Images.calender)),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_5),
-                                              OZTextWidget(
-                                                  title: '27 Nov',
-                                                  style: AppTextStyle
-                                                      .normalTextStyle(
-                                                          FontSize.sp_13,
-                                                          AppColors.black)),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_10),
-                                              OzContainer(
-                                                height: HeightDimensions.h_10,
-                                                width: 1,
-                                                decoration: BoxDecoration(
-                                                    color: AppColors.black
-                                                        .withOpacity(0.3)),
-                                              ),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_10),
-                                              SizedBox(
-                                                  height: HeightDimensions.h_15,
-                                                  width: HeightDimensions.h_15,
-                                                  child: Image.asset(
-                                                      Images.watch)),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_5),
-                                              OZTextWidget(
-                                                  title: 'Casual',
-                                                  style: AppTextStyle
-                                                      .normalTextStyle(
-                                                          FontSize.sp_13,
-                                                          AppColors.black)),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_10),
-                                              OzContainer(
-                                                height: HeightDimensions.h_10,
-                                                width: 1,
-                                                decoration: BoxDecoration(
-                                                    color: AppColors.black
-                                                        .withOpacity(0.3)),
-                                              ),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_10),
-                                              SizedBox(
-                                                  height: HeightDimensions.h_15,
-                                                  width: HeightDimensions.h_15,
-                                                  child: Image.asset(
-                                                      Images.location)),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_5),
-                                              OZTextWidget(
-                                                  title: 'Port Melbourne',
-                                                  style: AppTextStyle
-                                                      .normalTextStyle(
-                                                          FontSize.sp_13,
-                                                          AppColors.black)),
-                                            ],
-                                          ),
-                                          VerticalSpacing(
-                                              height: HeightDimensions.h_15),
-                                          OZTextWidget(
-                                              title: '\$24-\$26/hr',
-                                              style: AppTextStyle
-                                                  .themeBoldSevenTextStyle(
-                                                      fontSize: FontSize.sp_26,
-                                                      color: AppColors.black)),
-                                          VerticalSpacing(
-                                              height: HeightDimensions.h_8),
-                                        ],
+                                    final job = jobs[i];
+                                    return GestureDetector(
+                                      onTap: () => Get.toNamed(
+                                          AppRoutes.jobDetail,
+                                          arguments: {
+                                            'job': job,
+                                          }),
+                                      child: OzContainer(
+                                        margin: EdgeInsets.only(
+                                            bottom: HeightDimensions.h_10),
+                                        width: double.infinity,
+                                        padding: EdgeInsets.only(
+                                            left: WidthDimensions.w_15,
+                                            right: WidthDimensions.w_12,
+                                            top: HeightDimensions.h_15,
+                                            bottom: HeightDimensions.h_15),
+                                        decoration: BoxDecoration(
+                                            color: AppColors.borderColorLight,
+                                            borderRadius:
+                                                BorderRadius.circular(15),
+                                            border: Border.all(
+                                                color: AppColors.lightGrey)),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            OZTextWidget(
+                                                title: job.positionName ?? '',
+                                                maxLines: 2,
+                                                style: AppTextStyle
+                                                    .themeBoldNormalTextStyle(
+                                                        fontSize:
+                                                            FontSize.sp_26,
+                                                        color:
+                                                            AppColors.black)),
+                                            VerticalSpacing(
+                                                height: HeightDimensions.h_6),
+                                            OZTextWidget(
+                                                title:
+                                                    job.shortDescription ?? '',
+                                                maxLines: 5,
+                                                style: AppTextStyle
+                                                    .normalTextStyle(
+                                                        FontSize.sp_14,
+                                                        AppColors.black)),
+                                            VerticalSpacing(
+                                                height: HeightDimensions.h_15),
+                                            Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                SizedBox(
+                                                    height:
+                                                        HeightDimensions.h_15,
+                                                    width:
+                                                        HeightDimensions.h_15,
+                                                    child: Image.asset(
+                                                        Images.calender)),
+                                                HorizontalSpacing(
+                                                    width: WidthDimensions.w_5),
+                                                OZTextWidget(
+                                                    title: job.publishDate
+                                                            ?.toDateString(
+                                                                DateFormats
+                                                                    .ddMMMWithSpace) ??
+                                                        '',
+                                                    style: AppTextStyle
+                                                        .normalTextStyle(
+                                                            FontSize.sp_13,
+                                                            AppColors.black)),
+                                                HorizontalSpacing(
+                                                    width:
+                                                        WidthDimensions.w_10),
+                                                OzContainer(
+                                                  height: HeightDimensions.h_10,
+                                                  width: 1,
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors.black
+                                                          .withOpacity(0.3)),
+                                                ),
+                                                HorizontalSpacing(
+                                                    width:
+                                                        WidthDimensions.w_10),
+                                                SizedBox(
+                                                    height:
+                                                        HeightDimensions.h_15,
+                                                    width:
+                                                        HeightDimensions.h_15,
+                                                    child: Image.asset(
+                                                        Images.watch)),
+                                                HorizontalSpacing(
+                                                    width: WidthDimensions.w_5),
+                                                Expanded(
+                                                  child: OZTextWidget(
+                                                      title: job.type ?? '',
+                                                      maxLines: 2,
+                                                      style: AppTextStyle
+                                                          .normalTextStyle(
+                                                              FontSize.sp_13,
+                                                              AppColors.black)),
+                                                ),
+                                                HorizontalSpacing(
+                                                    width:
+                                                        WidthDimensions.w_10),
+                                                OzContainer(
+                                                  height: HeightDimensions.h_10,
+                                                  width: 1,
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors.black
+                                                          .withOpacity(0.3)),
+                                                ),
+                                                HorizontalSpacing(
+                                                    width:
+                                                        WidthDimensions.w_10),
+                                                SizedBox(
+                                                    height:
+                                                        HeightDimensions.h_15,
+                                                    width:
+                                                        HeightDimensions.h_15,
+                                                    child: Image.asset(
+                                                        Images.location)),
+                                                HorizontalSpacing(
+                                                    width: WidthDimensions.w_5),
+                                                Expanded(
+                                                  child: OZTextWidget(
+                                                      title: job.locationName ??
+                                                          '',
+                                                      maxLines: 2,
+                                                      style: AppTextStyle
+                                                          .normalTextStyle(
+                                                              FontSize.sp_13,
+                                                              AppColors.black)),
+                                                ),
+                                              ],
+                                            ),
+                                            VerticalSpacing(
+                                                height: HeightDimensions.h_15),
+                                            OZTextWidget(
+                                                title:
+                                                    '\$${job.minSalary}-\$${job.maxSalary}/hr',
+                                                style: AppTextStyle
+                                                    .themeBoldSevenTextStyle(
+                                                        fontSize:
+                                                            FontSize.sp_26,
+                                                        color:
+                                                            AppColors.black)),
+                                          ],
+                                        ),
                                       ),
                                     );
                                   }),

@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
+import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
+import 'package:ozstaff/presentation/job_detail/job_details_controller.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
+import 'package:flutter_html/flutter_html.dart' as flutter_html;
 
 class JobDetails extends StatefulWidget {
   const JobDetails({super.key});
@@ -22,6 +25,7 @@ class JobDetails extends StatefulWidget {
 
 class _JobDetailsState extends State<JobDetails> {
   Job? job;
+  final detailsController = Get.put(JobDetailsController());
   @override
   void initState() {
     job = Get.arguments['job'];
@@ -30,42 +34,45 @@ class _JobDetailsState extends State<JobDetails> {
 
   @override
   Widget build(BuildContext context) {
+    final isAlreadyJobApplied = detailsController.isJobApplied(job);
     return OZScaffold(
       safeArea: AppColors.white,
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-            left: WidthDimensions.w_15,
-            right: WidthDimensions.w_15,
-            top: HeightDimensions.h_15),
-        child: OzContainer(
-          padding: EdgeInsets.only(bottom: HeightDimensions.h_10),
-          decoration: const BoxDecoration(color: AppColors.white),
-          child: Row(
-            children: [
-              Expanded(
-                  child: OzTextButton(
-                      height: HeightDimensions.h_45,
-                      padding: EdgeInsets.zero,
-                      title: "Apply",
-                      margin: EdgeInsets.zero,
-                      buttonColor: AppColors.appColor,
-                      fontSize: FontSize.sp_15,
-                      onTap: () {})),
-              HorizontalSpacing(width: WidthDimensions.w_10),
-              Expanded(
-                  child: OzTextButton(
-                      height: HeightDimensions.h_45,
-                      borderColor: AppColors.appColor.withOpacity(0.3),
-                      textColor: AppColors.appColor,
-                      title: "Skip",
-                      margin: EdgeInsets.zero,
-                      buttonColor: AppColors.appColor.withOpacity(0.1),
-                      fontSize: FontSize.sp_15,
-                      onTap: () {})),
-            ],
-          ),
-        ),
-      ),
+      bottomNavigationBar: !isAlreadyJobApplied
+          ? Padding(
+              padding: EdgeInsets.only(
+                  left: WidthDimensions.w_15,
+                  right: WidthDimensions.w_15,
+                  top: HeightDimensions.h_15),
+              child: OzContainer(
+                padding: EdgeInsets.only(bottom: HeightDimensions.h_10),
+                decoration: const BoxDecoration(color: AppColors.white),
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: OzTextButton(
+                            height: HeightDimensions.h_45,
+                            padding: EdgeInsets.zero,
+                            title: "Apply",
+                            margin: EdgeInsets.zero,
+                            buttonColor: AppColors.appColor,
+                            fontSize: FontSize.sp_15,
+                            onTap: () {})),
+                    HorizontalSpacing(width: WidthDimensions.w_10),
+                    Expanded(
+                        child: OzTextButton(
+                            height: HeightDimensions.h_45,
+                            borderColor: AppColors.appColor.withOpacity(0.3),
+                            textColor: AppColors.appColor,
+                            title: "Skip",
+                            margin: EdgeInsets.zero,
+                            buttonColor: AppColors.appColor.withOpacity(0.1),
+                            fontSize: FontSize.sp_15,
+                            onTap: () {})),
+                  ],
+                ),
+              ),
+            )
+          : null,
       appBar: PreferredSize(
           preferredSize: Size.fromHeight(HeightDimensions.h_50),
           child: Stack(
@@ -86,16 +93,20 @@ class _JobDetailsState extends State<JobDetails> {
       body: job != null
           ? Padding(
               padding: EdgeInsets.only(
-                  left: WidthDimensions.w_15, right: WidthDimensions.w_15),
-              child: SingleChildScrollView(
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.height,
+                  left: WidthDimensions.w_15,
+                  right: WidthDimensions.w_15,
+                  bottom: isAlreadyJobApplied
+                      ? HeightDimensions.h_10
+                      : HeightDimensions.h_60),
+              child: Expanded(
+                child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       VerticalSpacing(height: HeightDimensions.h_20),
                       OZTextWidget(
                           title: job?.positionName ?? '',
+                          maxLines: 3,
                           style: AppTextStyle.themeBoldNormalTextStyle(
                             fontSize: FontSize.sp_24,
                           )),
@@ -196,13 +207,21 @@ class _JobDetailsState extends State<JobDetails> {
                           style: AppTextStyle.themeBoldNormalTextStyle(
                               fontSize: FontSize.sp_16)),
                       VerticalSpacing(height: HeightDimensions.h_5),
-                      Flexible(
-                          child: OZTextWidget(
-                              textOverflow: TextOverflow.visible,
-                              title:
-                                  'We are hiring for production working with power tools experience located in dandenong south. It is an ongoing role (Mon-fri) and the timing in 6AM to 2PM. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur',
-                              style: AppTextStyle.normalLightTextStyle(
-                                  FontSize.sp_12, AppColors.blackLight))),
+                      flutter_html.Html(
+                        data: job?.description ?? '',
+                        style: {
+                          '#': flutter_html.Style(
+                            color: AppColors.blackLight.withOpacity(0.8),
+                          ),
+                        },
+                      )
+                      // Flexible(
+                      //     child: OZTextWidget(
+                      //         textOverflow: TextOverflow.visible,
+                      //         title:
+                      //             job,
+                      //         style: AppTextStyle.normalLightTextStyle(
+                      //             FontSize.sp_12, AppColors.blackLight))),
                     ],
                   ),
                 ),

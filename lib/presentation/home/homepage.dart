@@ -32,7 +32,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void initState() {
-    homeController.jobs(context);
+    homeController.requestSimilarJobs(context);
     super.initState();
   }
 

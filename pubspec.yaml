@@ -48,6 +48,8 @@ dependencies:
   dartz: ^0.10.1
   form_field_validator: ^1.1.0
   intl: ^0.18.1
+  flutter_html: ^3.0.0-beta.2
+  flutter_layout_grid: ^1.0.6
 
 dev_dependencies:
   flutter_test:
