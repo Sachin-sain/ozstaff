@@ -15,6 +15,7 @@ import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ViewProfile extends StatefulWidget {
   const ViewProfile({super.key});
@@ -61,7 +62,9 @@ class _ViewProfileState extends State<ViewProfile> {
                         top: HeightDimensions.h_18,
                         right: WidthDimensions.w_15,
                         child: GestureDetector(
-                          onTap: () => Get.back(),
+                          onTap: () {
+                            Share.share(Constants.shareMessage);
+                          },
                           child: SizedBox(
                               height: HeightDimensions.h_15,
                               width: HeightDimensions.h_15,

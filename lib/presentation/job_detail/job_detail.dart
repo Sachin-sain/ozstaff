@@ -37,42 +37,6 @@ class _JobDetailsState extends State<JobDetails> {
     final isAlreadyJobApplied = detailsController.isJobApplied(job);
     return OZScaffold(
       safeArea: AppColors.white,
-      bottomNavigationBar: !isAlreadyJobApplied
-          ? Padding(
-              padding: EdgeInsets.only(
-                  left: WidthDimensions.w_15,
-                  right: WidthDimensions.w_15,
-                  top: HeightDimensions.h_15),
-              child: OzContainer(
-                padding: EdgeInsets.only(bottom: HeightDimensions.h_10),
-                decoration: const BoxDecoration(color: AppColors.white),
-                child: Row(
-                  children: [
-                    Expanded(
-                        child: OzTextButton(
-                            height: HeightDimensions.h_45,
-                            padding: EdgeInsets.zero,
-                            title: "Apply",
-                            margin: EdgeInsets.zero,
-                            buttonColor: AppColors.appColor,
-                            fontSize: FontSize.sp_15,
-                            onTap: () {})),
-                    HorizontalSpacing(width: WidthDimensions.w_10),
-                    Expanded(
-                        child: OzTextButton(
-                            height: HeightDimensions.h_45,
-                            borderColor: AppColors.appColor.withOpacity(0.3),
-                            textColor: AppColors.appColor,
-                            title: "Skip",
-                            margin: EdgeInsets.zero,
-                            buttonColor: AppColors.appColor.withOpacity(0.1),
-                            fontSize: FontSize.sp_15,
-                            onTap: () {})),
-                  ],
-                ),
-              ),
-            )
-          : null,
       appBar: PreferredSize(
           preferredSize: Size.fromHeight(HeightDimensions.h_50),
           child: Stack(
@@ -112,10 +76,11 @@ class _JobDetailsState extends State<JobDetails> {
                           )),
                       OzContainer(
                         padding: EdgeInsets.only(
-                            top: HeightDimensions.h_12,
-                            bottom: HeightDimensions.h_12,
-                            left: WidthDimensions.w_35,
-                            right: WidthDimensions.w_15),
+                          top: HeightDimensions.h_12,
+                          bottom: HeightDimensions.h_12,
+                          left: WidthDimensions.w_5,
+                          right: WidthDimensions.w_5,
+                        ),
                         margin: EdgeInsets.only(top: HeightDimensions.h_15),
                         width: double.infinity,
                         decoration: BoxDecoration(
@@ -123,24 +88,33 @@ class _JobDetailsState extends State<JobDetails> {
                             borderRadius:
                                 BorderRadius.circular(HeightDimensions.h_13)),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Column(
-                              children: [
-                                SizedBox(
-                                    height: HeightDimensions.h_20,
-                                    width: HeightDimensions.h_20,
-                                    child: Image.asset(Images.dollar)),
-                                VerticalSpacing(height: HeightDimensions.h_5),
-                                OZTextWidget(
-                                    title:
-                                        '\$${job!.minSalary}-\$${job!.maxSalary}',
-                                    maxLines: 2,
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_14,
-                                            color: AppColors.white))
-                              ],
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                      height: HeightDimensions.h_20,
+                                      width: HeightDimensions.h_20,
+                                      child: Image.asset(Images.dollar)),
+                                  VerticalSpacing(height: HeightDimensions.h_5),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: WidthDimensions.w_5,
+                                    ),
+                                    child: OZTextWidget(
+                                        title:
+                                            '\$${job!.minSalary}-\$${job!.maxSalary}',
+                                        //maxLines: 2,
+                                        style: AppTextStyle
+                                            .themeBoldNormalTextStyle(
+                                                fontSize: FontSize.sp_14,
+                                                color: AppColors.white)),
+                                  )
+                                ],
+                              ),
                             ),
                             OzContainer(
                               height: HeightDimensions.h_35,
@@ -148,21 +122,30 @@ class _JobDetailsState extends State<JobDetails> {
                               decoration:
                                   const BoxDecoration(color: AppColors.white),
                             ),
-                            Column(
-                              children: [
-                                SizedBox(
-                                    height: HeightDimensions.h_20,
-                                    width: HeightDimensions.h_20,
-                                    child: Image.asset(Images.clockWhite)),
-                                VerticalSpacing(height: HeightDimensions.h_5),
-                                OZTextWidget(
-                                    title: job?.type ?? '',
-                                    maxLines: 2,
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_14,
-                                            color: AppColors.white))
-                              ],
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                      height: HeightDimensions.h_20,
+                                      width: HeightDimensions.h_20,
+                                      child: Image.asset(Images.clockWhite)),
+                                  VerticalSpacing(height: HeightDimensions.h_5),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: WidthDimensions.w_5,
+                                    ),
+                                    child: OZTextWidget(
+                                        title: job?.type ?? '',
+                                        textAlign: TextAlign.center,
+                                        // maxLines: 2,
+                                        style: AppTextStyle
+                                            .themeBoldNormalTextStyle(
+                                                fontSize: FontSize.sp_14,
+                                                color: AppColors.white)),
+                                  )
+                                ],
+                              ),
                             ),
                             OzContainer(
                               height: HeightDimensions.h_35,
@@ -170,21 +153,29 @@ class _JobDetailsState extends State<JobDetails> {
                               decoration:
                                   const BoxDecoration(color: AppColors.white),
                             ),
-                            Column(
-                              children: [
-                                SizedBox(
-                                    height: HeightDimensions.h_20,
-                                    width: HeightDimensions.h_20,
-                                    child: Image.asset(Images.locationWhite)),
-                                VerticalSpacing(height: HeightDimensions.h_5),
-                                OZTextWidget(
-                                    title: job?.locationName ?? '',
-                                    maxLines: 2,
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_14,
-                                            color: AppColors.white))
-                              ],
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                      height: HeightDimensions.h_20,
+                                      width: HeightDimensions.h_20,
+                                      child: Image.asset(Images.locationWhite)),
+                                  VerticalSpacing(height: HeightDimensions.h_5),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: WidthDimensions.w_5,
+                                    ),
+                                    child: OZTextWidget(
+                                        title: job?.locationName ?? '',
+                                        textAlign: TextAlign.center,
+                                        style: AppTextStyle
+                                            .themeBoldNormalTextStyle(
+                                                fontSize: FontSize.sp_14,
+                                                color: AppColors.white)),
+                                  )
+                                ],
+                              ),
                             ),
                           ],
                         ),
@@ -228,6 +219,42 @@ class _JobDetailsState extends State<JobDetails> {
               ),
             )
           : const OzContainer(),
+      bottomNavigationBar: !isAlreadyJobApplied
+          ? Padding(
+              padding: EdgeInsets.only(
+                  left: WidthDimensions.w_15,
+                  right: WidthDimensions.w_15,
+                  top: HeightDimensions.h_15),
+              child: OzContainer(
+                padding: EdgeInsets.only(bottom: HeightDimensions.h_10),
+                decoration: const BoxDecoration(color: AppColors.white),
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: OzTextButton(
+                            height: HeightDimensions.h_45,
+                            padding: EdgeInsets.zero,
+                            title: "Apply",
+                            margin: EdgeInsets.zero,
+                            buttonColor: AppColors.appColor,
+                            fontSize: FontSize.sp_15,
+                            onTap: () {})),
+                    HorizontalSpacing(width: WidthDimensions.w_10),
+                    Expanded(
+                        child: OzTextButton(
+                            height: HeightDimensions.h_45,
+                            borderColor: AppColors.appColor.withOpacity(0.3),
+                            textColor: AppColors.appColor,
+                            title: "Skip",
+                            margin: EdgeInsets.zero,
+                            buttonColor: AppColors.appColor.withOpacity(0.1),
+                            fontSize: FontSize.sp_15,
+                            onTap: () {})),
+                  ],
+                ),
+              ),
+            )
+          : null,
     );
   }
 

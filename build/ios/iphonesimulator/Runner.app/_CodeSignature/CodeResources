@@ -42,7 +42,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		1+D5/u2IBQmjEq4U2ks75ev338U=
+		3lOCqKrB9H8Fm/6hgMf14XA9CYY=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -50,7 +50,7 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		3HTYypkROy/RQLKa/RaeNGNwzeU=
+		RyykavRNGZYX37o+PtXWayioWRc=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
@@ -66,7 +66,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES.Z</key>
 		<data>
-		az9zmKqp5pwaVhGsWOJdi0XI9rs=
+		Kdug88N4Iri8v2ynG8wsA527meg=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/Chat.png</key>
 		<data>
@@ -326,7 +326,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		y4fTPe89OB3urc6ipD4Nm7vZBV4=
+		oTtsx4HBa/tHMKrYbY5z7Hg8/E4=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -448,6 +448,18 @@
 		<data>
 		J0b/C37twtgoxdi5dw8KY5GwwZw=
 		</data>
+		<key>Frameworks/share_plus.framework/Info.plist</key>
+		<data>
+		nVWYdapxPtpxqCBaVqHjO0uVajk=
+		</data>
+		<key>Frameworks/share_plus.framework/_CodeSignature/CodeResources</key>
+		<data>
+		5de+aKwgA4NmYnR41h6c8+p1B5Q=
+		</data>
+		<key>Frameworks/share_plus.framework/share_plus</key>
+		<data>
+		Yl5oG+ecIvQewV16TchWjF4Loo4=
+		</data>
 		<key>Info.plist</key>
 		<data>
 		IgLQ3XCk/ULbbtgTtZi1hY0mtkQ=
@@ -526,7 +538,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			MatAOZvilE2rTwhzw7TnfqfEMvb7L0dKv8enqdj+8a4=
+			XeXl38gtGYPtX937ny+pkNcD71/dZUPv/bxma/mT+H8=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -540,7 +552,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			mfEOU0pf44JR7JhiWWRd26+wRt9tcACp035GJWyEPzk=
+			mTMKcUq8XHCfUWNYbUS8/DMI0ySLtHPJliuWP4sycZY=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
@@ -568,7 +580,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7oqWw56ruRNR0KlCcLoM01v7Z6fIawD7nxggHu7DgIE=
+			IBtK84UN8bcIuK+IFMcoppSX1klwemOUhiPWQMlypok=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/Chat.png</key>
@@ -1023,7 +1035,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			JaNHM4Bhis7QBiOCvE3Kg9Fpp93uS1R5VE5ViFlJsCk=
+			Dg8+UyfelKOYUQScK4kzUc8T0aAME5uOtlB8LUljmYk=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
@@ -1234,6 +1246,27 @@
 			<key>hash2</key>
 			<data>
 			ME7MYjY3eRMJFwSznwvQ4+mCYwY0KdqcSprYFsVnKhU=
+			</data>
+		</dict>
+		<key>Frameworks/share_plus.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5DkVSjlIo04rLraFenPIwC1yjPoZUOigjTM+oBfY9iA=
+			</data>
+		</dict>
+		<key>Frameworks/share_plus.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rbxvRv/3SG4hH8VInlqNP/HSaNLrrLS+23IIa/YxUNg=
+			</data>
+		</dict>
+		<key>Frameworks/share_plus.framework/share_plus</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6QIhR7Jpgd5R1TVdwNJOb9Vn/bX1ABgxaOcOBS7vnQ4=
 			</data>
 		</dict>
 	</dict>
