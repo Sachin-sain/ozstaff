@@ -38,13 +38,8 @@ class JobController extends GetxController {
         }
       }
     }, (r) {
-      String message = r.message ?? '';
       jobsList.clear();
       jobsList = r.data ?? [];
-      update([
-        ControllerBuilders.jobController,
-      ]);
-      ToastUtils.showCustomToast(context, message, true);
       loading = false;
       update([
         ControllerBuilders.jobController,
