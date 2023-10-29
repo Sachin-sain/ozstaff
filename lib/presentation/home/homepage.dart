@@ -149,14 +149,14 @@ class _HomePageState extends State<HomePage> {
                                     builder: (_, value, __) {
                                       Future.delayed(Duration.zero, () {
                                         if (value == false) {
-                                          showDialog(
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return OzStaffCheckDialog(
-                                                reason: widget.reason ?? [],
-                                              );
-                                            },
-                                          );
+                                          // showDialog(
+                                          //   context: context,
+                                          //   builder: (BuildContext context) {
+                                          //     return OzStaffCheckDialog(
+                                          //       reason: widget.reason ?? [],
+                                          //     );
+                                          //   },
+                                          // );
                                         } else {
                                           // homeController.changeAvailability(
                                           //     context,

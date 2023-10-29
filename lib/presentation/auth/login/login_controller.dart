@@ -17,11 +17,9 @@ class LoginController extends GetxController {
   bool isRemember = false;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
-  TextEditingController emailTextController =
-      TextEditingController(text: kDebugMode ? 'test@ozstaff.com' : '');
+  TextEditingController emailTextController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
-  TextEditingController passwordTextController =
-      TextEditingController(text: kDebugMode ? 'Demo@2023' : '');
+  TextEditingController passwordTextController = TextEditingController();
   AuthRepositoryImpl repositoryImpl = AuthRepositoryImpl();
 
   onEmail() {

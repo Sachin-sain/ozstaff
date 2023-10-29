@@ -12,8 +12,7 @@ import 'package:ozstaff/widgets/snackbar.dart';
 class OtpController extends GetxController {
   bool buttonLoading = false;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController otpController =
-      TextEditingController(text: kDebugMode ? '123456' : '');
+  TextEditingController otpController = TextEditingController();
   AuthRepositoryImpl repositoryImpl = AuthRepositoryImpl();
   final type = Get.arguments['type'];
   final email = Get.arguments['email'];
