@@ -1,4 +1,4 @@
-class Images{
+class Images {
   static const String onBoarding1 = 'assets/images/onboarding1.png';
   static const String onBoarding2 = 'assets/images/onboarding2.png';
   static const String onBoarding3 = 'assets/images/onboarding3.png';
@@ -55,10 +55,14 @@ class Images{
   static const String emailIcon = 'assets/images/email_icon.png';
   static const String password = 'assets/images/password_lock.png';
   static const String phoneIcon = 'assets/images/phone_icon.png';
-  static const String dailogNotification = 'assets/images/dailog_notification.png';
-  static const String cantLogin= 'assets/images/cant_login.png';
-  static const String passwordVisible= 'assets/images/password_visible.png';
-  static const String facePunch= 'assets/images/facePunch.png';
-  static const String eyesOff= 'assets/images/eye.png';
-
+  static const String dailogNotification =
+      'assets/images/dailog_notification.png';
+  static const String cantLogin = 'assets/images/cant_login.png';
+  static const String passwordVisible = 'assets/images/password_visible.png';
+  static const String facePunch = 'assets/images/facePunch.png';
+  static const String eyesOff = 'assets/images/eye.png';
+  static const String noAppliedJob = 'assets/images/no_applied_job.png';
+  static const String noJobs = 'assets/images/no_jobs.png';
+  static const String noCurrentWeekJob =
+      'assets/images/no_current_week_job.png';
 }

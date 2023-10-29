@@ -17,6 +17,11 @@ class Constants {
   static const logoutMessage =
       'You have logged in on another device. Please login again to continue on this device.';
   static const nonApplied = 'notapplied';
+  static const emptyAppliedErrorMessage = 'You don\'t have any applied jobs';
+  static const emptyOpenJobsErrorMessage = 'You don\'t  have jobs to apply';
+  static const emptyCurrentWeekErrorMessage =
+      'You don\'t have any shift this week';
+
   static const shareMessage =
       'Local experts in Recruitment & Workplace services. Guaranteed compliance with Australian ethical employment, safety and industry standards. https://apps.apple.com/in/app/ozstaff-app/id1596093876';
 }
@@ -32,6 +37,7 @@ class ControllerBuilders {
   static String reportController = 'reportController';
   static String logoutController = 'logoutController';
   static String homeController = 'homeController';
+  static String jobDetailsController = 'JobDetailsController';
 }
 
 class DateFormats {

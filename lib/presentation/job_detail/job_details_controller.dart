@@ -1,16 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
+import 'package:ozstaff/datasource/remote/models/request/job_apply_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class JobDetailsController extends GetxController {
+  bool loading = false;
+  final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
+  Job? curretJob;
   bool isJobApplied(Job? job) {
+    curretJob = job;
     return !(job?.jobApplicantStatus
             ?.toLowerCase()
             .contains(Constants.nonApplied.toLowerCase()) ??
         true);
+  }
+
+  Job? getCurrentJob() {
+    return curretJob;
+  }
+
+  applyJob(BuildContext context, String jobId) async {
+    loading = true;
+    var data = await jobRepositoryImpl.applyjob(JobApplyRequest(jobId: jobId));
+    loading = false;
+
+    data.fold((l) {
+      loading = false;
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message, false);
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.jobDetailsController]);
+      }
+    }, (r) {
+      final message = r.message ?? '';
+      ToastUtils.showCustomToast(context, message, true);
+      curretJob?.jobApplicantStatus = 'applied';
+      update([ControllerBuilders.jobDetailsController]);
+    });
   }
 }

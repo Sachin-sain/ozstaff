@@ -10,6 +10,7 @@ import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/profile/profile_controller.dart';
+import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
@@ -72,118 +73,128 @@ class _ViewProfileState extends State<ViewProfile> {
                         )),
                   ],
                 )),
-            body: Padding(
-              padding: EdgeInsets.only(
-                  left: WidthDimensions.w_20, right: WidthDimensions.w_20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  VerticalSpacing(height: HeightDimensions.h_20),
-                  OzContainer(
-                    height: HeightDimensions.h_120,
-                    width: HeightDimensions.h_120,
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                            fit: BoxFit.cover,
-                            image: NetworkImage(LocalStorage.getString(
-                                GetXStorageConstants.profilePic)))),
-                  ),
-                  VerticalSpacing(height: HeightDimensions.h_5),
-                  OZTextWidget(
-                      title:
-                          LocalStorage.getString(GetXStorageConstants.userName),
-                      style: AppTextStyle.themeBoldTextStyle(
-                          fontSize: FontSize.sp_20)),
-                  OZTextWidget(
-                      title: LocalStorage.getString(GetXStorageConstants.email),
-                      style: AppTextStyle.normalTextStyle(
-                          FontSize.sp_12, AppColors.black)),
-                  VerticalSpacing(height: HeightDimensions.h_15),
-                  OzContainer(
+            body: controller.isLoading
+                ? const Center(
+                    child: OZActivityIndicator(),
+                  )
+                : Padding(
                     padding: EdgeInsets.only(
-                        left: WidthDimensions.w_15,
-                        right: WidthDimensions.w_15,
-                        top: HeightDimensions.h_12,
-                        bottom: HeightDimensions.h_12),
-                    decoration: BoxDecoration(
-                        color: AppColors.appColor,
-                        borderRadius: BorderRadius.circular(15)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        left: WidthDimensions.w_20,
+                        right: WidthDimensions.w_20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            OZTextWidget(
-                                title: 'Date Of Birth',
-                                style: AppTextStyle.themeBoldNormalTextStyle(
-                                    fontSize: FontSize.sp_14,
-                                    color: AppColors.white)),
-                            OZTextWidget(
-                                title: controller.profile?.dob ?? '',
-                                style: AppTextStyle.normalTextStyle(
-                                    FontSize.sp_14, AppColors.white)),
-                          ],
-                        ),
+                        VerticalSpacing(height: HeightDimensions.h_20),
                         OzContainer(
-                          height: HeightDimensions.h_50,
-                          width: 1,
-                          decoration:
-                              const BoxDecoration(color: AppColors.white),
+                          height: HeightDimensions.h_120,
+                          width: HeightDimensions.h_120,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                  fit: BoxFit.cover,
+                                  image: NetworkImage(LocalStorage.getString(
+                                      GetXStorageConstants.profilePic)))),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            OZTextWidget(
-                                title: 'Gender',
-                                style: AppTextStyle.themeBoldNormalTextStyle(
-                                    fontSize: FontSize.sp_14,
-                                    color: AppColors.white)),
-                            OZTextWidget(
-                                title: 'Male',
-                                style: AppTextStyle.normalTextStyle(
-                                    FontSize.sp_14, AppColors.white)),
-                          ],
-                        ),
+                        VerticalSpacing(height: HeightDimensions.h_5),
+                        OZTextWidget(
+                            title: LocalStorage.getString(
+                                GetXStorageConstants.userName),
+                            style: AppTextStyle.themeBoldTextStyle(
+                                fontSize: FontSize.sp_20)),
+                        OZTextWidget(
+                            title: LocalStorage.getString(
+                                GetXStorageConstants.email),
+                            style: AppTextStyle.normalTextStyle(
+                                FontSize.sp_12, AppColors.black)),
+                        VerticalSpacing(height: HeightDimensions.h_15),
                         OzContainer(
-                          height: HeightDimensions.h_50,
-                          width: 1,
-                          decoration:
-                              const BoxDecoration(color: AppColors.white),
+                          padding: EdgeInsets.only(
+                              left: WidthDimensions.w_15,
+                              right: WidthDimensions.w_15,
+                              top: HeightDimensions.h_12,
+                              bottom: HeightDimensions.h_12),
+                          decoration: BoxDecoration(
+                              color: AppColors.appColor,
+                              borderRadius: BorderRadius.circular(15)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  OZTextWidget(
+                                      title: 'Date Of Birth',
+                                      style:
+                                          AppTextStyle.themeBoldNormalTextStyle(
+                                              fontSize: FontSize.sp_14,
+                                              color: AppColors.white)),
+                                  OZTextWidget(
+                                      title: controller.profile?.dob ?? '',
+                                      style: AppTextStyle.normalTextStyle(
+                                          FontSize.sp_14, AppColors.white)),
+                                ],
+                              ),
+                              OzContainer(
+                                height: HeightDimensions.h_50,
+                                width: 1,
+                                decoration:
+                                    const BoxDecoration(color: AppColors.white),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  OZTextWidget(
+                                      title: 'Gender',
+                                      style:
+                                          AppTextStyle.themeBoldNormalTextStyle(
+                                              fontSize: FontSize.sp_14,
+                                              color: AppColors.white)),
+                                  OZTextWidget(
+                                      title: 'Male',
+                                      style: AppTextStyle.normalTextStyle(
+                                          FontSize.sp_14, AppColors.white)),
+                                ],
+                              ),
+                              OzContainer(
+                                height: HeightDimensions.h_50,
+                                width: 1,
+                                decoration:
+                                    const BoxDecoration(color: AppColors.white),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  OZTextWidget(
+                                      title: 'Nationality',
+                                      style:
+                                          AppTextStyle.themeBoldNormalTextStyle(
+                                              fontSize: FontSize.sp_14,
+                                              color: AppColors.white)),
+                                  OZTextWidget(
+                                      title:
+                                          controller.profile?.nationality ?? '',
+                                      style: AppTextStyle.normalTextStyle(
+                                          FontSize.sp_14, AppColors.white)),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            OZTextWidget(
-                                title: 'Nationality',
-                                style: AppTextStyle.themeBoldNormalTextStyle(
-                                    fontSize: FontSize.sp_14,
-                                    color: AppColors.white)),
-                            OZTextWidget(
-                                title: controller.profile?.nationality ?? '',
-                                style: AppTextStyle.normalTextStyle(
-                                    FontSize.sp_14, AppColors.white)),
-                          ],
-                        ),
+                        VerticalSpacing(height: HeightDimensions.h_20),
+                        buildOzContainer(
+                            Images.call, controller.profile?.phone ?? ''),
+                        VerticalSpacing(height: HeightDimensions.h_10),
+                        buildOzContainer(Images.account, 'Accounting'),
+                        VerticalSpacing(height: HeightDimensions.h_10),
+                        buildOzContainer(Images.account,
+                            'Accounts Receivable / Credit Control'),
+                        VerticalSpacing(height: HeightDimensions.h_10),
+                        buildOzContainer(
+                            Images.location, controller.profile?.suburb ?? ''),
+                        VerticalSpacing(height: HeightDimensions.h_8)
                       ],
                     ),
-                  ),
-                  VerticalSpacing(height: HeightDimensions.h_20),
-                  buildOzContainer(
-                      Images.call, controller.profile?.phone ?? ''),
-                  VerticalSpacing(height: HeightDimensions.h_10),
-                  buildOzContainer(Images.account, 'Accounting'),
-                  VerticalSpacing(height: HeightDimensions.h_10),
-                  buildOzContainer(
-                      Images.account, 'Accounts Receivable / Credit Control'),
-                  VerticalSpacing(height: HeightDimensions.h_10),
-                  buildOzContainer(
-                      Images.location, controller.profile?.suburb ?? ''),
-                  VerticalSpacing(height: HeightDimensions.h_8)
-                ],
-              ),
-            ));
+                  ));
       },
     );
   }

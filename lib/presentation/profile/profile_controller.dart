@@ -14,7 +14,7 @@ import 'package:ozstaff/widgets/snackbar.dart';
 
 class ProfileController extends GetxController {
   bool buttonLoading = false;
-
+  bool isLoading = false;
   Data? profile;
   final AuthRepositoryImpl authRepositoryImpl = AuthRepositoryImpl();
   final ProfileRepositoryImpl profileRepositoryImpl = ProfileRepositoryImpl();
@@ -44,12 +44,12 @@ class ProfileController extends GetxController {
   }
 
   getProfile(BuildContext context) async {
-    buttonLoading = true;
+    isLoading = true;
     var data = await profileRepositoryImpl.getProfile();
+    isLoading = false;
     data.fold((l) {
       if (l is ServerFailure) {
         ToastUtils.showCustomToast(context, l.message, false);
-        buttonLoading = false;
         if (l.type == ExceptionType.logout) {
           logoutUser();
         }

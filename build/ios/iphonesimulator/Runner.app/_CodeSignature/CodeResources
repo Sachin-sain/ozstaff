@@ -42,7 +42,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		3lOCqKrB9H8Fm/6hgMf14XA9CYY=
+		EA6+Xeir4fb/T+FlB/dTn7/rs30=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -50,15 +50,15 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		RyykavRNGZYX37o+PtXWayioWRc=
+		B2aLAo5l/LqS/G+8bFKPZ2R7ffs=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
-		T7JkJrMr30LeUPjhRbsYkqOLwSo=
+		9Lwo5WXR0DIMvP069NgwSizOnCM=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<data>
-		JGdg8UkUnstIriRuNoFzGy/Z2Uc=
+		pGKefK+ZehfP5UPJiWVdmByR2yg=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
 		<data>
@@ -196,6 +196,18 @@
 		<data>
 		fMsJ0v7rbzT9gsEa+voatlE2vks=
 		</data>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/no_applied_job.png</key>
+		<data>
+		MlH5ZOyhRvCaCu5L9xtaASjVIB0=
+		</data>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/no_current_week_job.png</key>
+		<data>
+		0mxTUgd9MVQMkxb2PjNo8AtjzH4=
+		</data>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/no_jobs.png</key>
+		<data>
+		PqZ37DO83zbKZZML+DGo5ho/W14=
+		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/notification.png</key>
 		<data>
 		YXdtJqRikKXDqIrycL9QwePMcgk=
@@ -326,7 +338,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		oTtsx4HBa/tHMKrYbY5z7Hg8/E4=
+		HLxkylfV08rAlu4IqhmyMHkmd64=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -538,7 +550,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			XeXl38gtGYPtX937ny+pkNcD71/dZUPv/bxma/mT+H8=
+			LCK3Mdi4rTK8Xyl7zbPYprVEqddgdoPxoS4tgtPkDXc=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -552,21 +564,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			mTMKcUq8XHCfUWNYbUS8/DMI0ySLtHPJliuWP4sycZY=
+			BBICtMJqlN3yxwT/YfI96d0TNJEaW8kxR3PP/1+Bmt4=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			cLZolEhh/A+TFvqzDqjBVlGhVGJfDm2XT8WB3CYCFdQ=
+			FSTY4ldZGopGHAZVw9v0JiRe1hmusxQ2adJNLe/ujSg=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zobtOYazrPjKcN333YAZAIKcRyVQdV8CR7zosH3pa1Q=
+			Ta5C5/ASfZWBByQzKBBL2W1/173dwfQeYCHk8A+inAM=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
@@ -807,6 +819,27 @@
 			IVVaAYUZBLZNIdf8NJ0ldzCNm3aNBcmfst/9xO2NrYE=
 			</data>
 		</dict>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/no_applied_job.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IA3IiJqmVFemF1E1YXQgmmxqeid/fgl0dtx8DharSCM=
+			</data>
+		</dict>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/no_current_week_job.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			M1wyLekJA5d0mqHZTG34O+up2rBA/nJ7iVEMkXFiHLc=
+			</data>
+		</dict>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/no_jobs.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BHY/fT/GRLCsMUqYNp/+arSc7vlEor9hjSO10lhOKcc=
+			</data>
+		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/notification.png</key>
 		<dict>
 			<key>hash2</key>
@@ -1035,7 +1068,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Dg8+UyfelKOYUQScK4kzUc8T0aAME5uOtlB8LUljmYk=
+			UBsFzatboI8GZEytEmN+rivVPcIb7KOWKVS3Z3FWLKQ=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>

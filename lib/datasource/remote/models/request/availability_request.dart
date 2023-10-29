@@ -1,19 +1,19 @@
 import 'dart:convert';
 
-String availabilityToJson(AvailabilityRequest data) => json.encode(data.toJson());
+String availabilityToJson(AvailabilityRequest data) =>
+    json.encode(data.toJson());
 
 class AvailabilityRequest {
   final String status;
-  final String reason;
+  final String availabilityReason;
 
   AvailabilityRequest({
-   required this.status,
-   required this.reason,
+    required this.status,
+    required this.availabilityReason,
   });
 
-
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "reason": reason,
-  };
+        "status": status,
+        "availability_reason": availabilityReason,
+      };
 }

@@ -11,4 +11,5 @@ class Apis {
   static const changeAvailabiltiy = '$baseUrl/change-availability';
   static const profile = '$baseUrl/profile';
   static const similarJobs = '$baseUrl/similar-jobs';
+  static const applyJob = '$baseUrl/apply-job';
 }

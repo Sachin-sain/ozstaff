@@ -25,6 +25,8 @@ class DashBoard extends StatefulWidget {
 
 class _DashBoardState extends State<DashBoard> {
   List<AvailabilityReason>? reason;
+  List<Widget> pages = [];
+
   @override
   void initState() {
     // reason = Get.arguments['reason'];
@@ -34,6 +36,13 @@ class _DashBoardState extends State<DashBoard> {
       AvailabilityReason(reasonName: 'Other'),
       AvailabilityReason(reasonName: 'working elsewhere'),
       AvailabilityReason(reasonName: 'working outside Ozstaff')
+    ];
+    pages = [
+      HomePage(reason: reason),
+      const Jobs(),
+      const Shift(),
+      const Ticket(),
+      const Chat()
     ];
     super.initState();
   }
@@ -45,7 +54,7 @@ class _DashBoardState extends State<DashBoard> {
       child: OZScaffold(
           safeArea: widget.index == 0 ? AppColors.scaffold : AppColors.white,
           bottom: false,
-          body: callPage(widget.index, reason: reason),
+          body: pages[widget.index],
           bottomNavigationBar: OzBottomBar(
             currentIndex: widget.index,
             backgroundColor: AppColors.blackButton,

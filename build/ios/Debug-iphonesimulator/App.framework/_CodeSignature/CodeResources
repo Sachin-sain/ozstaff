@@ -10,11 +10,11 @@
 		</data>
 		<key>flutter_assets/AssetManifest.bin</key>
 		<data>
-		T7JkJrMr30LeUPjhRbsYkqOLwSo=
+		9Lwo5WXR0DIMvP069NgwSizOnCM=
 		</data>
 		<key>flutter_assets/AssetManifest.json</key>
 		<data>
-		JGdg8UkUnstIriRuNoFzGy/Z2Uc=
+		pGKefK+ZehfP5UPJiWVdmByR2yg=
 		</data>
 		<key>flutter_assets/FontManifest.json</key>
 		<data>
@@ -156,6 +156,18 @@
 		<data>
 		fMsJ0v7rbzT9gsEa+voatlE2vks=
 		</data>
+		<key>flutter_assets/assets/images/no_applied_job.png</key>
+		<data>
+		MlH5ZOyhRvCaCu5L9xtaASjVIB0=
+		</data>
+		<key>flutter_assets/assets/images/no_current_week_job.png</key>
+		<data>
+		0mxTUgd9MVQMkxb2PjNo8AtjzH4=
+		</data>
+		<key>flutter_assets/assets/images/no_jobs.png</key>
+		<data>
+		PqZ37DO83zbKZZML+DGo5ho/W14=
+		</data>
 		<key>flutter_assets/assets/images/notification.png</key>
 		<data>
 		YXdtJqRikKXDqIrycL9QwePMcgk=
@@ -286,7 +298,7 @@
 		</data>
 		<key>flutter_assets/kernel_blob.bin</key>
 		<data>
-		oTtsx4HBa/tHMKrYbY5z7Hg8/E4=
+		HLxkylfV08rAlu4IqhmyMHkmd64=
 		</data>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -307,14 +319,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			cLZolEhh/A+TFvqzDqjBVlGhVGJfDm2XT8WB3CYCFdQ=
+			FSTY4ldZGopGHAZVw9v0JiRe1hmusxQ2adJNLe/ujSg=
 			</data>
 		</dict>
 		<key>flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zobtOYazrPjKcN333YAZAIKcRyVQdV8CR7zosH3pa1Q=
+			Ta5C5/ASfZWBByQzKBBL2W1/173dwfQeYCHk8A+inAM=
 			</data>
 		</dict>
 		<key>flutter_assets/FontManifest.json</key>
@@ -555,6 +567,27 @@
 			IVVaAYUZBLZNIdf8NJ0ldzCNm3aNBcmfst/9xO2NrYE=
 			</data>
 		</dict>
+		<key>flutter_assets/assets/images/no_applied_job.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IA3IiJqmVFemF1E1YXQgmmxqeid/fgl0dtx8DharSCM=
+			</data>
+		</dict>
+		<key>flutter_assets/assets/images/no_current_week_job.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			M1wyLekJA5d0mqHZTG34O+up2rBA/nJ7iVEMkXFiHLc=
+			</data>
+		</dict>
+		<key>flutter_assets/assets/images/no_jobs.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BHY/fT/GRLCsMUqYNp/+arSc7vlEor9hjSO10lhOKcc=
+			</data>
+		</dict>
 		<key>flutter_assets/assets/images/notification.png</key>
 		<dict>
 			<key>hash2</key>
@@ -783,7 +816,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Dg8+UyfelKOYUQScK4kzUc8T0aAME5uOtlB8LUljmYk=
+			UBsFzatboI8GZEytEmN+rivVPcIb7KOWKVS3Z3FWLKQ=
 			</data>
 		</dict>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>

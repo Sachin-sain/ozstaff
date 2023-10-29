@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HeightDimensions {
   static final deviceHeight = 690.h;
+  static final halfDeviceHeight = 345.h;
   static final h_05 = 0.5.h;
   static final h_1 = 2.0.h;
   static final h_2 = 2.0.h;
@@ -95,7 +96,7 @@ class HeightDimensions {
   static final h_240 = 240.0.h;
 }
 
-class WidthDimensions{
+class WidthDimensions {
   static final deviceWidth = 360.w;
   static final w_1 = 1.0.w;
   static final w_2 = 2.0.w;

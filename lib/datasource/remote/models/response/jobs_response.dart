@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-JobsResponse jobsResponseFromJson(String str) => JobsResponse.fromJson(json.decode(str));
-
+JobsResponse jobsResponseFromJson(String str) =>
+    JobsResponse.fromJson(json.decode(str));
 
 class JobsResponse {
   final String? message;
@@ -13,10 +13,11 @@ class JobsResponse {
   });
 
   factory JobsResponse.fromJson(Map<String, dynamic> json) => JobsResponse(
-    message: json["message"],
-    data: json["data"] == null ? [] : List<Job>.from(json["data"]!.map((x) => Job.fromJson(x))),
-  );
-
+        message: json["message"],
+        data: json["data"] == null
+            ? []
+            : List<Job>.from(json["data"]!.map((x) => Job.fromJson(x))),
+      );
 }
 
 class Job {
@@ -40,7 +41,9 @@ class Job {
   final String? createdDate;
   final String? publishedOn;
   final int? priority;
-  final String? jobApplicantStatus;
+  final String? tenure;
+
+  String? jobApplicantStatus;
 
   Job({
     this.jobId,
@@ -64,32 +67,33 @@ class Job {
     this.publishedOn,
     this.priority,
     this.jobApplicantStatus,
+    this.tenure,
   });
 
   factory Job.fromJson(Map<String, dynamic> json) => Job(
-    jobId: json["job_id"],
-    title: json["title"],
-    jobType: json["job_type"],
-    minSalary: json["min_salary"],
-    maxSalary: json["max_salary"],
-    publishDate: json["publish_date"] == null ? null : DateTime.parse(json["publish_date"]),
-    shortDescription: json["short_description"],
-    referenceNo: json["reference_no"],
-    payType: json["pay_type"],
-    description: json["description"],
-    industryType: json["industry_type"],
-    industryClassification: json["industry_classification"],
-    locationName: json["location_name"],
-    locationLatitude: json["location_latitude"],
-    locationLongitude: json["location_longitude"],
-    type: json["type"],
-    positionName: json["position_name"],
-    createdDate: json["created_date"],
-    publishedOn: json["published_on"],
-    priority: json["priority"],
-    jobApplicantStatus: json["job_applicant_status"],
-  );
-
+        jobId: json["job_id"],
+        title: json["title"],
+        jobType: json["job_type"],
+        minSalary: json["min_salary"],
+        maxSalary: json["max_salary"],
+        publishDate: json["publish_date"] == null
+            ? null
+            : DateTime.parse(json["publish_date"]),
+        shortDescription: json["short_description"],
+        referenceNo: json["reference_no"],
+        payType: json["pay_type"],
+        description: json["description"],
+        industryType: json["industry_type"],
+        industryClassification: json["industry_classification"],
+        locationName: json["location_name"],
+        locationLatitude: json["location_latitude"],
+        locationLongitude: json["location_longitude"],
+        type: json["type"],
+        positionName: json["position_name"],
+        createdDate: json["created_date"],
+        publishedOn: json["published_on"],
+        priority: json["priority"],
+        jobApplicantStatus: json["job_applicant_status"],
+        tenure: json["tenure"],
+      );
 }
-
-

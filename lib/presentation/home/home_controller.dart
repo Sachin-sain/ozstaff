@@ -14,7 +14,6 @@ import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:ozstaff/datasource/remote/models/request/availability_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/home_repository_impl.dart';
-import 'package:ozstaff/widgets/snackbar.dart';
 
 class HomeController extends GetxController {
   final HomeRepositoryImpl homeRepositoryImpl = HomeRepositoryImpl();
