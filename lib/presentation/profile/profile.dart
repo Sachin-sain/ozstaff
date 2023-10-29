@@ -201,36 +201,46 @@ class Profile extends StatelessWidget {
                     ),
                   ),
                   VerticalSpacing(height: HeightDimensions.h_10),
-                  OzContainer(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                        color: AppColors.borderColorLight.withOpacity(0.6),
-                        borderRadius: BorderRadius.circular(10)),
-                    padding: EdgeInsets.only(
-                        top: HeightDimensions.h_18,
-                        bottom: HeightDimensions.h_18,
-                        left: WidthDimensions.w_10,
-                        right: WidthDimensions.w_10),
-                    child: OZTextWidget(
-                        title: 'Terms & Conditions',
-                        style: AppTextStyle.themeBoldNormalTextStyle(
-                            fontSize: FontSize.sp_15)),
+                  GestureDetector(
+                    onTap: () {
+                      getController.onUrlLaunch(Constants.termsCondition);
+                    },
+                    child: OzContainer(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: AppColors.borderColorLight.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(10)),
+                      padding: EdgeInsets.only(
+                          top: HeightDimensions.h_18,
+                          bottom: HeightDimensions.h_18,
+                          left: WidthDimensions.w_10,
+                          right: WidthDimensions.w_10),
+                      child: OZTextWidget(
+                          title: 'Terms & Conditions',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_15)),
+                    ),
                   ),
                   VerticalSpacing(height: HeightDimensions.h_10),
-                  OzContainer(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                        color: AppColors.borderColorLight.withOpacity(0.6),
-                        borderRadius: BorderRadius.circular(10)),
-                    padding: EdgeInsets.only(
-                        top: HeightDimensions.h_18,
-                        bottom: HeightDimensions.h_18,
-                        left: WidthDimensions.w_10,
-                        right: WidthDimensions.w_10),
-                    child: OZTextWidget(
-                        title: 'Privacy Policy',
-                        style: AppTextStyle.themeBoldNormalTextStyle(
-                            fontSize: FontSize.sp_15)),
+                  GestureDetector(
+                    onTap: () {
+                      getController.onUrlLaunch(Constants.privacyPolicy);
+                    },
+                    child: OzContainer(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: AppColors.borderColorLight.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(10)),
+                      padding: EdgeInsets.only(
+                          top: HeightDimensions.h_18,
+                          bottom: HeightDimensions.h_18,
+                          left: WidthDimensions.w_10,
+                          right: WidthDimensions.w_10),
+                      child: OZTextWidget(
+                          title: 'Privacy Policy',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_15)),
+                    ),
                   ),
                   VerticalSpacing(height: HeightDimensions.h_20),
                   OZTextWidget(

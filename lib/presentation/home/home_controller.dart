@@ -1,15 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
-import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
-import 'package:ozstaff/datasource/remote/models/response/profile_response.dart';
-import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
-import 'package:ozstaff/datasource/repository_Impl/profile_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:ozstaff/datasource/remote/models/request/availability_request.dart';
@@ -20,8 +15,10 @@ class HomeController extends GetxController {
   final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
   List<Job> jobsList = [];
   bool isLoading = false;
-  final controller = ValueNotifier<bool>(true);
-  changeAvailability(BuildContext context, AvailabilityRequest req) async {
+  var controller = ValueNotifier<bool>(true);
+
+  changeAvailability(BuildContext context,String status,String reason ) async {
+    final req = AvailabilityRequest(status: int.parse(status), availabilityReason: reason);
     var data = await homeRepositoryImpl.changeAvailability(req);
     data.fold((l) {
       if (l is ServerFailure) {
@@ -32,6 +29,7 @@ class HomeController extends GetxController {
         update([ControllerBuilders.loginController]);
       }
     }, (r) {
+      controller = r.data?.employeeType == 0 ? ValueNotifier<bool>(false) : ValueNotifier<bool>(true);
       update([ControllerBuilders.homeController]);
     });
     update([ControllerBuilders.homeController]);

@@ -49,7 +49,6 @@ class _HomePageState extends State<HomePage> {
       }
       return 'Good Evening';
     }
-
     return GetBuilder(
       init: homeController,
       id: ControllerBuilders.homeController,
@@ -144,24 +143,22 @@ class _HomePageState extends State<HomePage> {
                                 OzSwitch(
                                   activeColor: AppColors.appColor,
                                   controller: getController.controller,
-                                  thumb: ValueListenableBuilder<bool>(
+                                  thumb:  ValueListenableBuilder<bool>(
                                     valueListenable: getController.controller,
                                     builder: (_, value, __) {
                                       Future.delayed(Duration.zero, () {
                                         if (value == false) {
-                                          // showDialog(
-                                          //   context: context,
-                                          //   builder: (BuildContext context) {
-                                          //     return OzStaffCheckDialog(
-                                          //       reason: widget.reason ?? [],
-                                          //     );
-                                          //   },
-                                          // );
+                                          showDialog(
+                                            context: context,
+                                            builder: (BuildContext context) {
+                                              return OzStaffCheckDialog(
+                                                value: value,
+                                                reason: LocalStorage.getList(GetXStorageConstants.reasonList),
+                                              );
+                                            },
+                                          );
                                         } else {
-                                          // homeController.changeAvailability(
-                                          //     context,
-                                          //     AvailabilityRequest(
-                                          //         status: '1', reason: ''));
+
                                         }
                                       });
                                       return value == true

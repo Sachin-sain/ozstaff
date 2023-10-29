@@ -29,7 +29,7 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
     return OZScaffold(
         body: Stack(
       children: [
-        Padding(
+       lastPage ? const SizedBox.shrink() : Padding(
           padding: EdgeInsets.only(
               top: HeightDimensions.h_10, right: WidthDimensions.w_20),
           child: Align(

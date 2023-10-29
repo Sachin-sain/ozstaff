@@ -4,7 +4,7 @@ String availabilityToJson(AvailabilityRequest data) =>
     json.encode(data.toJson());
 
 class AvailabilityRequest {
-  final String status;
+  final int status;
   final String availabilityReason;
 
   AvailabilityRequest({

@@ -70,183 +70,181 @@ class _JobDetailsState extends State<JobDetails> {
                             bottom: isAlreadyJobApplied
                                 ? HeightDimensions.h_10
                                 : HeightDimensions.h_60),
-                        child: Expanded(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                VerticalSpacing(height: HeightDimensions.h_20),
-                                OZTextWidget(
-                                    title: currentJob.positionName ?? '',
-                                    maxLines: 3,
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                      fontSize: FontSize.sp_24,
-                                    )),
-                                OzContainer(
-                                  padding: EdgeInsets.only(
-                                    top: HeightDimensions.h_12,
-                                    bottom: HeightDimensions.h_12,
-                                    left: WidthDimensions.w_5,
-                                    right: WidthDimensions.w_5,
-                                  ),
-                                  margin: EdgeInsets.only(
-                                      top: HeightDimensions.h_15),
-                                  width: double.infinity,
-                                  decoration: BoxDecoration(
-                                      color: AppColors.appColor,
-                                      borderRadius: BorderRadius.circular(
-                                          HeightDimensions.h_13)),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            SizedBox(
-                                                height: HeightDimensions.h_20,
-                                                width: HeightDimensions.h_20,
-                                                child:
-                                                    Image.asset(Images.dollar)),
-                                            VerticalSpacing(
-                                                height: HeightDimensions.h_5),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                horizontal: WidthDimensions.w_5,
-                                              ),
-                                              child: OZTextWidget(
-                                                  title:
-                                                      '\$${currentJob.minSalary}-\$${currentJob.maxSalary}',
-                                                  //maxLines: 2,
-                                                  style: AppTextStyle
-                                                      .themeBoldNormalTextStyle(
-                                                          fontSize:
-                                                              FontSize.sp_14,
-                                                          color:
-                                                              AppColors.white)),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                      OzContainer(
-                                        height: HeightDimensions.h_35,
-                                        width: 1,
-                                        decoration: const BoxDecoration(
-                                            color: AppColors.white),
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            SizedBox(
-                                                height: HeightDimensions.h_20,
-                                                width: HeightDimensions.h_20,
-                                                child: Image.asset(
-                                                    Images.clockWhite)),
-                                            VerticalSpacing(
-                                                height: HeightDimensions.h_5),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                horizontal: WidthDimensions.w_5,
-                                              ),
-                                              child: OZTextWidget(
-                                                  title: currentJob.type ?? '',
-                                                  textAlign: TextAlign.center,
-                                                  // maxLines: 2,
-                                                  style: AppTextStyle
-                                                      .themeBoldNormalTextStyle(
-                                                          fontSize:
-                                                              FontSize.sp_14,
-                                                          color:
-                                                              AppColors.white)),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                      OzContainer(
-                                        height: HeightDimensions.h_35,
-                                        width: 1,
-                                        decoration: const BoxDecoration(
-                                            color: AppColors.white),
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            SizedBox(
-                                                height: HeightDimensions.h_20,
-                                                width: HeightDimensions.h_20,
-                                                child: Image.asset(
-                                                    Images.locationWhite)),
-                                            VerticalSpacing(
-                                                height: HeightDimensions.h_5),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                horizontal: WidthDimensions.w_5,
-                                              ),
-                                              child: OZTextWidget(
-                                                  title:
-                                                      currentJob.locationName ??
-                                                          '',
-                                                  textAlign: TextAlign.center,
-                                                  style: AppTextStyle
-                                                      .themeBoldNormalTextStyle(
-                                                          fontSize:
-                                                              FontSize.sp_14,
-                                                          color:
-                                                              AppColors.white)),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              VerticalSpacing(height: HeightDimensions.h_20),
+                              OZTextWidget(
+                                  title: currentJob.positionName ?? '',
+                                  maxLines: 3,
+                                  style:
+                                      AppTextStyle.themeBoldNormalTextStyle(
+                                    fontSize: FontSize.sp_24,
+                                  )),
+                              OzContainer(
+                                padding: EdgeInsets.only(
+                                  top: HeightDimensions.h_12,
+                                  bottom: HeightDimensions.h_12,
+                                  left: WidthDimensions.w_5,
+                                  right: WidthDimensions.w_5,
                                 ),
-                                VerticalSpacing(height: HeightDimensions.h_20),
-                                OZTextWidget(
-                                    title: 'Job Detail',
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_20)),
-                                VerticalSpacing(height: HeightDimensions.h_10),
-                                buildRow('Freezer and chiller environments'),
-                                VerticalSpacing(height: HeightDimensions.h_4),
-                                buildRow(
-                                    'Consistent on-going work on day and afternoon shift with overtime'),
-                                VerticalSpacing(height: HeightDimensions.h_4),
-                                buildRow(
-                                    'Industry leading fully automated workplace'),
-                                VerticalSpacing(height: HeightDimensions.h_15),
-                                OZTextWidget(
-                                    title: 'Description',
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_16)),
-                                VerticalSpacing(height: HeightDimensions.h_5),
-                                flutter_html.Html(
-                                  data: currentJob.description ?? '',
-                                  style: {
-                                    '#': flutter_html.Style(
-                                      color:
-                                          AppColors.blackLight.withOpacity(0.8),
+                                margin: EdgeInsets.only(
+                                    top: HeightDimensions.h_15),
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                    color: AppColors.appColor,
+                                    borderRadius: BorderRadius.circular(
+                                        HeightDimensions.h_13)),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          SizedBox(
+                                              height: HeightDimensions.h_20,
+                                              width: HeightDimensions.h_20,
+                                              child:
+                                                  Image.asset(Images.dollar)),
+                                          VerticalSpacing(
+                                              height: HeightDimensions.h_5),
+                                          Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: WidthDimensions.w_5,
+                                            ),
+                                            child: OZTextWidget(
+                                                title:
+                                                    '\$${currentJob.minSalary}-\$${currentJob.maxSalary}',
+                                                //maxLines: 2,
+                                                style: AppTextStyle
+                                                    .themeBoldNormalTextStyle(
+                                                        fontSize:
+                                                            FontSize.sp_14,
+                                                        color:
+                                                            AppColors.white)),
+                                          )
+                                        ],
+                                      ),
                                     ),
-                                  },
-                                )
-                                // Flexible(
-                                //     child: OZTextWidget(
-                                //         textOverflow: TextOverflow.visible,
-                                //         title:
-                                //             job,
-                                //         style: AppTextStyle.normalLightTextStyle(
-                                //             FontSize.sp_12, AppColors.blackLight))),
-                              ],
-                            ),
+                                    OzContainer(
+                                      height: HeightDimensions.h_35,
+                                      width: 1,
+                                      decoration: const BoxDecoration(
+                                          color: AppColors.white),
+                                    ),
+                                    Expanded(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          SizedBox(
+                                              height: HeightDimensions.h_20,
+                                              width: HeightDimensions.h_20,
+                                              child: Image.asset(
+                                                  Images.clockWhite)),
+                                          VerticalSpacing(
+                                              height: HeightDimensions.h_5),
+                                          Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: WidthDimensions.w_5,
+                                            ),
+                                            child: OZTextWidget(
+                                                title: currentJob.type ?? '',
+                                                textAlign: TextAlign.center,
+                                                // maxLines: 2,
+                                                style: AppTextStyle
+                                                    .themeBoldNormalTextStyle(
+                                                        fontSize:
+                                                            FontSize.sp_14,
+                                                        color:
+                                                            AppColors.white)),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                    OzContainer(
+                                      height: HeightDimensions.h_35,
+                                      width: 1,
+                                      decoration: const BoxDecoration(
+                                          color: AppColors.white),
+                                    ),
+                                    Expanded(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          SizedBox(
+                                              height: HeightDimensions.h_20,
+                                              width: HeightDimensions.h_20,
+                                              child: Image.asset(
+                                                  Images.locationWhite)),
+                                          VerticalSpacing(
+                                              height: HeightDimensions.h_5),
+                                          Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: WidthDimensions.w_5,
+                                            ),
+                                            child: OZTextWidget(
+                                                title:
+                                                    currentJob.locationName ??
+                                                        '',
+                                                textAlign: TextAlign.center,
+                                                style: AppTextStyle
+                                                    .themeBoldNormalTextStyle(
+                                                        fontSize:
+                                                            FontSize.sp_14,
+                                                        color:
+                                                            AppColors.white)),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              VerticalSpacing(height: HeightDimensions.h_20),
+                              OZTextWidget(
+                                  title: 'Job Detail',
+                                  style:
+                                      AppTextStyle.themeBoldNormalTextStyle(
+                                          fontSize: FontSize.sp_20)),
+                              VerticalSpacing(height: HeightDimensions.h_10),
+                              buildRow('Freezer and chiller environments'),
+                              VerticalSpacing(height: HeightDimensions.h_4),
+                              buildRow(
+                                  'Consistent on-going work on day and afternoon shift with overtime'),
+                              VerticalSpacing(height: HeightDimensions.h_4),
+                              buildRow(
+                                  'Industry leading fully automated workplace'),
+                              VerticalSpacing(height: HeightDimensions.h_15),
+                              OZTextWidget(
+                                  title: 'Description',
+                                  style:
+                                      AppTextStyle.themeBoldNormalTextStyle(
+                                          fontSize: FontSize.sp_16)),
+                              VerticalSpacing(height: HeightDimensions.h_5),
+                              flutter_html.Html(
+                                data: currentJob.description ?? '',
+                                style: {
+                                  '#': flutter_html.Style(
+                                    color:
+                                        AppColors.blackLight.withOpacity(0.8),
+                                  ),
+                                },
+                              )
+                              // Flexible(
+                              //     child: OZTextWidget(
+                              //         textOverflow: TextOverflow.visible,
+                              //         title:
+                              //             job,
+                              //         style: AppTextStyle.normalLightTextStyle(
+                              //             FontSize.sp_12, AppColors.blackLight))),
+                            ],
                           ),
                         ),
                       ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
@@ -13,7 +12,6 @@ import 'package:ozstaff/presentation/ticket/ticket.dart';
 import 'package:ozstaff/widgets/navbar.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
-import '../../datasource/remote/models/response/otp_response.dart';
 
 class DashBoard extends StatefulWidget {
   int index;
@@ -24,21 +22,12 @@ class DashBoard extends StatefulWidget {
 }
 
 class _DashBoardState extends State<DashBoard> {
-  List<AvailabilityReason>? reason;
   List<Widget> pages = [];
 
   @override
   void initState() {
-    // reason = Get.arguments['reason'];
-    reason = [
-      AvailabilityReason(reasonName: 'Personal Reasons'),
-      AvailabilityReason(reasonName: 'Not Well'),
-      AvailabilityReason(reasonName: 'Other'),
-      AvailabilityReason(reasonName: 'working elsewhere'),
-      AvailabilityReason(reasonName: 'working outside Ozstaff')
-    ];
     pages = [
-      HomePage(reason: reason),
+      const HomePage(),
       const Jobs(),
       const Shift(),
       const Ticket(),
@@ -151,10 +140,10 @@ class _DashBoardState extends State<DashBoard> {
   }
 }
 
-Widget? callPage(int i, {List<AvailabilityReason>? reason}) {
+Widget? callPage(int i) {
   switch (i) {
     case 0:
-      return HomePage(reason: reason);
+      return const HomePage();
 
     case 1:
       return const Jobs();

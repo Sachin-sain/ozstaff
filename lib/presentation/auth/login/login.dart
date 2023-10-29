@@ -7,6 +7,7 @@ import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
 import 'package:ozstaff/utils/validators.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -25,6 +26,16 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   final LoginController loginController = Get.find<LoginController>();
+
+  @override
+  void initState() {
+    if( LocalStorage.getBool(GetXStorageConstants.isRemember) == true ) {
+      loginController.emailTextController.text = LocalStorage.getString(GetXStorageConstants.userEmail);
+      loginController.passwordTextController.text = LocalStorage.getString(GetXStorageConstants.userPassword);
+    }
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder(
@@ -323,8 +334,7 @@ class _LoginState extends State<Login> {
                                                       children: [
                                                         GestureDetector(
                                                           onTap: () =>
-                                                              controller
-                                                                  .onRemember(),
+                                                              controller.onRemember(),
                                                           child: OzContainer(
                                                             height:
                                                                 HeightDimensions

@@ -7,6 +7,10 @@ class GetXStorageConstants {
   static const isUserLogged = "isUserLogged";
   static const profilePic = "profilePic";
   static const availability = "availability";
+  static const reasonList = "reasonList";
+  static const isRemember = "isRemember";
+  static const userEmail = "userEmail";
+  static const userPassword = "userPassword";
 }
 
 class Constants {
@@ -24,6 +28,8 @@ class Constants {
 
   static const shareMessage =
       'Local experts in Recruitment & Workplace services. Guaranteed compliance with Australian ethical employment, safety and industry standards. https://apps.apple.com/in/app/ozstaff-app/id1596093876';
+  static const privacyPolicy = 'https://ozstaff.com/privacy-policy?device=mobile';
+  static const termsCondition = 'https://ozstaff.com/terms-conditions?device=mobil';
 }
 
 class ControllerBuilders {
@@ -38,6 +44,7 @@ class ControllerBuilders {
   static String logoutController = 'logoutController';
   static String homeController = 'homeController';
   static String jobDetailsController = 'JobDetailsController';
+  static String ticketController = 'TicketController';
 }
 
 class DateFormats {

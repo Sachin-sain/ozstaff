@@ -48,12 +48,10 @@ class OtpController extends GetxController {
             GetXStorageConstants.email, r.data?.email ?? '');
         LocalStorage.setAuthToken(r.data?.token ?? '');
         LocalStorage.writeBool(GetXStorageConstants.isUserLogged, true);
-        LocalStorage.writeString(GetXStorageConstants.availability,
-            r.data?.employeeType.toString() ?? '');
-        LocalStorage.writeString(
-            GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
-        Get.toNamed(AppRoutes.dashBoard,
-            arguments: {'reason': r.data?.availabilityReason});
+        LocalStorage.writeString(GetXStorageConstants.availability, r.data?.employeeType.toString() ?? '');
+        LocalStorage.writeString(GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
+        LocalStorage.writeList(GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
+        Get.toNamed(AppRoutes.dashBoard);
         update([ControllerBuilders.otp]);
       });
       update([ControllerBuilders.otp]);

@@ -11,6 +11,7 @@ import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/profile_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfileController extends GetxController {
   bool buttonLoading = false;
@@ -18,6 +19,16 @@ class ProfileController extends GetxController {
   Data? profile;
   final AuthRepositoryImpl authRepositoryImpl = AuthRepositoryImpl();
   final ProfileRepositoryImpl profileRepositoryImpl = ProfileRepositoryImpl();
+
+
+  onUrlLaunch(String data) async {
+    final url = Uri.parse(data);
+    if (await canLaunchUrl(url)) {
+    await  launchUrl(url,mode: LaunchMode.platformDefault);
+    } else {
+    throw 'Could not launch $url';
+    }
+  }
 
   logout(BuildContext context) async {
     buttonLoading = true;

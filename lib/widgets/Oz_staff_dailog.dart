@@ -118,6 +118,9 @@ class OzStaffDialog extends StatelessWidget {
                   : Padding(
                       padding: EdgeInsets.only(right: WidthDimensions.w_15),
                       child: OzTextButton(
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
                           title: buttonTitle ?? 'view',
                           margin: EdgeInsets.zero,
                           buttonColor: AppColors.appColor,
@@ -134,7 +137,8 @@ class OzStaffDialog extends StatelessWidget {
 
 class OzStaffCheckDialog extends StatefulWidget {
   final List<AvailabilityReason> reason;
-  const OzStaffCheckDialog({super.key, required this.reason});
+  final bool value;
+  const OzStaffCheckDialog({super.key, required this.reason,required this.value});
 
   @override
   State<OzStaffCheckDialog> createState() => _OzStaffCheckDialogState();
@@ -142,8 +146,8 @@ class OzStaffCheckDialog extends StatefulWidget {
 
 class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
   final HomeController homeController = Get.put(HomeController());
-
   int? selectedIndex;
+
   @override
   Widget build(BuildContext context) {
     return BackdropFilter(
@@ -244,13 +248,7 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   height: HeightDimensions.h_45,
                   onTap: () async {
                     if (selectedIndex != null) {
-                      // await homeController.changeAvailability(
-                      //     context,
-                      //     AvailabilityRequest(
-                      //         status: '2',
-                      //         availabilityReason: widget
-                      //                 .reason[selectedIndex ?? 0].reasonName ??
-                      //             ''));
+                      await homeController.changeAvailability(context,widget.value == true ? "1" : '0',widget.reason[selectedIndex ?? 0].reasonName ?? '');
                       Navigator.of(context).pop();
                     }
                   },

@@ -1,5 +1,6 @@
 import 'package:get_storage/get_storage.dart';
 import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/datasource/remote/models/response/availability_response.dart';
 
 class LocalStorage {
   static final box = GetStorage();
@@ -18,6 +19,14 @@ class LocalStorage {
 
   static bool getBool(String key) {
     return box.read(key) ?? false;
+  }
+
+  static  writeList(String key,List<dynamic> list) {
+    return box.write(key,list);
+  }
+
+  static  getList(String key,) {
+    return box.read(key);
   }
 
   static void clearValueByKey(String key) {

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/failures.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/login_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/phone_login_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
@@ -41,8 +42,16 @@ class LoginController extends GetxController {
 
   onRemember() {
     isRemember = !isRemember;
+    if(isRemember == true) {
+      LocalStorage.writeBool(GetXStorageConstants.isRemember, true);
+      LocalStorage.writeString(GetXStorageConstants.userEmail, emailTextController.text);
+      LocalStorage.writeString(GetXStorageConstants.userPassword, passwordTextController.text);
+      update([ControllerBuilders.loginController]);
+
+    }
     update([ControllerBuilders.loginController]);
   }
+
 
   login(BuildContext context) async {
     if (formKey.currentState!.validate()) {

@@ -20,6 +20,7 @@ import 'package:ozstaff/presentation/profile/view_profile.dart';
 import 'package:ozstaff/presentation/shift/shift_detail.dart';
 import 'package:ozstaff/presentation/splash/splash_screen.dart';
 import 'package:ozstaff/presentation/ticket/create_ticket.dart';
+import 'package:ozstaff/presentation/ticket/ticket_controller.dart';
 import 'package:ozstaff/widgets/onboarding_screen.dart';
 
 class AppPages {
@@ -102,6 +103,9 @@ class AppPages {
       transition: transition,
       name: AppRoutes.createTicket,
       page: () =>  const CreateTicket(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<TicketController>(() => TicketController());
+        })
     ),
 
     GetPage(
