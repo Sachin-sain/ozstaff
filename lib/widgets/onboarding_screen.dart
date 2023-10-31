@@ -29,21 +29,23 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
     return OZScaffold(
         body: Stack(
       children: [
-       lastPage ? const SizedBox.shrink() : Padding(
-          padding: EdgeInsets.only(
-              top: HeightDimensions.h_10, right: WidthDimensions.w_20),
-          child: Align(
-            alignment: Alignment.topRight,
-            child: GestureDetector(
-                onTap: () {
-                  controller.jumpToPage(4);
-                },
-                child: SizedBox(
-                    height: HeightDimensions.h_55,
-                    width: HeightDimensions.h_55,
-                    child: Image.asset(Images.skipButton))),
-          ),
-        ),
+        lastPage
+            ? const SizedBox.shrink()
+            : Padding(
+                padding: EdgeInsets.only(
+                    top: HeightDimensions.h_10, right: WidthDimensions.w_20),
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: GestureDetector(
+                      onTap: () {
+                        controller.jumpToPage(4);
+                      },
+                      child: SizedBox(
+                          height: HeightDimensions.h_55,
+                          width: HeightDimensions.h_55,
+                          child: Image.asset(Images.skipButton))),
+                ),
+              ),
         Padding(
           padding: const EdgeInsets.only(top: 100),
           child: PageView(
@@ -177,26 +179,35 @@ class _OnBoardingScreenWidgetState extends State<OnBoardingScreenWidget> {
             visible: lastPage,
             child: Align(
                 alignment: const Alignment(0, 0.94),
-                child: Stack(
-                  children: [
-                    OzTextButton(
+                child: GestureDetector(
+                  onTap: () {
+                    LocalStorage.writeBool(
+                        GetXStorageConstants.onBoarding, true);
+                    Get.toNamed(AppRoutes.login);
+                  },
+                  child: Stack(
+                    children: [
+                      OzTextButton(
                         margin: EdgeInsets.only(
                             left: WidthDimensions.w_60,
                             right: WidthDimensions.w_60),
                         height: HeightDimensions.h_45,
                         title: 'Get Started',
-                        onTap: () {
-                          LocalStorage.writeBool(GetXStorageConstants.onBoarding, true);
-                          Get.toNamed(AppRoutes.login);
-                        }),
-                    Positioned(
-                      top: HeightDimensions.h_15,
-                      right: WidthDimensions.w_100,
-                      child: SizedBox(
-                          height: HeightDimensions.h_15,
-                          child: Image.asset(Images.arrow)),
-                    )
-                  ],
+                        // onTap: () {
+                        //   LocalStorage.writeBool(
+                        //       GetXStorageConstants.onBoarding, true);
+                        //   Get.toNamed(AppRoutes.login);
+                        // }
+                      ),
+                      Positioned(
+                        top: HeightDimensions.h_15,
+                        right: WidthDimensions.w_100,
+                        child: SizedBox(
+                            width: HeightDimensions.h_20,
+                            child: Image.asset(Images.arrow)),
+                      )
+                    ],
+                  ),
                 )))
       ],
     ));

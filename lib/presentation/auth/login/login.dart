@@ -29,9 +29,11 @@ class _LoginState extends State<Login> {
 
   @override
   void initState() {
-    if( LocalStorage.getBool(GetXStorageConstants.isRemember) == true ) {
-      loginController.emailTextController.text = LocalStorage.getString(GetXStorageConstants.userEmail);
-      loginController.passwordTextController.text = LocalStorage.getString(GetXStorageConstants.userPassword);
+    if (LocalStorage.getBool(GetXStorageConstants.isRemember) == true) {
+      loginController.emailTextController.text =
+          LocalStorage.getString(GetXStorageConstants.userEmail);
+      loginController.passwordTextController.text =
+          LocalStorage.getString(GetXStorageConstants.userPassword);
     }
     super.initState();
   }
@@ -270,6 +272,10 @@ class _LoginState extends State<Login> {
                                           child: Column(
                                             children: [
                                               OzTextField(
+                                                  style: AppTextStyle
+                                                      .normalTextStyle(
+                                                          FontSize.sp_12,
+                                                          Colors.black),
                                                   height: HeightDimensions.h_50,
                                                   floatingLabelBehavior:
                                                       FloatingLabelBehavior
@@ -286,6 +292,10 @@ class _LoginState extends State<Login> {
                                                   height:
                                                       HeightDimensions.h_20),
                                               OzTextField(
+                                                style: AppTextStyle
+                                                    .normalTextStyle(
+                                                        FontSize.sp_12,
+                                                        Colors.black),
                                                 heightEnable: true,
                                                 height: HeightDimensions.h_50,
                                                 controller: controller
@@ -334,14 +344,15 @@ class _LoginState extends State<Login> {
                                                       children: [
                                                         GestureDetector(
                                                           onTap: () =>
-                                                              controller.onRemember(),
+                                                              controller
+                                                                  .onRemember(),
                                                           child: OzContainer(
                                                             height:
                                                                 HeightDimensions
-                                                                    .h_10,
+                                                                    .h_15,
                                                             width:
                                                                 HeightDimensions
-                                                                    .h_10,
+                                                                    .h_15,
                                                             decoration: BoxDecoration(
                                                                 borderRadius:
                                                                     BorderRadius
@@ -354,7 +365,7 @@ class _LoginState extends State<Login> {
                                                                     .isRemember
                                                                 ? const Icon(
                                                                     Icons.check,
-                                                                    size: 8,
+                                                                    size: 14,
                                                                     color: AppColors
                                                                         .appColor,
                                                                   )
@@ -372,7 +383,7 @@ class _LoginState extends State<Login> {
                                                             style: AppTextStyle
                                                                 .normalTextStyle(
                                                                     FontSize
-                                                                        .sp_14,
+                                                                        .sp_11,
                                                                     Colors
                                                                         .black)),
                                                       ],
@@ -388,7 +399,7 @@ class _LoginState extends State<Login> {
                                                             style: AppTextStyle
                                                                 .normalTextStyle(
                                                                     FontSize
-                                                                        .sp_14,
+                                                                        .sp_10,
                                                                     Colors
                                                                         .black))),
                                                   ],
@@ -412,6 +423,10 @@ class _LoginState extends State<Login> {
                                           child: Column(
                                             children: [
                                               OzTextField(
+                                                  style: AppTextStyle
+                                                      .normalTextStyle(
+                                                          FontSize.sp_12,
+                                                          Colors.black),
                                                   heightEnable: true,
                                                   height: HeightDimensions.h_50,
                                                   label: "Phone",
