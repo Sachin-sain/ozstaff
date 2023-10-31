@@ -248,7 +248,7 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   height: HeightDimensions.h_45,
                   onTap: () async {
                     if (selectedIndex != null) {
-                      await homeController.changeAvailability(context,widget.value == true ? "1" : '0',widget.reason[selectedIndex ?? 0].reasonName ?? '');
+                      await homeController.changeAvailability(context,widget.value == true ? "2" : '1',widget.reason[selectedIndex ?? 0].reasonName ?? '');
                       Navigator.of(context).pop();
                     }
                   },

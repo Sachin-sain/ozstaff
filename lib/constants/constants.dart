@@ -18,8 +18,7 @@ class Constants {
   static const responseSuccess = 'SUCCESS';
   static const someThingWentWrong = 'Something went wrong.';
   static const reCaptchaSiteKey = '6LdpybgmAAAAAISLIzZ5Orj6922divJgT3_EeYJh';
-  static const logoutMessage =
-      'You have logged in on another device. Please login again to continue on this device.';
+  static const logoutMessage = 'You have logged in on another device. Please login again to continue on this device.';
   static const nonApplied = 'notapplied';
   static const emptyAppliedErrorMessage = 'You don\'t have any applied jobs';
   static const emptyOpenJobsErrorMessage = 'You don\'t  have jobs to apply';

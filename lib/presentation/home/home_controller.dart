@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
@@ -15,10 +16,10 @@ class HomeController extends GetxController {
   final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
   List<Job> jobsList = [];
   bool isLoading = false;
-  var controller = ValueNotifier<bool>(true);
+  bool changeStatus = LocalStorage.getString(GetXStorageConstants.availability) == '2' ? true : false;
 
   changeAvailability(BuildContext context,String status,String reason ) async {
-    final req = AvailabilityRequest(status: int.parse(status), availabilityReason: reason);
+    final req = AvailabilityRequest(status: status, availabilityReason: reason);
     var data = await homeRepositoryImpl.changeAvailability(req);
     data.fold((l) {
       if (l is ServerFailure) {
@@ -26,10 +27,10 @@ class HomeController extends GetxController {
         if (l.type == ExceptionType.logout) {
           logoutUser();
         }
-        update([ControllerBuilders.loginController]);
+        update([ControllerBuilders.homeController]);
       }
     }, (r) {
-      controller = r.data?.employeeType == 0 ? ValueNotifier<bool>(false) : ValueNotifier<bool>(true);
+      changeStatus = r.data?.employeeType == 2 ? true : false;
       update([ControllerBuilders.homeController]);
     });
     update([ControllerBuilders.homeController]);

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:ozstaff/approutes.dart';
+import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/di/di.dart';
 import 'package:ozstaff/presentation/getx/app_pages.dart';
 
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(360, 690),
+      designSize: const Size(WidthDimensions.defaultWidth, HeightDimensions.deviceHeight),
       minTextAdapt: false,
       ensureScreenSize: true,
       useInheritedMediaQuery: true,

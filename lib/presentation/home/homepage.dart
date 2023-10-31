@@ -13,6 +13,7 @@ import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
+import 'package:ozstaff/widgets/oz_switch.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 import 'package:ozstaff/widgets/switch.dart';
@@ -91,7 +92,7 @@ class _HomePageState extends State<HomePage> {
                                 title: LocalStorage.getString(
                                     GetXStorageConstants.userName),
                                 style: AppTextStyle.themeBoldSevenTextStyle(
-                                    fontSize: FontSize.sp_26,
+                                    fontSize: FontSize.sp_20,
                                     color: AppColors.black)),
                           ],
                         )
@@ -140,46 +141,26 @@ class _HomePageState extends State<HomePage> {
                                         AppTextStyle.themeBoldNormalTextStyle(
                                             fontSize: FontSize.sp_16,
                                             color: AppColors.white)),
-                                OzSwitch(
-                                  activeColor: AppColors.appColor,
-                                  controller: getController.controller,
-                                  thumb:  ValueListenableBuilder<bool>(
-                                    valueListenable: getController.controller,
-                                    builder: (_, value, __) {
-                                      Future.delayed(Duration.zero, () {
-                                        if (value == false) {
+                               SizedBox(
+                                 height: HeightDimensions.h_30,
+                                   child: OzStaffSwitch(
+                                       value: getController.changeStatus,
+                                       onChanged: (v) {
+                                      if(v == false) {
                                           showDialog(
                                             context: context,
                                             builder: (BuildContext context) {
                                               return OzStaffCheckDialog(
-                                                value: value,
+                                                value: v,
                                                 reason: LocalStorage.getList(GetXStorageConstants.reasonList),
                                               );
                                             },
                                           );
-                                        } else {
-
                                         }
-                                      });
-                                      return value == true
-                                          ? OzContainer(
-                                              padding: const EdgeInsets.all(5),
-                                              height: HeightDimensions.h_10,
-                                              width: HeightDimensions.h_10,
-                                              decoration: const BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: AppColors.white),
-                                              child:
-                                                  Image.asset(Images.profile))
-                                          : OzContainer(
-                                              height: HeightDimensions.h_10,
-                                              width: HeightDimensions.h_10,
-                                              decoration: const BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: AppColors.white));
-                                    },
-                                  ),
-                                ),
+                                      else {
+                                        getController.changeAvailability(context, v == true ? '2' : '1', '');
+                                      }
+                                   }))
                               ],
                             ),
                           ),

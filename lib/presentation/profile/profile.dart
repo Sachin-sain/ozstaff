@@ -31,6 +31,32 @@ class Profile extends StatelessWidget {
       init: profileController,
       builder: (getController) {
         return OZScaffold(
+          bottomNavigationBar:  OzTextButton(
+            onTap: () {
+              showDialog(
+                  context: context,
+                  builder: (context) {
+                    return OzStaffDialog(
+                      loading: getController.buttonLoading,
+                      onTap: () {
+                        getController.logout(context);
+                      },
+                      onTap2: () {
+                        Navigator.pop(context);
+                      },
+                      title: 'Are you sure you want to logout ?',
+                      fontSize: FontSize.sp_20,
+                      doubleEnable: true,
+                      cancel: 'Cancel',
+                      logout: 'Logout',
+                    );
+                  });
+            },
+            title: "Logout",
+            margin: EdgeInsets.zero,
+            buttonColor: AppColors.appColor,
+            borderRadius: BorderRadius.circular(15),
+          ),
             safeArea: AppColors.white,
             bottom: false,
             appBar: PreferredSize(
@@ -264,32 +290,6 @@ class Profile extends StatelessWidget {
                             fontSize: FontSize.sp_15)),
                   ),
                   const Spacer(),
-                  OzTextButton(
-                    onTap: () {
-                      showDialog(
-                          context: context,
-                          builder: (context) {
-                            return OzStaffDialog(
-                              loading: getController.buttonLoading,
-                              onTap: () {
-                                getController.logout(context);
-                              },
-                              onTap2: () {
-                                Navigator.pop(context);
-                              },
-                              title: 'Are you sure you want to logout ?',
-                              fontSize: FontSize.sp_20,
-                              doubleEnable: true,
-                              cancel: 'Cancel',
-                              logout: 'Logout',
-                            );
-                          });
-                    },
-                    title: "Logout",
-                    margin: EdgeInsets.zero,
-                    buttonColor: AppColors.appColor,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
                   VerticalSpacing(height: HeightDimensions.h_8)
                 ],
               ),
