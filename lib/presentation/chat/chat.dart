@@ -11,80 +11,131 @@ import 'package:ozstaff/widgets/oz_textFormField.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
-class Chat extends StatelessWidget {
+class Chat extends StatefulWidget {
   const Chat({Key? key}) : super(key: key);
 
   @override
+  State<Chat> createState() => _ChatState();
+}
+
+class _ChatState extends State<Chat> {
+  List<ChatMessage> messages = [
+    ChatMessage(messageContent: "Hello, Will", messageType: "receiver"),
+    ChatMessage(messageContent: "How have you been?", messageType: "receiver"),
+    ChatMessage(
+        messageContent: "Hey Kriss, I am doing fine dude. wbu?",
+        messageType: "sender"),
+    ChatMessage(messageContent: "ehhhh, doing OK.", messageType: "receiver"),
+    ChatMessage(
+        messageContent: "Is there any thing wrong?", messageType: "sender"),
+  ];
+  final textEditor = TextEditingController();
+  ScrollController _scrollController = new ScrollController();
+
+  @override
   Widget build(BuildContext context) {
-    List<ChatMessage> messages = [
-      ChatMessage(messageContent: "Hello, Will", messageType: "receiver"),
-      ChatMessage(messageContent: "How have you been?", messageType: "receiver"),
-      ChatMessage(messageContent: "Hey Kriss, I am doing fine dude. wbu?", messageType: "sender"),
-      ChatMessage(messageContent: "ehhhh, doing OK.", messageType: "receiver"),
-      ChatMessage(messageContent: "Is there any thing wrong?", messageType: "sender"),
-    ];
     return OZScaffold(
       bottomNavigationBar: Padding(
-        padding:  EdgeInsets.only(left: WidthDimensions.w_20,right: WidthDimensions.w_20),
+        padding: EdgeInsets.only(
+            left: WidthDimensions.w_20, right: WidthDimensions.w_20),
         child: OzContainer(
-          padding: EdgeInsets.only(bottom: HeightDimensions.h_10,top: HeightDimensions.h_8),
+          padding: EdgeInsets.only(
+              bottom: HeightDimensions.h_10, top: HeightDimensions.h_8),
           decoration: const BoxDecoration(color: AppColors.scaffold),
           child: Row(
             children: <Widget>[
               Expanded(
-                  child: OzTextLabelField(color: AppColors.borderColor.withOpacity(0.6),borderColor: AppColors.transParent,hintText: 'Message.....',)),
+                  child: OzTextLabelField(
+                color: AppColors.borderColor.withOpacity(0.6),
+                borderColor: AppColors.transParent,
+                hintText: 'Message.....',
+                controller: textEditor,
+              )),
               HorizontalSpacing(width: WidthDimensions.w_15),
-              OzContainer(
-                padding:  EdgeInsets.all(HeightDimensions.h_10),
-                height: HeightDimensions.h_40,
-                width: HeightDimensions.h_40,
-                decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.appColor
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    if (textEditor.text.isNotEmpty) {
+                      messages.add(ChatMessage(
+                          messageContent: textEditor.text,
+                          messageType: "sender"));
+                    }
+                    textEditor.text = '';
+                  });
+                  _scrollController.animateTo(
+                    0.0,
+                    curve: Curves.easeOut,
+                    duration: const Duration(milliseconds: 300),
+                  );
+                },
+                child: OzContainer(
+                  padding: EdgeInsets.all(HeightDimensions.h_10),
+                  height: HeightDimensions.h_40,
+                  width: HeightDimensions.h_40,
+                  decoration: const BoxDecoration(
+                      shape: BoxShape.circle, color: AppColors.appColor),
+                  child: Image.asset(Images.chatIcon),
                 ),
-                child: Image.asset(Images.chatIcon),
               )
             ],
           ),
         ),
       ),
-        appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_50), child: const OzAppBar(title: 'Chat')),
-        body: Padding(
-          padding: EdgeInsets.only(left: WidthDimensions.w_20,right: WidthDimensions.w_20),
-          child: SingleChildScrollView(
-            child: Column(
-              children: <Widget>[
-                ListView.builder(
-                  itemCount: messages.length,
-                  shrinkWrap: true,
-                  padding:  EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10),
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemBuilder: (context, index){
-                    return OzContainer(
-                      padding:  EdgeInsets.only(top: HeightDimensions.h_10,bottom: HeightDimensions.h_10),
-                      child: Align(
-                        alignment: (messages[index].messageType == "receiver"?Alignment.topLeft:Alignment.topRight),
-                        child: OzContainer(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: (messages[index].messageType  == "receiver"? AppColors.borderColor.withOpacity(0.6) : AppColors.appColor),
-                          ),
-                          padding: const EdgeInsets.all(16),
-                          child: OZTextWidget(title: messages[index].messageContent, style: AppTextStyle.normalTextStyle(FontSize.sp_15, messages[index].messageType  == "receiver"? AppColors.black: AppColors.white),),
+      appBar: PreferredSize(
+          preferredSize: Size.fromHeight(HeightDimensions.h_50),
+          child: const OzAppBar(title: 'Chat')),
+      body: Padding(
+        padding: EdgeInsets.only(
+            left: WidthDimensions.w_20, right: WidthDimensions.w_20),
+        child: SingleChildScrollView(
+          child: Column(
+            children: <Widget>[
+              ListView.builder(
+                controller: _scrollController,
+                itemCount: messages.length,
+                shrinkWrap: true,
+                padding: EdgeInsets.only(
+                    top: HeightDimensions.h_10, bottom: HeightDimensions.h_10),
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return OzContainer(
+                    padding: EdgeInsets.only(
+                        top: HeightDimensions.h_10,
+                        bottom: HeightDimensions.h_10),
+                    child: Align(
+                      alignment: (messages[index].messageType == "receiver"
+                          ? Alignment.topLeft
+                          : Alignment.topRight),
+                      child: OzContainer(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          color: (messages[index].messageType == "receiver"
+                              ? AppColors.borderColor.withOpacity(0.6)
+                              : AppColors.appColor),
+                        ),
+                        padding: const EdgeInsets.all(16),
+                        child: OZTextWidget(
+                          title: messages[index].messageContent,
+                          style: AppTextStyle.normalTextStyle(
+                              FontSize.sp_15,
+                              messages[index].messageType == "receiver"
+                                  ? AppColors.black
+                                  : AppColors.white),
                         ),
                       ),
-                    );
-                  },
-                ),
-              ],
-            ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
+      ),
     );
   }
 }
 
-class ChatMessage{
+class ChatMessage {
   String messageContent;
   String messageType;
   ChatMessage({required this.messageContent, required this.messageType});

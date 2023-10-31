@@ -18,7 +18,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     _loadWidget();
@@ -26,38 +25,53 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   _loadWidget() async {
-    var duration =  const Duration(seconds: 3);
+    var duration = const Duration(seconds: 3);
     return Timer(duration, () {
-      if( LocalStorage.getBool(GetXStorageConstants.isUserLogged) == true) {
+      if (LocalStorage.getBool(GetXStorageConstants.isUserLogged) == true) {
         Get.toNamed(AppRoutes.dashBoard);
+      } else {
+        LocalStorage.getBool(GetXStorageConstants.onBoarding) == true
+            ? Get.toNamed(AppRoutes.login)
+            : Get.toNamed(AppRoutes.onBoarding);
       }
-      else {
-        LocalStorage.getBool(GetXStorageConstants.onBoarding) == true ?
-        Get.toNamed(AppRoutes.login) : Get.toNamed(AppRoutes.onBoarding);
-      }
-
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return  OZScaffold(
+    return OZScaffold(
       top: false,
       bottom: false,
       body: OzContainer(
         height: MediaQuery.of(context).size.height,
-        decoration: const BoxDecoration(
-          color: AppColors.splashColor
-        ),
+        decoration: const BoxDecoration(color: AppColors.white),
         child: Column(
           children: [
+            Row(
+              children: [
+                const Spacer(),
+                Image.asset(
+                  Images.splash_top,
+                  width: MediaQuery.of(context).size.width / 2,
+                ),
+              ],
+            ),
+            const Spacer(),
             const Spacer(),
             SizedBox(
-              height: HeightDimensions.h_200,
+                height: HeightDimensions.h_200,
                 width: WidthDimensions.w_250,
                 child: Image.asset(Images.ozStaff)),
             const Spacer(),
-            Image.asset(Images.splashBottom)
+            Row(
+              children: [
+                Image.asset(
+                  Images.splashBottom,
+                  width: MediaQuery.of(context).size.width / 2,
+                ),
+                const Spacer()
+              ],
+            )
           ],
         ),
       ),

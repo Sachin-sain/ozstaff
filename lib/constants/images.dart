@@ -63,6 +63,7 @@ class Images {
   static const String eyesOff = 'assets/images/eye.png';
   static const String noAppliedJob = 'assets/images/no_applied_job.png';
   static const String noJobs = 'assets/images/no_jobs.png';
+  static const String splash_top = 'assets/images/splash_top.png';
   static const String noCurrentWeekJob =
       'assets/images/no_current_week_job.png';
 }
