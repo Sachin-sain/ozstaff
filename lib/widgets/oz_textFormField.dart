@@ -44,7 +44,7 @@ class OzTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  TextFormField(
+    return TextFormField(
       validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       obscureText: isObscureText ?? false,
@@ -52,8 +52,8 @@ class OzTextField extends StatelessWidget {
       autocorrect: !(isObscureText ?? false),
       maxLines: maxlines ?? 1,
       obscuringCharacter: "*",
-      style: style ??
-          AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
+      style:
+          style ?? AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
       cursorColor: AppColors.appColor,
       controller: controller,
       decoration: InputDecoration(
@@ -64,26 +64,26 @@ class OzTextField extends StatelessWidget {
           filled: true,
           fillColor: color ?? AppColors.scaffold,
           enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                  borderRadius ?? HeightDimensions.h_20),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
               borderSide: BorderSide(
                 color: borderColor ?? const Color(0xFFD8D8D8),
               )),
           errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                  borderRadius ?? HeightDimensions.h_20),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
               borderSide: BorderSide(
                 color: borderColor ?? const Color(0xFFD8D8D8),
               )),
           focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                  borderRadius ?? HeightDimensions.h_20),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
               borderSide: BorderSide(
                 color: borderColor ?? const Color(0xFFD8D8D8),
               )),
           focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                  borderRadius ?? HeightDimensions.h_20),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
               borderSide: BorderSide(
                 color: borderColor ?? const Color(0xFFD8D8D8),
               )),
@@ -93,10 +93,9 @@ class OzTextField extends StatelessWidget {
           floatingLabelStyle: boldStyle
               ? AppTextStyle.themeBoldNormalTextStyle(
                   fontSize: FontSize.sp_18, color: Colors.black)
-              : AppTextStyle.normalTextStyle(
-                  FontSize.sp_18, Colors.black),
-          labelStyle: AppTextStyle.normalTextStyle(
-              FontSize.sp_14, Colors.black)),
+              : AppTextStyle.normalTextStyle(FontSize.sp_18, Colors.black),
+          labelStyle:
+              AppTextStyle.normalTextStyle(FontSize.sp_14, Colors.black)),
     );
   }
 }
@@ -114,18 +113,19 @@ class OzTextLabelField extends StatelessWidget {
   final String? hintText;
   final String? Function(String?)? validator;
 
-  const OzTextLabelField({super.key,
-    this.height,
-    this.maxlines,
-    this.label,
-    this.validator,
-    this.prefixIcon,
-    this.controller,
-    this.color,
-    this.borderColor,
-    this.heightEnable = true,
-    this.borderRadius,
-    this.hintText});
+  const OzTextLabelField(
+      {super.key,
+      this.height,
+      this.maxlines,
+      this.label,
+      this.validator,
+      this.prefixIcon,
+      this.controller,
+      this.color,
+      this.borderColor,
+      this.heightEnable = true,
+      this.borderRadius,
+      this.hintText});
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +133,7 @@ class OzTextLabelField extends StatelessWidget {
       maxLines: maxlines ?? 1,
       validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      style: AppTextStyle.normalTextStyle(FontSize.sp_15, Colors.black),
+      style: AppTextStyle.normalTextStyle(FontSize.sp_12, Colors.black),
       cursorColor: AppColors.appColor,
       controller: controller,
       decoration: InputDecoration(
@@ -143,14 +143,14 @@ class OzTextLabelField extends StatelessWidget {
         filled: true,
         fillColor: color ?? AppColors.scaffold,
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(
-                borderRadius ?? HeightDimensions.h_20),
+            borderRadius:
+                BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
             borderSide: BorderSide(
               color: borderColor ?? const Color(0xFFD8D8D8),
             )),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(
-                borderRadius ?? HeightDimensions.h_20),
+            borderRadius:
+                BorderRadius.circular(borderRadius ?? HeightDimensions.h_20),
             borderSide: BorderSide(
               color: borderColor ?? const Color(0xFFD8D8D8),
             )),

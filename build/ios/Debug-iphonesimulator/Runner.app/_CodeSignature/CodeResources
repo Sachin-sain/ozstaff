@@ -10,11 +10,15 @@
 		</data>
 		<key>AppIcon60x60@2x.png</key>
 		<data>
-		uTsihGIRDiVRtpnG48Ero+hoQfc=
+		lQ6fkJuB6H2vqII7Gmuy+6/mQP4=
+		</data>
+		<key>AppIcon76x76@2x~ipad.png</key>
+		<data>
+		2QwO4l0nfV4bVVxGkvhvkNQgXOc=
 		</data>
 		<key>Assets.car</key>
 		<data>
-		NgikZ+atlYVnzVHHybLj7FgBvAQ=
+		Z1Sdj6JjiMr+s5iZh0/avrz7s+E=
 		</data>
 		<key>Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
 		<data>
@@ -42,7 +46,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		EA6+Xeir4fb/T+FlB/dTn7/rs30=
+		Dt/URnX3M+qJo1P13VOMbYrRTG8=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -50,15 +54,15 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		B2aLAo5l/LqS/G+8bFKPZ2R7ffs=
+		cAO8gDJrxriIY2cdF5X0nWjV40E=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
-		9Lwo5WXR0DIMvP069NgwSizOnCM=
+		cJSdsxPmyyqNer3TwuTgleqXQnU=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<data>
-		pGKefK+ZehfP5UPJiWVdmByR2yg=
+		PS2NQZf6AEycGiKLJOLOHgur3AE=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
 		<data>
@@ -66,7 +70,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES.Z</key>
 		<data>
-		Kdug88N4Iri8v2ynG8wsA527meg=
+		qROBwRMdnIe54iFgnWXDVNTzQoM=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/Chat.png</key>
 		<data>
@@ -310,7 +314,11 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/splash_bottom.png</key>
 		<data>
-		slAZuqj7kldkC3UGlP7H35qGWgI=
+		yTCBKyr+Z9KtcHzI4IHQHWfFFrI=
+		</data>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/splash_top.png</key>
+		<data>
+		i357mDf/FIDsDGrUDt2CQ8jEoGc=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/ticket.png</key>
 		<data>
@@ -338,7 +346,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		HLxkylfV08rAlu4IqhmyMHkmd64=
+		N2MHZaoP2YTXUhBAsdhf/3klVfY=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -470,11 +478,23 @@
 		</data>
 		<key>Frameworks/share_plus.framework/share_plus</key>
 		<data>
-		Yl5oG+ecIvQewV16TchWjF4Loo4=
+		aKf+IgfHgL7CuS+Ej4XMt5wr0mQ=
+		</data>
+		<key>Frameworks/url_launcher_ios.framework/Info.plist</key>
+		<data>
+		bzpjL7z4+yifN3roUsU8IXKCPQ8=
+		</data>
+		<key>Frameworks/url_launcher_ios.framework/_CodeSignature/CodeResources</key>
+		<data>
+		IjErAGa6j4anEvh7Q7weo7TT8GE=
+		</data>
+		<key>Frameworks/url_launcher_ios.framework/url_launcher_ios</key>
+		<data>
+		qO+67IRYRlDa32ELcdJUE5m073Q=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		IgLQ3XCk/ULbbtgTtZi1hY0mtkQ=
+		iLt0mpeDaxqqN/tybIvK8moQ468=
 		</data>
 		<key>PkgInfo</key>
 		<data>
@@ -494,14 +514,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			A77959gfAe1KhwOHhKrcAfIKFOw7duZHZ2Cn08Gu9Ng=
+			c5whJ1qjkKW4bt4UDF7DIqusbFGGOf4GVTVKpfRR9P4=
+			</data>
+		</dict>
+		<key>AppIcon76x76@2x~ipad.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			15WpF6ftvfVThHz00T3bb9reKEwQ7Jkg7ka4D8vzfvA=
 			</data>
 		</dict>
 		<key>Assets.car</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Czc2pKLEGrdJR7bQLg67dvspwEUNDB+Vt9FFREKEdmQ=
+			XvY9Vai9nuSFa+TH8yEXGw+knkZp8KPr1ppijw2S3tU=
 			</data>
 		</dict>
 		<key>Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
@@ -550,7 +577,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			LCK3Mdi4rTK8Xyl7zbPYprVEqddgdoPxoS4tgtPkDXc=
+			qCE2okGT4KlhDmhOBqOqWUtUPPhm+Tlwr2Eiglqi+sE=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -564,21 +591,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			BBICtMJqlN3yxwT/YfI96d0TNJEaW8kxR3PP/1+Bmt4=
+			qeUHzVA3/tuZJg3mpWWUNbTqVgFaesdB+7Kh6/XQCY4=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			FSTY4ldZGopGHAZVw9v0JiRe1hmusxQ2adJNLe/ujSg=
+			IKM/GIX9oMXLkQxcICq0iaugG7QeHjOgpMxDpkJj1O0=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Ta5C5/ASfZWBByQzKBBL2W1/173dwfQeYCHk8A+inAM=
+			PxUCh/hNTBV/AgUWlLgA4Po0MohWlPZ5HOXm7yKOuZg=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
@@ -592,7 +619,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			IBtK84UN8bcIuK+IFMcoppSX1klwemOUhiPWQMlypok=
+			b2gfHB6TRH6cNkSBjyo+asnWhpj5ej5Y20I8MTDAnk4=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/Chat.png</key>
@@ -1019,7 +1046,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			doqi+S3XdlqxwQM9RK3aOwilCc8MxJwJQKd7Leq+nRg=
+			fz/Bmn8MtkZ55+9QOR4FcVyuEM9f/waWoOrL8Ndx/TY=
+			</data>
+		</dict>
+		<key>Frameworks/App.framework/flutter_assets/assets/images/splash_top.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YtELv4HsscmU44MtN2J3tdlfivlxFbf5BX0seKgu86k=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/ticket.png</key>
@@ -1068,7 +1102,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			UBsFzatboI8GZEytEmN+rivVPcIb7KOWKVS3Z3FWLKQ=
+			1iKR7Br7MZjQWeNFD2Qqxy4xBUyGN333syJchnNjwQk=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
@@ -1299,7 +1333,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6QIhR7Jpgd5R1TVdwNJOb9Vn/bX1ABgxaOcOBS7vnQ4=
+			SYFXUqVnlVmgRPoOsGtSIXcPgwcO1gONy+GJ3gAgOFE=
+			</data>
+		</dict>
+		<key>Frameworks/url_launcher_ios.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gklrFNl64No/PavKfR8+1aPTNIeagwXTfFR6c3j2emE=
+			</data>
+		</dict>
+		<key>Frameworks/url_launcher_ios.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			t7YtAVLDOsV4y+vWbKJg+YeT7LrttPZ+zAW8V8+Udns=
+			</data>
+		</dict>
+		<key>Frameworks/url_launcher_ios.framework/url_launcher_ios</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FL4+sy2E4wLWDoxU9IoZnYG1qMXC7L0JzHyIPXr+2bU=
 			</data>
 		</dict>
 	</dict>

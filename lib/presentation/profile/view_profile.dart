@@ -47,7 +47,7 @@ class _ViewProfileState extends State<ViewProfile> {
                 preferredSize: Size.fromHeight(HeightDimensions.h_60),
                 child: Stack(
                   children: [
-                    const OzAppBar(title: 'Profile Settings', backButton: true),
+                    const OzAppBar(title: 'Profile', backButton: true),
                     Positioned(
                         top: HeightDimensions.h_13,
                         left: WidthDimensions.w_10,
@@ -125,12 +125,16 @@ class _ViewProfileState extends State<ViewProfile> {
                                       title: 'Date Of Birth',
                                       style:
                                           AppTextStyle.themeBoldNormalTextStyle(
-                                              fontSize: FontSize.sp_14,
-                                              color: AppColors.white)),
+                                                  fontSize: FontSize.sp_11,
+                                                  color: AppColors.white)
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w600)),
                                   OZTextWidget(
                                       title: controller.profile?.dob ?? '',
                                       style: AppTextStyle.normalTextStyle(
-                                          FontSize.sp_14, AppColors.white)),
+                                              FontSize.sp_11, AppColors.white)
+                                          .copyWith(
+                                              fontWeight: FontWeight.w400)),
                                 ],
                               ),
                               OzContainer(
@@ -146,12 +150,16 @@ class _ViewProfileState extends State<ViewProfile> {
                                       title: 'Gender',
                                       style:
                                           AppTextStyle.themeBoldNormalTextStyle(
-                                              fontSize: FontSize.sp_14,
-                                              color: AppColors.white)),
+                                                  fontSize: FontSize.sp_11,
+                                                  color: AppColors.white)
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w600)),
                                   OZTextWidget(
                                       title: 'Male',
                                       style: AppTextStyle.normalTextStyle(
-                                          FontSize.sp_14, AppColors.white)),
+                                              FontSize.sp_11, AppColors.white)
+                                          .copyWith(
+                                              fontWeight: FontWeight.w400)),
                                 ],
                               ),
                               OzContainer(
@@ -167,13 +175,17 @@ class _ViewProfileState extends State<ViewProfile> {
                                       title: 'Nationality',
                                       style:
                                           AppTextStyle.themeBoldNormalTextStyle(
-                                              fontSize: FontSize.sp_14,
-                                              color: AppColors.white)),
+                                                  fontSize: FontSize.sp_11,
+                                                  color: AppColors.white)
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w600)),
                                   OZTextWidget(
                                       title:
                                           controller.profile?.nationality ?? '',
                                       style: AppTextStyle.normalTextStyle(
-                                          FontSize.sp_14, AppColors.white)),
+                                              FontSize.sp_11, AppColors.white)
+                                          .copyWith(
+                                              fontWeight: FontWeight.w400)),
                                 ],
                               ),
                             ],
@@ -219,7 +231,7 @@ class _ViewProfileState extends State<ViewProfile> {
           OZTextWidget(
               title: label,
               style: AppTextStyle.normalTextStyle(
-                  FontSize.sp_13, AppColors.black)),
+                  FontSize.sp_11, AppColors.black)),
         ],
       ),
     );

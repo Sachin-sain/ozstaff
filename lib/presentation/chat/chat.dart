@@ -117,7 +117,7 @@ class _ChatState extends State<Chat> {
                         child: OZTextWidget(
                           title: messages[index].messageContent,
                           style: AppTextStyle.normalTextStyle(
-                              FontSize.sp_15,
+                              FontSize.sp_11,
                               messages[index].messageType == "receiver"
                                   ? AppColors.black
                                   : AppColors.white),

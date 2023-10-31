@@ -118,9 +118,9 @@ class OzStaffDialog extends StatelessWidget {
                   : Padding(
                       padding: EdgeInsets.only(right: WidthDimensions.w_15),
                       child: OzTextButton(
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
                           title: buttonTitle ?? 'view',
                           margin: EdgeInsets.zero,
                           buttonColor: AppColors.appColor,
@@ -138,7 +138,8 @@ class OzStaffDialog extends StatelessWidget {
 class OzStaffCheckDialog extends StatefulWidget {
   final List<AvailabilityReason> reason;
   final bool value;
-  const OzStaffCheckDialog({super.key, required this.reason,required this.value});
+  const OzStaffCheckDialog(
+      {super.key, required this.reason, required this.value});
 
   @override
   State<OzStaffCheckDialog> createState() => _OzStaffCheckDialogState();
@@ -247,9 +248,10 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   buttonColor: AppColors.appColor,
                   height: HeightDimensions.h_45,
                   onTap: () async {
+                    Get.back();
                     if (selectedIndex != null) {
-                      await homeController.changeAvailability(context,widget.value == true ? "2" : '1',widget.reason[selectedIndex ?? 0].reasonName ?? '');
-                      Navigator.of(context).pop();
+                      await homeController.changeAvailability(context, "2",
+                          widget.reason[selectedIndex ?? 0].reasonName ?? '');
                     }
                   },
                 ),

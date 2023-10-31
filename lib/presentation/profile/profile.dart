@@ -31,39 +31,44 @@ class Profile extends StatelessWidget {
       init: profileController,
       builder: (getController) {
         return OZScaffold(
-          bottomNavigationBar:  OzTextButton(
-            onTap: () {
-              showDialog(
-                  context: context,
-                  builder: (context) {
-                    return OzStaffDialog(
-                      loading: getController.buttonLoading,
-                      onTap: () {
-                        getController.logout(context);
-                      },
-                      onTap2: () {
-                        Navigator.pop(context);
-                      },
-                      title: 'Are you sure you want to logout ?',
-                      fontSize: FontSize.sp_20,
-                      doubleEnable: true,
-                      cancel: 'Cancel',
-                      logout: 'Logout',
-                    );
-                  });
-            },
-            title: "Logout",
-            margin: EdgeInsets.zero,
-            buttonColor: AppColors.appColor,
-            borderRadius: BorderRadius.circular(15),
-          ),
+            bottomNavigationBar: Padding(
+              padding: EdgeInsets.symmetric(
+                  horizontal: WidthDimensions.w_20,
+                  vertical: HeightDimensions.h_25),
+              child: OzTextButton(
+                onTap: () {
+                  showDialog(
+                      context: context,
+                      builder: (context) {
+                        return OzStaffDialog(
+                          loading: getController.buttonLoading,
+                          onTap: () {
+                            getController.logout(context);
+                          },
+                          onTap2: () {
+                            Navigator.pop(context);
+                          },
+                          title: 'Are you sure you want to logout ?',
+                          fontSize: FontSize.sp_20,
+                          doubleEnable: true,
+                          cancel: 'Cancel',
+                          logout: 'Logout',
+                        );
+                      });
+                },
+                title: "Logout",
+                margin: EdgeInsets.zero,
+                buttonColor: AppColors.appColor,
+                borderRadius: BorderRadius.circular(15),
+              ),
+            ),
             safeArea: AppColors.white,
             bottom: false,
             appBar: PreferredSize(
                 preferredSize: Size.fromHeight(HeightDimensions.h_60),
                 child: Stack(
                   children: [
-                    const OzAppBar(title: 'Profile', backButton: true),
+                    const OzAppBar(title: 'Profile Settings', backButton: true),
                     Positioned(
                         top: HeightDimensions.h_13,
                         left: WidthDimensions.w_10,
@@ -143,7 +148,7 @@ class Profile extends StatelessWidget {
                                     title: 'View Profile',
                                     style:
                                         AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_13,
+                                            fontSize: FontSize.sp_10,
                                             color: AppColors.white)),
                               ),
                             )
@@ -201,7 +206,7 @@ class Profile extends StatelessWidget {
                   OZTextWidget(
                       title: 'General',
                       style: AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_13)),
+                          fontSize: FontSize.sp_12)),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   OzContainer(
                     decoration: BoxDecoration(
@@ -218,7 +223,7 @@ class Profile extends StatelessWidget {
                         OZTextWidget(
                             title: 'Report an Injury',
                             style: AppTextStyle.themeBoldNormalTextStyle(
-                                fontSize: FontSize.sp_15)),
+                                fontSize: FontSize.sp_12)),
                         const Icon(
                           Icons.arrow_forward_ios,
                           size: 18,
@@ -244,7 +249,7 @@ class Profile extends StatelessWidget {
                       child: OZTextWidget(
                           title: 'Terms & Conditions',
                           style: AppTextStyle.themeBoldNormalTextStyle(
-                              fontSize: FontSize.sp_15)),
+                              fontSize: FontSize.sp_12)),
                     ),
                   ),
                   VerticalSpacing(height: HeightDimensions.h_10),
@@ -265,14 +270,14 @@ class Profile extends StatelessWidget {
                       child: OZTextWidget(
                           title: 'Privacy Policy',
                           style: AppTextStyle.themeBoldNormalTextStyle(
-                              fontSize: FontSize.sp_15)),
+                              fontSize: FontSize.sp_12)),
                     ),
                   ),
                   VerticalSpacing(height: HeightDimensions.h_20),
                   OZTextWidget(
                       title: 'Support',
                       style: AppTextStyle.themeBoldNormalTextStyle(
-                          fontSize: FontSize.sp_13)),
+                          fontSize: FontSize.sp_12)),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   OzContainer(
                     width: double.infinity,
@@ -287,7 +292,7 @@ class Profile extends StatelessWidget {
                     child: OZTextWidget(
                         title: 'Help Desk',
                         style: AppTextStyle.themeBoldNormalTextStyle(
-                            fontSize: FontSize.sp_15)),
+                            fontSize: FontSize.sp_12)),
                   ),
                   const Spacer(),
                   VerticalSpacing(height: HeightDimensions.h_8)

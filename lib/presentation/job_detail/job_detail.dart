@@ -78,9 +78,8 @@ class _JobDetailsState extends State<JobDetails> {
                               OZTextWidget(
                                   title: currentJob.positionName ?? '',
                                   maxLines: 3,
-                                  style:
-                                      AppTextStyle.themeBoldNormalTextStyle(
-                                    fontSize: FontSize.sp_24,
+                                  style: AppTextStyle.themeBoldNormalTextStyle(
+                                    fontSize: FontSize.sp_20,
                                   )),
                               OzContainer(
                                 padding: EdgeInsets.only(
@@ -89,8 +88,8 @@ class _JobDetailsState extends State<JobDetails> {
                                   left: WidthDimensions.w_5,
                                   right: WidthDimensions.w_5,
                                 ),
-                                margin: EdgeInsets.only(
-                                    top: HeightDimensions.h_15),
+                                margin:
+                                    EdgeInsets.only(top: HeightDimensions.h_15),
                                 width: double.infinity,
                                 decoration: BoxDecoration(
                                     color: AppColors.appColor,
@@ -98,8 +97,7 @@ class _JobDetailsState extends State<JobDetails> {
                                         HeightDimensions.h_13)),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     Expanded(
                                       child: Column(
@@ -124,7 +122,7 @@ class _JobDetailsState extends State<JobDetails> {
                                                 style: AppTextStyle
                                                     .themeBoldNormalTextStyle(
                                                         fontSize:
-                                                            FontSize.sp_14,
+                                                            FontSize.sp_10,
                                                         color:
                                                             AppColors.white)),
                                           )
@@ -160,7 +158,7 @@ class _JobDetailsState extends State<JobDetails> {
                                                 style: AppTextStyle
                                                     .themeBoldNormalTextStyle(
                                                         fontSize:
-                                                            FontSize.sp_14,
+                                                            FontSize.sp_10,
                                                         color:
                                                             AppColors.white)),
                                           )
@@ -197,7 +195,7 @@ class _JobDetailsState extends State<JobDetails> {
                                                 style: AppTextStyle
                                                     .themeBoldNormalTextStyle(
                                                         fontSize:
-                                                            FontSize.sp_14,
+                                                            FontSize.sp_10,
                                                         color:
                                                             AppColors.white)),
                                           )
@@ -210,9 +208,8 @@ class _JobDetailsState extends State<JobDetails> {
                               VerticalSpacing(height: HeightDimensions.h_20),
                               OZTextWidget(
                                   title: 'Job Detail',
-                                  style:
-                                      AppTextStyle.themeBoldNormalTextStyle(
-                                          fontSize: FontSize.sp_20)),
+                                  style: AppTextStyle.themeBoldNormalTextStyle(
+                                      fontSize: FontSize.sp_20)),
                               VerticalSpacing(height: HeightDimensions.h_10),
                               buildRow('Freezer and chiller environments'),
                               VerticalSpacing(height: HeightDimensions.h_4),
@@ -224,9 +221,8 @@ class _JobDetailsState extends State<JobDetails> {
                               VerticalSpacing(height: HeightDimensions.h_15),
                               OZTextWidget(
                                   title: 'Description',
-                                  style:
-                                      AppTextStyle.themeBoldNormalTextStyle(
-                                          fontSize: FontSize.sp_16)),
+                                  style: AppTextStyle.themeBoldNormalTextStyle(
+                                      fontSize: FontSize.sp_16)),
                               VerticalSpacing(height: HeightDimensions.h_5),
                               flutter_html.Html(
                                 data: currentJob.description ?? '',
@@ -273,7 +269,7 @@ class _JobDetailsState extends State<JobDetails> {
                                   title: "Apply",
                                   margin: EdgeInsets.zero,
                                   buttonColor: AppColors.appColor,
-                                  fontSize: FontSize.sp_15,
+                                  fontSize: FontSize.sp_14,
                                   onTap: () {
                                     if (currentJob?.jobId != null) {
                                       controller.applyJob(
@@ -291,7 +287,7 @@ class _JobDetailsState extends State<JobDetails> {
                                   margin: EdgeInsets.zero,
                                   buttonColor:
                                       AppColors.appColor.withOpacity(0.1),
-                                  fontSize: FontSize.sp_15,
+                                  fontSize: FontSize.sp_14,
                                   onTap: () {
                                     Get.back();
                                   })),
@@ -321,7 +317,7 @@ class _JobDetailsState extends State<JobDetails> {
                 textOverflow: TextOverflow.visible,
                 title: title,
                 style: AppTextStyle.normalLightTextStyle(
-                    FontSize.sp_14, AppColors.blackLight))),
+                    FontSize.sp_12, AppColors.blackLight))),
       ],
     );
   }

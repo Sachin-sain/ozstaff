@@ -17,26 +17,29 @@ class ShiftDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  OZScaffold(
-      safeArea: AppColors.white,
-      appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_50), child: Stack(
-        children: [
-          const OzAppBar(title: 'Shift Detail',backButton: true),
-          Positioned(
-              top: HeightDimensions.h_13,
-              left: WidthDimensions.w_10,
-              child: GestureDetector(
-                onTap: ()=> Get.back(),
-                child: SizedBox(
-                    height: HeightDimensions.h_28,
-                    width: HeightDimensions.h_28,
-                    child: Image.asset(Images.backIcon)),
-              )),
-        ],
-      )),
+    return OZScaffold(
+        safeArea: AppColors.white,
+        appBar: PreferredSize(
+            preferredSize: Size.fromHeight(HeightDimensions.h_50),
+            child: Stack(
+              children: [
+                const OzAppBar(title: 'Shift Detail', backButton: true),
+                Positioned(
+                    top: HeightDimensions.h_13,
+                    left: WidthDimensions.w_10,
+                    child: GestureDetector(
+                      onTap: () => Get.back(),
+                      child: SizedBox(
+                          height: HeightDimensions.h_28,
+                          width: HeightDimensions.h_28,
+                          child: Image.asset(Images.backIcon)),
+                    )),
+              ],
+            )),
         body: SingleChildScrollView(
           child: Padding(
-            padding:  EdgeInsets.only(left: WidthDimensions.w_20,right: WidthDimensions.w_15),
+            padding: EdgeInsets.only(
+                left: WidthDimensions.w_20, right: WidthDimensions.w_15),
             child: SizedBox(
               height: MediaQuery.of(context).size.height,
               child: Column(
@@ -55,68 +58,132 @@ class ShiftDetail extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          OZTextWidget(title: 'Allie Grater', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_20)),
-                          OZTextWidget(title: 'Alliegrater@gmail.com', style: AppTextStyle.normalLightTextStyle(FontSize.sp_11,AppColors.blackLight)),
+                          OZTextWidget(
+                              title: 'Allie Grater',
+                              style: AppTextStyle.themeBoldNormalTextStyle(
+                                  fontSize: FontSize.sp_20)),
+                          OZTextWidget(
+                              title: 'Alliegrater@gmail.com',
+                              style: AppTextStyle.normalLightTextStyle(
+                                  FontSize.sp_10, AppColors.blackLight)),
                         ],
                       ),
                     ],
                   ),
                   VerticalSpacing(height: HeightDimensions.h_15),
-                  OZTextWidget(title: 'Time to Gear Up! We’ve got the dates on your\nupcoming shift.', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13,AppColors.blackLight)),
+                  OZTextWidget(
+                      title:
+                          'Time to Gear Up! We’ve got the dates on your\nupcoming shift.',
+                      style: AppTextStyle.normalLightTextStyle(
+                          FontSize.sp_12, AppColors.blackLight)),
                   VerticalSpacing(height: HeightDimensions.h_15),
                   OzContainer(
-                    padding: EdgeInsets.only(left: WidthDimensions.w_20,top: HeightDimensions.h_15,bottom: HeightDimensions.h_15),
+                    padding: EdgeInsets.only(
+                        left: WidthDimensions.w_20,
+                        top: HeightDimensions.h_15,
+                        bottom: HeightDimensions.h_15),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(HeightDimensions.h_15),
+                      borderRadius:
+                          BorderRadius.circular(HeightDimensions.h_15),
                       color: AppColors.appColor.withOpacity(0.1),
                       border: Border.all(
-                        color: AppColors.appColor.withOpacity(0.4)
-                      ),
+                          color: AppColors.appColor.withOpacity(0.4)),
                     ),
                     child: Column(
                       children: [
-                        buildRow('Company :','Acme Corporation'),
+                        buildRow('Company :', 'Acme Corporation'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Address :','Port Melbourne'),
+                        buildRow('Address :', 'Port Melbourne'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Department :','Production'),
+                        buildRow('Department :', 'Production'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Shift :','09:00 AM to 06:00 PM'),
+                        buildRow('Shift :', '09:00 AM to 06:00 PM'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Duration : ','2 Weeks'),
+                        buildRow('Duration : ', '2 Weeks'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Position :','Production Worker'),
+                        buildRow('Position :', 'Production Worker'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Pay rate :','\$24/hr'),
+                        buildRow('Pay rate :', '\$24/hr'),
                       ],
                     ),
                   ),
                   VerticalSpacing(height: HeightDimensions.h_15),
-                 Flexible(child: OZTextWidget(textOverflow: TextOverflow.visible, title: 'We are all counting on you so if you accept, bring nothing less than your A-game, and GO CRUSIT LEGEND', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight))),
-                 VerticalSpacing(height: HeightDimensions.h_8),
-                 Flexible(child: OZTextWidget(textOverflow: TextOverflow.visible, title: '#Link to Ozstaff onsite policy (attendance, parking, PPE etc)', style: AppTextStyle.themeBoldNormalTextStyle(fontSize:FontSize.sp_13, color:AppColors.blackLight))),
+                  Flexible(
+                      child: OZTextWidget(
+                          textOverflow: TextOverflow.visible,
+                          title:
+                              'We are all counting on you so if you accept, bring nothing less than your A-game, and GO CRUSIT LEGEND',
+                          style: AppTextStyle.normalLightTextStyle(
+                              FontSize.sp_12, AppColors.blackLight))),
+                  VerticalSpacing(height: HeightDimensions.h_8),
+                  Flexible(
+                      child: OZTextWidget(
+                          textOverflow: TextOverflow.visible,
+                          title:
+                              '#Link to Ozstaff onsite policy (attendance, parking, PPE etc)',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_12,
+                              color: AppColors.blackLight))),
                   VerticalSpacing(height: HeightDimensions.h_15),
-                 Row(
-                   children: [
-                     OZTextWidget(title: 'Please press', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight)),
-                     HorizontalSpacing(width: WidthDimensions.w_3),
-                     OZTextWidget(title: 'YES', style: AppTextStyle.themeBoldNormalTextStyle(fontSize:FontSize.sp_14, color:AppColors.black)),
-                     HorizontalSpacing(width: WidthDimensions.w_3),
-                     OZTextWidget(title: 'to confirm or ', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight)),
-                     HorizontalSpacing(width: WidthDimensions.w_3),
-                     OZTextWidget(title: 'PASS', style: AppTextStyle.themeBoldNormalTextStyle(fontSize:FontSize.sp_14, color:AppColors.black)),
-                     HorizontalSpacing(width: WidthDimensions.w_3),
-                     OZTextWidget(title: 'to cancel shift .', style: AppTextStyle.normalLightTextStyle(FontSize.sp_13, AppColors.blackLight)),
-                   ],
-                 ),
+                  Row(
+                    children: [
+                      OZTextWidget(
+                          title: 'Please press',
+                          style: AppTextStyle.normalLightTextStyle(
+                              FontSize.sp_12, AppColors.blackLight)),
+                      HorizontalSpacing(width: WidthDimensions.w_3),
+                      OZTextWidget(
+                          title: 'YES',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_12,
+                              color: AppColors.black)),
+                      HorizontalSpacing(width: WidthDimensions.w_3),
+                      OZTextWidget(
+                          title: 'to confirm or ',
+                          style: AppTextStyle.normalLightTextStyle(
+                              FontSize.sp_12, AppColors.blackLight)),
+                      HorizontalSpacing(width: WidthDimensions.w_3),
+                      OZTextWidget(
+                          title: 'PASS',
+                          style: AppTextStyle.themeBoldNormalTextStyle(
+                              fontSize: FontSize.sp_12,
+                              color: AppColors.black)),
+                      HorizontalSpacing(width: WidthDimensions.w_3),
+                      OZTextWidget(
+                          title: 'to cancel shift .',
+                          style: AppTextStyle.normalLightTextStyle(
+                              FontSize.sp_12, AppColors.blackLight)),
+                    ],
+                  ),
                   const Spacer(),
                   Padding(
-                    padding:  EdgeInsets.only(left: WidthDimensions.w_15,right: WidthDimensions.w_15),
+                    padding: EdgeInsets.only(
+                        left: WidthDimensions.w_15,
+                        right: WidthDimensions.w_15),
                     child: Row(
                       children: [
-                        Expanded(child: OzTextButton(height: HeightDimensions.h_45,padding: EdgeInsets.zero,title: "Yes",margin: EdgeInsets.zero,buttonColor: AppColors.appColor,fontSize: FontSize.sp_15,onTap: (){})),
+                        Expanded(
+                            child: OzTextButton(
+                                height: HeightDimensions.h_45,
+                                padding: EdgeInsets.zero,
+                                title: "Yes",
+                                margin: EdgeInsets.zero,
+                                buttonColor: AppColors.appColor,
+                                fontSize: FontSize.sp_14,
+                                onTap: () {})),
                         HorizontalSpacing(width: WidthDimensions.w_10),
-                        Expanded(child: OzTextButton(height: HeightDimensions.h_45,borderColor: AppColors.appColor.withOpacity(0.3),textColor: AppColors.appColor,title: "Pass",margin: EdgeInsets.zero,buttonColor: AppColors.appColor.withOpacity(0.1),fontSize: FontSize.sp_15,onTap: (){})),
+                        Expanded(
+                            child: OzTextButton(
+                                height: HeightDimensions.h_45,
+                                borderColor:
+                                    AppColors.appColor.withOpacity(0.3),
+                                textColor: AppColors.appColor,
+                                title: "Pass",
+                                margin: EdgeInsets.zero,
+                                buttonColor:
+                                    AppColors.appColor.withOpacity(0.1),
+                                fontSize: FontSize.sp_14,
+                                onTap: () {})),
                       ],
                     ),
                   ),
@@ -135,17 +202,16 @@ class ShiftDetail extends StatelessWidget {
           child: OZTextWidget(
               title: title,
               style: AppTextStyle.normalTextStyle(
-                  FontSize.sp_13, AppColors.appColor)),
+                  FontSize.sp_11, AppColors.appColor)),
         ),
         Expanded(
           child: OZTextWidget(
               textAlign: TextAlign.start,
               title: name,
               style: AppTextStyle.themeBoldNormalTextStyle(
-                  fontSize: FontSize.sp_13, color: AppColors.black)),
+                  fontSize: FontSize.sp_11, color: AppColors.black)),
         ),
         HorizontalSpacing(width: WidthDimensions.w_40)
-        
       ],
     );
   }

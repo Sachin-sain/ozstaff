@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
@@ -11,6 +10,7 @@ import 'package:ozstaff/widgets/snackbar.dart';
 
 class OtpController extends GetxController {
   bool buttonLoading = false;
+  final focusNode = FocusNode();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController otpController = TextEditingController();
   AuthRepositoryImpl repositoryImpl = AuthRepositoryImpl();
@@ -30,7 +30,7 @@ class OtpController extends GetxController {
       var data = await repositoryImpl.otp(request);
       data.fold((l) {
         if (l is ServerFailure) {
-          ToastUtils.showCustomToast(context, l.message ?? '', false);
+          ToastUtils.showCustomToast(context, l.message, false);
           buttonLoading = false;
           update([ControllerBuilders.otp]);
         }
@@ -40,17 +40,18 @@ class OtpController extends GetxController {
         buttonLoading = false;
         LocalStorage.writeString(
             GetXStorageConstants.userId, r.data?.id.toString() ?? '');
-        LocalStorage.writeString(
-            GetXStorageConstants.userName,
-            "${r.data?.firstName.toString()} ${r.data?.lastName.toString()}" ??
-                '');
+        LocalStorage.writeString(GetXStorageConstants.userName,
+            "${r.data?.firstName.toString()} ${r.data?.lastName.toString()}");
         LocalStorage.writeString(
             GetXStorageConstants.email, r.data?.email ?? '');
         LocalStorage.setAuthToken(r.data?.token ?? '');
         LocalStorage.writeBool(GetXStorageConstants.isUserLogged, true);
-        LocalStorage.writeString(GetXStorageConstants.availability, r.data?.employeeType.toString() ?? '');
-        LocalStorage.writeString(GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
-        LocalStorage.writeList(GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
+        LocalStorage.writeString(GetXStorageConstants.availability,
+            r.data?.employeeType.toString() ?? '');
+        LocalStorage.writeString(
+            GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
+        LocalStorage.writeList(
+            GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
         Get.toNamed(AppRoutes.dashBoard);
         update([ControllerBuilders.otp]);
       });

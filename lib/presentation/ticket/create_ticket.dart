@@ -32,7 +32,7 @@ class CreateTicket extends StatelessWidget {
                   title: "Submit",
                   margin: EdgeInsets.zero,
                   buttonColor: AppColors.appColor,
-                  fontSize: FontSize.sp_22,
+                  fontSize: FontSize.sp_16,
                   onTap: () {
                     controller.openImagePicker();
                   }),
@@ -43,7 +43,8 @@ class CreateTicket extends StatelessWidget {
                 preferredSize: Size.fromHeight(HeightDimensions.h_50),
                 child: Stack(
                   children: [
-                    const OzAppBar(title: 'Create Payroll Query', backButton: true),
+                    const OzAppBar(
+                        title: 'Create Payroll Query', backButton: true),
                     Positioned(
                         top: HeightDimensions.h_13,
                         left: WidthDimensions.w_10,
@@ -69,7 +70,8 @@ class CreateTicket extends StatelessWidget {
                       borderRadius: HeightDimensions.h_12,
                       boldStyle: true,
                       style: AppTextStyle.themeNormalLightTextStyle(
-                          fontSize: FontSize.sp_12, color: AppColors.blackLight),
+                          fontSize: FontSize.sp_12,
+                          color: AppColors.blackLight),
                       hintText: 'Type here...',
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                     ),
@@ -80,7 +82,8 @@ class CreateTicket extends StatelessWidget {
                       borderRadius: HeightDimensions.h_12,
                       boldStyle: true,
                       style: AppTextStyle.themeNormalLightTextStyle(
-                          fontSize: FontSize.sp_12, color: AppColors.blackLight),
+                          fontSize: FontSize.sp_12,
+                          color: AppColors.blackLight),
                       hintText: 'Type here...',
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                     ),
@@ -91,7 +94,8 @@ class CreateTicket extends StatelessWidget {
                       borderRadius: HeightDimensions.h_12,
                       boldStyle: true,
                       style: AppTextStyle.themeNormalLightTextStyle(
-                          fontSize: FontSize.sp_12, color: AppColors.blackLight),
+                          fontSize: FontSize.sp_12,
+                          color: AppColors.blackLight),
                       hintText: 'Type here...',
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                     ),
@@ -111,7 +115,7 @@ class CreateTicket extends StatelessWidget {
                     Align(
                       alignment: Alignment.centerRight,
                       child: GestureDetector(
-                        onTap: (){
+                        onTap: () {
                           controller.openImagePicker();
                         },
                         child: SizedBox(
@@ -126,7 +130,6 @@ class CreateTicket extends StatelessWidget {
               ),
             ));
       },
-
     );
   }
 }

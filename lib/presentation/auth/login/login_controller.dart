@@ -15,7 +15,7 @@ class LoginController extends GetxController {
   bool phone = false;
   bool buttonLoading = false;
   bool isEyeON = true;
-  bool isRemember = false;
+  bool isRemember = LocalStorage.getBool(GetXStorageConstants.isRemember);
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
   TextEditingController emailTextController = TextEditingController();
@@ -42,21 +42,26 @@ class LoginController extends GetxController {
 
   onRemember() {
     isRemember = !isRemember;
-    if(isRemember == true) {
-      LocalStorage.writeBool(GetXStorageConstants.isRemember, true);
-      LocalStorage.writeString(GetXStorageConstants.userEmail, emailTextController.text);
-      LocalStorage.writeString(GetXStorageConstants.userPassword, passwordTextController.text);
-      update([ControllerBuilders.loginController]);
-
-    }
     update([ControllerBuilders.loginController]);
   }
 
+  rememberDetailsIfNeeded() {
+    if (isRemember == true) {
+      LocalStorage.writeBool(GetXStorageConstants.isRemember, true);
+      LocalStorage.writeString(
+          GetXStorageConstants.userEmail, emailTextController.text);
+      LocalStorage.writeString(
+          GetXStorageConstants.userPassword, passwordTextController.text);
+      update([ControllerBuilders.loginController]);
+    }
+    update([ControllerBuilders.loginController]);
+  }
 
   login(BuildContext context) async {
     if (formKey.currentState!.validate()) {
       buttonLoading = true;
       update([ControllerBuilders.loginController]);
+      rememberDetailsIfNeeded();
       var request = LoginRequest(
           email: emailTextController.text,
           password: passwordTextController.text,

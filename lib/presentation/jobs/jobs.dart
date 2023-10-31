@@ -176,10 +176,10 @@ class _JobsState extends State<Jobs> {
                                                                 '',
                                                         maxLines: 2,
                                                         style: AppTextStyle
-                                                            .themeBoldNormalTextStyle(
+                                                            .themeBoldSixTextStyle(
                                                                 fontSize:
                                                                     FontSize
-                                                                        .sp_26,
+                                                                        .sp_20,
                                                                 color: AppColors
                                                                     .black)),
                                                     VerticalSpacing(
@@ -192,7 +192,7 @@ class _JobsState extends State<Jobs> {
                                                         maxLines: 5,
                                                         style: AppTextStyle
                                                             .normalTextStyle(
-                                                                FontSize.sp_14,
+                                                                FontSize.sp_12,
                                                                 AppColors
                                                                     .black)),
                                                     VerticalSpacing(
@@ -227,7 +227,7 @@ class _JobsState extends State<Jobs> {
                                                             style: AppTextStyle
                                                                 .normalTextStyle(
                                                                     FontSize
-                                                                        .sp_13,
+                                                                        .sp_10,
                                                                     AppColors
                                                                         .black)),
                                                         HorizontalSpacing(
@@ -270,7 +270,7 @@ class _JobsState extends State<Jobs> {
                                                               style: AppTextStyle
                                                                   .normalTextStyle(
                                                                       FontSize
-                                                                          .sp_13,
+                                                                          .sp_10,
                                                                       AppColors
                                                                           .black)),
                                                         ),
@@ -316,7 +316,7 @@ class _JobsState extends State<Jobs> {
                                                               style: AppTextStyle
                                                                   .normalTextStyle(
                                                                       FontSize
-                                                                          .sp_13,
+                                                                          .sp_10,
                                                                       AppColors
                                                                           .black)),
                                                         ),
@@ -332,7 +332,7 @@ class _JobsState extends State<Jobs> {
                                                             .themeBoldSevenTextStyle(
                                                                 fontSize:
                                                                     FontSize
-                                                                        .sp_20,
+                                                                        .sp_18,
                                                                 color: AppColors
                                                                     .black)),
                                                     VerticalSpacing(
@@ -373,7 +373,7 @@ class _JobsState extends State<Jobs> {
                                                                     style: AppTextStyle.themeBoldNormalTextStyle(
                                                                         fontSize:
                                                                             FontSize
-                                                                                .sp_13,
+                                                                                .sp_14,
                                                                         color: AppColors
                                                                             .white)),
                                                               ),
@@ -499,10 +499,10 @@ class _JobsState extends State<Jobs> {
                                                                       '',
                                                               maxLines: 2,
                                                               style: AppTextStyle
-                                                                  .themeBoldNormalTextStyle(
+                                                                  .themeBoldSixTextStyle(
                                                                       fontSize:
                                                                           FontSize
-                                                                              .sp_26,
+                                                                              .sp_20,
                                                                       color: AppColors
                                                                           .black)),
                                                           VerticalSpacing(
@@ -517,7 +517,7 @@ class _JobsState extends State<Jobs> {
                                                               style: AppTextStyle
                                                                   .normalTextStyle(
                                                                       FontSize
-                                                                          .sp_14,
+                                                                          .sp_12,
                                                                       AppColors
                                                                           .black)),
                                                           VerticalSpacing(
@@ -550,7 +550,7 @@ class _JobsState extends State<Jobs> {
                                                                       '',
                                                                   style: AppTextStyle.normalTextStyle(
                                                                       FontSize
-                                                                          .sp_13,
+                                                                          .sp_12,
                                                                       AppColors
                                                                           .black)),
                                                               HorizontalSpacing(
@@ -594,7 +594,7 @@ class _JobsState extends State<Jobs> {
                                                                     maxLines: 2,
                                                                     style: AppTextStyle.normalTextStyle(
                                                                         FontSize
-                                                                            .sp_13,
+                                                                            .sp_10,
                                                                         AppColors
                                                                             .black)),
                                                               ),
@@ -639,7 +639,7 @@ class _JobsState extends State<Jobs> {
                                                                     maxLines: 2,
                                                                     style: AppTextStyle.normalTextStyle(
                                                                         FontSize
-                                                                            .sp_13,
+                                                                            .sp_10,
                                                                         AppColors
                                                                             .black)),
                                                               ),
@@ -656,7 +656,7 @@ class _JobsState extends State<Jobs> {
                                                                   .themeBoldSevenTextStyle(
                                                                       fontSize:
                                                                           FontSize
-                                                                              .sp_20,
+                                                                              .sp_18,
                                                                       color: AppColors
                                                                           .black)),
                                                         ],

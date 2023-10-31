@@ -50,6 +50,7 @@ class _HomePageState extends State<HomePage> {
       }
       return 'Good Evening';
     }
+
     return GetBuilder(
       init: homeController,
       id: ControllerBuilders.homeController,
@@ -141,26 +142,28 @@ class _HomePageState extends State<HomePage> {
                                         AppTextStyle.themeBoldNormalTextStyle(
                                             fontSize: FontSize.sp_16,
                                             color: AppColors.white)),
-                               SizedBox(
-                                 height: HeightDimensions.h_30,
-                                   child: OzStaffSwitch(
-                                       value: getController.changeStatus,
-                                       onChanged: (v) {
-                                      if(v == false) {
-                                          showDialog(
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return OzStaffCheckDialog(
-                                                value: v,
-                                                reason: LocalStorage.getList(GetXStorageConstants.reasonList),
-                                              );
-                                            },
-                                          );
-                                        }
-                                      else {
-                                        getController.changeAvailability(context, v == true ? '2' : '1', '');
-                                      }
-                                   }))
+                                SizedBox(
+                                    height: HeightDimensions.h_30,
+                                    child: OzStaffSwitch(
+                                        value: getController.changeStatus,
+                                        onChanged: (v) {
+                                          if (v == false) {
+                                            showDialog(
+                                              context: context,
+                                              builder: (BuildContext context) {
+                                                return OzStaffCheckDialog(
+                                                  value: v,
+                                                  reason: LocalStorage.getList(
+                                                      GetXStorageConstants
+                                                          .reasonList),
+                                                );
+                                              },
+                                            );
+                                          } else {
+                                            getController.changeAvailability(
+                                                context, '1', 'available');
+                                          }
+                                        }))
                               ],
                             ),
                           ),
@@ -212,7 +215,7 @@ class _HomePageState extends State<HomePage> {
                                                   title: 'Mon, 19 Jul',
                                                   style: AppTextStyle
                                                       .themeBoldSixTextStyle(
-                                                    fontSize: FontSize.sp_24,
+                                                    fontSize: FontSize.sp_22,
                                                   )),
                                               HorizontalSpacing(
                                                   width: WidthDimensions.w_15),
@@ -503,7 +506,7 @@ class _HomePageState extends State<HomePage> {
                                               title: 'Mon, 19 Jul',
                                               style: AppTextStyle
                                                   .themeBoldNormalTextStyle(
-                                                fontSize: FontSize.sp_24,
+                                                fontSize: FontSize.sp_22,
                                               )),
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_10),
@@ -819,7 +822,7 @@ class _HomePageState extends State<HomePage> {
                                               maxLines: 2,
                                               style: AppTextStyle
                                                   .themeBoldSixTextStyle(
-                                                      fontSize: FontSize.sp_26,
+                                                      fontSize: FontSize.sp_20,
                                                       color: AppColors.black)),
                                           VerticalSpacing(
                                               height: HeightDimensions.h_6),
@@ -827,7 +830,7 @@ class _HomePageState extends State<HomePage> {
                                             title: job.shortDescription ?? '',
                                             maxLines: 5,
                                             style: AppTextStyle.normalTextStyle(
-                                                FontSize.sp_13,
+                                                FontSize.sp_12,
                                                 AppColors.blackLight
                                                     .withOpacity(0.8)),
                                           ),
@@ -852,7 +855,7 @@ class _HomePageState extends State<HomePage> {
                                                   maxLines: 2,
                                                   style: AppTextStyle
                                                       .normalTextStyle(
-                                                          FontSize.sp_12,
+                                                          FontSize.sp_10,
                                                           AppColors.black)),
                                               HorizontalSpacing(
                                                   width: WidthDimensions.w_10),
@@ -878,7 +881,7 @@ class _HomePageState extends State<HomePage> {
                                                     maxLines: 2,
                                                     style: AppTextStyle
                                                         .normalTextStyle(
-                                                            FontSize.sp_12,
+                                                            FontSize.sp_10,
                                                             AppColors.black)),
                                               ),
                                               HorizontalSpacing(
@@ -906,7 +909,7 @@ class _HomePageState extends State<HomePage> {
                                                     maxLines: 2,
                                                     style: AppTextStyle
                                                         .normalTextStyle(
-                                                            FontSize.sp_12,
+                                                            FontSize.sp_10,
                                                             AppColors.black)),
                                               ),
                                             ],
@@ -921,7 +924,7 @@ class _HomePageState extends State<HomePage> {
                                                 style: AppTextStyle
                                                     .themeBoldInterTextStyle(
                                                         fontSize:
-                                                            FontSize.sp_20,
+                                                            FontSize.sp_18,
                                                         color: AppColors
                                                             .blackButton),
                                               ),
