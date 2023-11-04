@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 extension Logout on GetxController {
   void logoutUser() {
@@ -32,6 +33,11 @@ extension DateConversion on String {
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }
+
+  DateTime? getDate() {
+    DateTime parsedDate = DateTime.parse(this);
+    return parsedDate;
+  }
 }
 
 extension DateFormating on DateTime {
@@ -42,10 +48,49 @@ extension DateFormating on DateTime {
   }
 }
 
+extension DateTimeExtension on DateTime {
+  String timeAgo({bool numericDates = true}) {
+    final date2 = DateTime.now();
+    final difference = date2.difference(this);
+    if ((difference.inDays / 7).floor() >= 2) {
+      return toDateString(DateFormats.ddMMMyyyy);
+    } else if ((difference.inDays / 7).floor() >= 1) {
+      return (numericDates) ? '1 week ago' : 'Last week';
+    } else if (difference.inDays >= 2) {
+      return '${difference.inDays} days ago';
+    } else if (difference.inDays >= 1) {
+      return (numericDates) ? '1 day ago' : 'Yesterday';
+    } else if (difference.inHours >= 2) {
+      return '${difference.inHours} hours ago';
+    } else if (difference.inHours >= 1) {
+      return (numericDates) ? '1 hour ago' : 'An hour ago';
+    } else if (difference.inMinutes >= 2) {
+      return '${difference.inMinutes} minutes ago';
+    } else if (difference.inMinutes >= 1) {
+      return (numericDates) ? '1 minute ago' : 'A minute ago';
+    } else if (difference.inSeconds >= 3) {
+      return '${difference.inSeconds} seconds ago';
+    } else {
+      return 'Just now';
+    }
+  }
+}
+
 extension StringExtension on String {
   String capitalizeFirstChar() {
     return isNotEmpty
         ? "${this[0].toUpperCase()}${substring(1).toLowerCase()}"
         : '';
+  }
+}
+
+class Launcher {
+  static void launchCallerTo(String number) async {
+    Uri url = Uri(scheme: "tel", path: number);
+    if (await canLaunchUrl(url)) {
+      await launchUrl(url);
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 }

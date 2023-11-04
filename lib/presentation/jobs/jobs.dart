@@ -171,9 +171,7 @@ class _JobsState extends State<Jobs> {
                                                       CrossAxisAlignment.start,
                                                   children: [
                                                     OZTextWidget(
-                                                        title:
-                                                            job.positionName ??
-                                                                '',
+                                                        title: job.title ?? '',
                                                         maxLines: 2,
                                                         style: AppTextStyle
                                                             .themeBoldSixTextStyle(
@@ -495,7 +493,7 @@ class _JobsState extends State<Jobs> {
                                                         children: [
                                                           OZTextWidget(
                                                               title:
-                                                                  job.positionName ??
+                                                                  job.title ??
                                                                       '',
                                                               maxLines: 2,
                                                               style: AppTextStyle

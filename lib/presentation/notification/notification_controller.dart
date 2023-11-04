@@ -30,5 +30,4 @@ class NotificationController extends GetxController {
       update([ControllerBuilders.notificationController]);
     });
   }
-
 }

@@ -18,7 +18,7 @@
 		</data>
 		<key>Assets.car</key>
 		<data>
-		Z1Sdj6JjiMr+s5iZh0/avrz7s+E=
+		b8beaHKKRXTAEX7Sw+i2WL5ojSk=
 		</data>
 		<key>Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
 		<data>
@@ -46,7 +46,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		Dt/URnX3M+qJo1P13VOMbYrRTG8=
+		pajvbbWRxCTFQCTcmnVCeuekgxo=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		cAO8gDJrxriIY2cdF5X0nWjV40E=
+		uXAgP+xo748W22KJvhuk8RPH4fs=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
@@ -70,7 +70,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES.Z</key>
 		<data>
-		qROBwRMdnIe54iFgnWXDVNTzQoM=
+		OlcZubiE/c5qsAGS5NaAbtlzJM4=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/Chat.png</key>
 		<data>
@@ -346,7 +346,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		N2MHZaoP2YTXUhBAsdhf/3klVfY=
+		wU5PUU5EuHx6WwgymBL9SMCHPCA=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -478,7 +478,7 @@
 		</data>
 		<key>Frameworks/share_plus.framework/share_plus</key>
 		<data>
-		aKf+IgfHgL7CuS+Ej4XMt5wr0mQ=
+		rQ2ohEcHPh3sUtPCm/I+mbIDvCM=
 		</data>
 		<key>Frameworks/url_launcher_ios.framework/Info.plist</key>
 		<data>
@@ -490,11 +490,23 @@
 		</data>
 		<key>Frameworks/url_launcher_ios.framework/url_launcher_ios</key>
 		<data>
-		qO+67IRYRlDa32ELcdJUE5m073Q=
+		LyViCdydzNEWynyDkth/b/u+Jio=
+		</data>
+		<key>Frameworks/video_player_avfoundation.framework/Info.plist</key>
+		<data>
+		N2KQoRDI7ckU17wTv503YIelr68=
+		</data>
+		<key>Frameworks/video_player_avfoundation.framework/_CodeSignature/CodeResources</key>
+		<data>
+		QQ3lU7XLZZB8puuqzBlkar8W4zA=
+		</data>
+		<key>Frameworks/video_player_avfoundation.framework/video_player_avfoundation</key>
+		<data>
+		HqPmWNGnkQUVgXmrtk4nJcQ/Ynw=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		iLt0mpeDaxqqN/tybIvK8moQ468=
+		bbXXNee6PwG751BEF5EZ3A3co8M=
 		</data>
 		<key>PkgInfo</key>
 		<data>
@@ -528,7 +540,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			XvY9Vai9nuSFa+TH8yEXGw+knkZp8KPr1ppijw2S3tU=
+			ZZ8xYiJX3mKUhodynpD+NP3flRgESBEpW8Xa2/M1cyA=
 			</data>
 		</dict>
 		<key>Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
@@ -577,7 +589,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qCE2okGT4KlhDmhOBqOqWUtUPPhm+Tlwr2Eiglqi+sE=
+			Iq8vwgpdkU9Qzwnm0fbu/LoEbBpepv5k/njyomiIjOc=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -591,7 +603,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qeUHzVA3/tuZJg3mpWWUNbTqVgFaesdB+7Kh6/XQCY4=
+			4Nq9tzMu4eiFiKqNdKj6/lQu5Y19iC6e3vXKmngN2lA=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
@@ -619,7 +631,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			b2gfHB6TRH6cNkSBjyo+asnWhpj5ej5Y20I8MTDAnk4=
+			NQPUCZ72Ny6JylFFVJ4xRcU9sUUMlcr/rfOR4CQK63o=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/images/Chat.png</key>
@@ -1102,7 +1114,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			1iKR7Br7MZjQWeNFD2Qqxy4xBUyGN333syJchnNjwQk=
+			YawBTHcKRoQIzJ8OnazbNyDqE8+YzVJ60FYgml+Qh1A=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
@@ -1333,7 +1345,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			SYFXUqVnlVmgRPoOsGtSIXcPgwcO1gONy+GJ3gAgOFE=
+			HLC+dIcKaQpgu7NjELpe+dZzLUAPZPhnmLcZzhX4mxA=
 			</data>
 		</dict>
 		<key>Frameworks/url_launcher_ios.framework/Info.plist</key>
@@ -1354,7 +1366,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			FL4+sy2E4wLWDoxU9IoZnYG1qMXC7L0JzHyIPXr+2bU=
+			IzylAam8CqC7aypR0BxwY/WaZM9ynrXgGzOoWnxSLVI=
+			</data>
+		</dict>
+		<key>Frameworks/video_player_avfoundation.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wsO0MTTlO8KX5TXhR22LKnSoyr6mSlqFApd9AqDorOs=
+			</data>
+		</dict>
+		<key>Frameworks/video_player_avfoundation.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yEhr+tS4vI+W7LJBF1zn6laIbWvUYyrPP8s5JG5j9RM=
+			</data>
+		</dict>
+		<key>Frameworks/video_player_avfoundation.framework/video_player_avfoundation</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			w0oyQIYs2hQ4WjJrQqETIvJwn6LswBFCuqKS777jtO4=
 			</data>
 		</dict>
 	</dict>

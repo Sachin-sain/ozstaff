@@ -244,7 +244,7 @@ class _HomePageState extends State<HomePage> {
                                               )
                                             ],
                                           ),
-                                          const Icon(Icons.more_horiz),
+                                          //const Icon(Icons.more_horiz),
                                         ],
                                       ),
                                       VerticalSpacing(
@@ -390,7 +390,7 @@ class _HomePageState extends State<HomePage> {
                                           )
                                         ],
                                       ),
-                                      const Icon(Icons.more_horiz),
+                                      // const Icon(Icons.more_horiz),
                                     ],
                                   ),
                                   VerticalSpacing(
@@ -534,7 +534,7 @@ class _HomePageState extends State<HomePage> {
                                           )
                                         ],
                                       ),
-                                      const Icon(Icons.more_horiz),
+                                      //const Icon(Icons.more_horiz),
                                     ],
                                   ),
                                   VerticalSpacing(
@@ -818,7 +818,7 @@ class _HomePageState extends State<HomePage> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           OZTextWidget(
-                                              title: job.positionName ?? '',
+                                              title: job.title ?? '',
                                               maxLines: 2,
                                               style: AppTextStyle
                                                   .themeBoldSixTextStyle(

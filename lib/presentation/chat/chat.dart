@@ -42,6 +42,7 @@ class _ChatState extends State<Chat> {
           padding: EdgeInsets.only(top: HeightDimensions.h_3),
           decoration: const BoxDecoration(color: AppColors.scaffold),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Expanded(
                   child: OzTextLabelField(
@@ -94,10 +95,13 @@ class _ChatState extends State<Chat> {
                 controller: _scrollController,
                 itemCount: messages.length,
                 shrinkWrap: true,
-                padding: EdgeInsets.only(top: HeightDimensions.h_10, bottom: HeightDimensions.h_10),
+                padding: EdgeInsets.only(
+                    top: HeightDimensions.h_10, bottom: HeightDimensions.h_10),
                 itemBuilder: (context, index) {
                   return OzContainer(
-                    padding: EdgeInsets.only(top: HeightDimensions.h_10, bottom: HeightDimensions.h_10),
+                    padding: EdgeInsets.only(
+                        top: HeightDimensions.h_10,
+                        bottom: HeightDimensions.h_10),
                     child: Align(
                       alignment: (messages[index].messageType == "receiver"
                           ? Alignment.topLeft

@@ -31,7 +31,7 @@ class Ticket {
   final String? descriptionText;
   final String? waitingStatus;
   final String? description;
-  final String? createdDate;
+  final DateTime? createdAt;
   final List<TicketAttachment>? ticketAttachments;
 
   Ticket({
@@ -45,7 +45,7 @@ class Ticket {
     this.descriptionText,
     this.waitingStatus,
     this.description,
-    this.createdDate,
+    this.createdAt,
   });
 
   factory Ticket.fromJson(Map<String, dynamic> json) => Ticket(
@@ -60,7 +60,9 @@ class Ticket {
         descriptionText: json["description_text"],
         waitingStatus: json["waiting_status"],
         description: json["description"],
-        createdDate: json["created_date"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
         ticketAttachments: json["ticket_attachments"] == null
             ? []
             : List<TicketAttachment>.from(json["ticket_attachments"]!

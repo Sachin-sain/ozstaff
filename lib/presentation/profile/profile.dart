@@ -10,6 +10,7 @@ import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/presentation/profile/profile_controller.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -121,8 +122,10 @@ class Profile extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           OZTextWidget(
-                              title: LocalStorage.getString(GetXStorageConstants.userName),
-                              style: AppTextStyle.themeBoldTextStyle(fontSize: FontSize.sp_18)),
+                              title: LocalStorage.getString(
+                                  GetXStorageConstants.userName),
+                              style: AppTextStyle.themeBoldTextStyle(
+                                  fontSize: FontSize.sp_18)),
                           OZTextWidget(
                               title: LocalStorage.getString(
                                   GetXStorageConstants.email),
@@ -131,7 +134,8 @@ class Profile extends StatelessWidget {
                           GestureDetector(
                             onTap: () => Get.toNamed(AppRoutes.viewProfile),
                             child: OzContainer(
-                              margin: EdgeInsets.only(top: HeightDimensions.h_8),
+                              margin:
+                                  EdgeInsets.only(top: HeightDimensions.h_8),
                               padding: EdgeInsets.only(
                                   top: HeightDimensions.h_8,
                                   bottom: HeightDimensions.h_8,
@@ -142,10 +146,9 @@ class Profile extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(8)),
                               child: OZTextWidget(
                                   title: 'View Profile',
-                                  style:
-                                      AppTextStyle.themeBoldNormalTextStyle(
-                                          fontSize: FontSize.sp_10,
-                                          color: AppColors.white)),
+                                  style: AppTextStyle.themeBoldNormalTextStyle(
+                                      fontSize: FontSize.sp_10,
+                                      color: AppColors.white)),
                             ),
                           )
                         ],
@@ -173,7 +176,12 @@ class Profile extends StatelessWidget {
                         SizedBox(
                             height: HeightDimensions.h_30,
                             child: OzStaffSwitch(
-                                value: LocalStorage.getString(GetXStorageConstants.availability)  == '2' ? true : false,
+                                value: LocalStorage.getString(
+                                            GetXStorageConstants
+                                                .availability) ==
+                                        '2'
+                                    ? true
+                                    : false,
                                 onChanged: (v) {
                                   if (v == false) {
                                     showDialog(
@@ -181,12 +189,14 @@ class Profile extends StatelessWidget {
                                       builder: (BuildContext context) {
                                         return OzStaffCheckDialog(
                                           value: v,
-                                          reason: LocalStorage.getList(GetXStorageConstants.reasonList),
+                                          reason: LocalStorage.getList(
+                                              GetXStorageConstants.reasonList),
                                         );
                                       },
                                     );
                                   } else {
-                                    homeController.changeAvailability(context, '1', 'available');
+                                    homeController.changeAvailability(
+                                        context, '1', 'available');
                                   }
                                 }))
                       ],
@@ -197,30 +207,30 @@ class Profile extends StatelessWidget {
                       title: 'General',
                       style: AppTextStyle.themeBoldNormalTextStyle(
                           fontSize: FontSize.sp_12)),
-                  VerticalSpacing(height: HeightDimensions.h_10),
-                  OzContainer(
-                    decoration: BoxDecoration(
-                        color: AppColors.borderColorLight.withOpacity(0.6),
-                        borderRadius: BorderRadius.circular(10)),
-                    padding: EdgeInsets.only(
-                        top: HeightDimensions.h_18,
-                        bottom: HeightDimensions.h_18,
-                        left: WidthDimensions.w_10,
-                        right: WidthDimensions.w_10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        OZTextWidget(
-                            title: 'Report an Injury',
-                            style: AppTextStyle.themeBoldNormalTextStyle(
-                                fontSize: FontSize.sp_12)),
-                        const Icon(
-                          Icons.arrow_forward_ios,
-                          size: 18,
-                        )
-                      ],
-                    ),
-                  ),
+                  // VerticalSpacing(height: HeightDimensions.h_10),
+                  // OzContainer(
+                  //   decoration: BoxDecoration(
+                  //       color: AppColors.borderColorLight.withOpacity(0.6),
+                  //       borderRadius: BorderRadius.circular(10)),
+                  //   padding: EdgeInsets.only(
+                  //       top: HeightDimensions.h_18,
+                  //       bottom: HeightDimensions.h_18,
+                  //       left: WidthDimensions.w_10,
+                  //       right: WidthDimensions.w_10),
+                  //   child: Row(
+                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //     children: [
+                  //       OZTextWidget(
+                  //           title: 'Report an Injury',
+                  //           style: AppTextStyle.themeBoldNormalTextStyle(
+                  //               fontSize: FontSize.sp_12)),
+                  //       const Icon(
+                  //         Icons.arrow_forward_ios,
+                  //         size: 18,
+                  //       )
+                  //     ],
+                  //   ),
+                  // ),
                   VerticalSpacing(height: HeightDimensions.h_10),
                   GestureDetector(
                     onTap: () {
@@ -265,24 +275,38 @@ class Profile extends StatelessWidget {
                   ),
                   VerticalSpacing(height: HeightDimensions.h_20),
                   OZTextWidget(
-                      title: 'Support',
+                      title: 'Helpline 24x7',
                       style: AppTextStyle.themeBoldNormalTextStyle(
                           fontSize: FontSize.sp_12)),
                   VerticalSpacing(height: HeightDimensions.h_10),
-                  OzContainer(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                        color: AppColors.borderColorLight.withOpacity(0.6),
-                        borderRadius: BorderRadius.circular(10)),
-                    padding: EdgeInsets.only(
-                        top: HeightDimensions.h_18,
-                        bottom: HeightDimensions.h_18,
-                        left: WidthDimensions.w_10,
-                        right: WidthDimensions.w_10),
-                    child: OZTextWidget(
-                        title: 'Help Desk',
-                        style: AppTextStyle.themeBoldNormalTextStyle(
-                            fontSize: FontSize.sp_12)),
+                  GestureDetector(
+                    onTap: () {
+                      Launcher.launchCallerTo(Constants.kSupportNumber);
+                    },
+                    child: OzContainer(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: AppColors.borderColorLight.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(10)),
+                      padding: EdgeInsets.only(
+                          top: HeightDimensions.h_18,
+                          bottom: HeightDimensions.h_18,
+                          left: WidthDimensions.w_10,
+                          right: WidthDimensions.w_10),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                              height: HeightDimensions.h_12,
+                              width: HeightDimensions.h_12,
+                              child: Image.asset(Images.call)),
+                          HorizontalSpacing(width: WidthDimensions.w_10),
+                          OZTextWidget(
+                              title: Constants.kSupportNumber,
+                              style: AppTextStyle.themeBoldNormalTextStyle(
+                                  fontSize: FontSize.sp_12)),
+                        ],
+                      ),
+                    ),
                   ),
                   const Spacer(),
                   VerticalSpacing(height: HeightDimensions.h_8)

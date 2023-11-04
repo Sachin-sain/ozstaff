@@ -73,6 +73,11 @@ class TicketScreen extends StatelessWidget {
                                   itemCount: controller.allTickets.length,
                                   itemBuilder: (c, i) {
                                     final ticket = controller.allTickets[i];
+                                    final createtedate = ticket.updatedAt;
+                                    final dateFormated =
+                                        createtedate?.toDateString(
+                                                DateFormats.eeeDdMMMyyyy) ??
+                                            '';
                                     return OzContainer(
                                       padding: EdgeInsets.symmetric(
                                           horizontal: WidthDimensions.w_10,
@@ -94,15 +99,17 @@ class TicketScreen extends StatelessWidget {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
-                                              OZTextWidget(
-                                                  title: ticket.subject
-                                                          ?.capitalizeFirstChar() ??
-                                                      '',
-                                                  maxLines: 2,
-                                                  style: AppTextStyle
-                                                      .themeBoldNormalTextStyle(
-                                                          fontSize:
-                                                              FontSize.sp_18)),
+                                              Expanded(
+                                                child: OZTextWidget(
+                                                    title: ticket.subject
+                                                            ?.capitalizeFirstChar() ??
+                                                        '',
+                                                    maxLines: 2,
+                                                    style: AppTextStyle
+                                                        .themeBoldNormalTextStyle(
+                                                            fontSize: FontSize
+                                                                .sp_18)),
+                                              ),
                                               OzContainer(
                                                 padding: EdgeInsets.only(
                                                     top: HeightDimensions.h_3,
@@ -118,12 +125,7 @@ class TicketScreen extends StatelessWidget {
                                                             6)),
                                                 child: Center(
                                                   child: OZTextWidget(
-                                                      //yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ'
-                                                      title: ticket.createdDate
-                                                              ?.toDateStringFor(
-                                                                  'EEEE dd MMM yyyy',
-                                                                  'yyyy-MM-dd\'T\'HH:mm:ss.SSSSSSZ') ??
-                                                          '',
+                                                      title: dateFormated,
                                                       style: AppTextStyle
                                                           .normalTextStyle(
                                                               FontSize.sp_9,

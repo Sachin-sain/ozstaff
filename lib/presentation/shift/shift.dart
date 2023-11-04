@@ -233,7 +233,7 @@ class Shift extends StatelessWidget {
                                         )
                                       ],
                                     ),
-                                    const Icon(Icons.more_horiz),
+                                    // const Icon(Icons.more_horiz),
                                   ],
                                 ),
                                 VerticalSpacing(height: HeightDimensions.h_10),

@@ -18,38 +18,36 @@ class ShiftDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OZScaffold(
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-            left: WidthDimensions.w_15,
-            right: WidthDimensions.w_15,
-        bottom: HeightDimensions.h_15),
-        child: Row(
-          children: [
-            Expanded(
-                child: OzTextButton(
-                    height: HeightDimensions.h_45,
-                    padding: EdgeInsets.zero,
-                    title: "Yes",
-                    margin: EdgeInsets.zero,
-                    buttonColor: AppColors.appColor,
-                    fontSize: FontSize.sp_14,
-                    onTap: () {})),
-            HorizontalSpacing(width: WidthDimensions.w_10),
-            Expanded(
-                child: OzTextButton(
-                    height: HeightDimensions.h_45,
-                    borderColor:
-                    AppColors.appColor.withOpacity(0.3),
-                    textColor: AppColors.appColor,
-                    title: "Pass",
-                    margin: EdgeInsets.zero,
-                    buttonColor:
-                    AppColors.appColor.withOpacity(0.1),
-                    fontSize: FontSize.sp_14,
-                    onTap: () {})),
-          ],
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.only(
+              left: WidthDimensions.w_15,
+              right: WidthDimensions.w_15,
+              bottom: HeightDimensions.h_15),
+          child: Row(
+            children: [
+              Expanded(
+                  child: OzTextButton(
+                      height: HeightDimensions.h_45,
+                      padding: EdgeInsets.zero,
+                      title: "Yes",
+                      margin: EdgeInsets.zero,
+                      buttonColor: AppColors.appColor,
+                      fontSize: FontSize.sp_14,
+                      onTap: () {})),
+              HorizontalSpacing(width: WidthDimensions.w_10),
+              Expanded(
+                  child: OzTextButton(
+                      height: HeightDimensions.h_45,
+                      borderColor: AppColors.appColor.withOpacity(0.3),
+                      textColor: AppColors.appColor,
+                      title: "Pass",
+                      margin: EdgeInsets.zero,
+                      buttonColor: AppColors.appColor.withOpacity(0.1),
+                      fontSize: FontSize.sp_14,
+                      onTap: () {})),
+            ],
+          ),
         ),
-      ),
         safeArea: AppColors.white,
         appBar: PreferredSize(
             preferredSize: Size.fromHeight(HeightDimensions.h_50),
@@ -134,8 +132,8 @@ class ShiftDetail extends StatelessWidget {
                         buildRow('Duration : ', '2 Weeks'),
                         VerticalSpacing(height: HeightDimensions.h_10),
                         buildRow('Position :', 'Production Worker'),
-                        VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Pay rate :', '\$24/hr'),
+                        // VerticalSpacing(height: HeightDimensions.h_10),
+                        // buildRow('Pay rate :', '\$24/hr'),
                       ],
                     ),
                   ),

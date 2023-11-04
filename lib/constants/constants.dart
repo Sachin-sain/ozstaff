@@ -16,6 +16,7 @@ class GetXStorageConstants {
 
 class Constants {
   static const responseError = 'ERROR';
+  static const kSupportNumber = '0397931133';
   static const responseSuccess = 'SUCCESS';
   static const someThingWentWrong = 'Something went wrong.';
   static const reCaptchaSiteKey = '6LdpybgmAAAAAISLIzZ5Orj6922divJgT3_EeYJh';
@@ -24,7 +25,8 @@ class Constants {
   static const nonApplied = 'notapplied';
   static const emptyAppliedErrorMessage = 'You don\'t have any applied jobs';
   static const noTicketsFoundErrorMessage = 'No ticket found. Please retry';
-  static const noTicketsAvailableErrorMessage = 'You don\'t  have any tickets.';
+  static const noTicketsAvailableErrorMessage = 'You don\'t  have any ticket.';
+  static const noNotificationMessage = 'You don\'t  have any notification.';
 
   static const emptyOpenJobsErrorMessage = 'You don\'t  have jobs to apply';
   static const emptyCurrentWeekErrorMessage =
@@ -58,4 +60,6 @@ class ControllerBuilders {
 class DateFormats {
   static String yyyyMMddWithDash = 'YYYY-MM-dd';
   static String ddMMMWithSpace = 'dd MMM';
+  static String eeeDdMMMyyyy = 'EEEE dd MMM yyyy';
+  static String ddMMMyyyy = 'dd MMM yyyy';
 }

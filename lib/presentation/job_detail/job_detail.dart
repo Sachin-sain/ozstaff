@@ -76,7 +76,7 @@ class _JobDetailsState extends State<JobDetails> {
                             children: [
                               VerticalSpacing(height: HeightDimensions.h_20),
                               OZTextWidget(
-                                  title: currentJob.positionName ?? '',
+                                  title: currentJob.title ?? '',
                                   maxLines: 3,
                                   style: AppTextStyle.themeBoldNormalTextStyle(
                                     fontSize: FontSize.sp_20,
@@ -207,20 +207,34 @@ class _JobDetailsState extends State<JobDetails> {
                               ),
                               VerticalSpacing(height: HeightDimensions.h_20),
                               OZTextWidget(
-                                  title: 'Job Detail',
+                                  title: 'Description',
                                   style: AppTextStyle.themeBoldNormalTextStyle(
-                                      fontSize: FontSize.sp_20)),
+                                      fontSize: FontSize.sp_16)),
+
                               VerticalSpacing(height: HeightDimensions.h_10),
-                              buildRow('Freezer and chiller environments'),
-                              VerticalSpacing(height: HeightDimensions.h_4),
-                              buildRow(
-                                  'Consistent on-going work on day and afternoon shift with overtime'),
-                              VerticalSpacing(height: HeightDimensions.h_4),
-                              buildRow(
-                                  'Industry leading fully automated workplace'),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: WidthDimensions.w_6),
+                                child: OZTextWidget(
+                                  textOverflow: TextOverflow.visible,
+                                  title:
+                                      controller.curretJob?.shortDescription ??
+                                          '',
+                                  style: AppTextStyle.normalLightTextStyle(
+                                      FontSize.sp_12, AppColors.blackLight),
+                                ),
+                              ),
+
+                              // buildRow('Freezer and chiller environments'),
+                              // VerticalSpacing(height: HeightDimensions.h_4),
+                              // buildRow(
+                              //     'Consistent on-going work on day and afternoon shift with overtime'),
+                              // VerticalSpacing(height: HeightDimensions.h_4),
+                              // buildRow(
+                              //     'Industry leading fully automated workplace'),
                               VerticalSpacing(height: HeightDimensions.h_15),
                               OZTextWidget(
-                                  title: 'Description',
+                                  title: 'Job Description',
                                   style: AppTextStyle.themeBoldNormalTextStyle(
                                       fontSize: FontSize.sp_16)),
                               VerticalSpacing(height: HeightDimensions.h_5),
@@ -313,11 +327,13 @@ class _JobDetailsState extends State<JobDetails> {
         ),
         HorizontalSpacing(width: WidthDimensions.w_10),
         Flexible(
-            child: OZTextWidget(
-                textOverflow: TextOverflow.visible,
-                title: title,
-                style: AppTextStyle.normalLightTextStyle(
-                    FontSize.sp_12, AppColors.blackLight))),
+          child: OZTextWidget(
+            textOverflow: TextOverflow.visible,
+            title: title,
+            style: AppTextStyle.normalLightTextStyle(
+                FontSize.sp_12, AppColors.blackLight),
+          ),
+        ),
       ],
     );
   }

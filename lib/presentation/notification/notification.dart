@@ -7,6 +7,8 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/presentation/notification/notification_controller.dart';
+import 'package:ozstaff/utils/extensions.dart';
+import 'package:ozstaff/widgets/no_record_container.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -22,30 +24,32 @@ class Notification extends StatefulWidget {
 }
 
 class _NotificationState extends State<Notification> {
-  final NotificationController notificationController = Get.find<NotificationController>();
+  final NotificationController notificationController =
+      Get.find<NotificationController>();
   @override
-
   void initState() {
-  get();
+    get();
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
-    return  GetBuilder(
+    return GetBuilder(
       id: ControllerBuilders.notificationController,
       init: notificationController,
       builder: (controller) {
-       return OZScaffold(
+        return OZScaffold(
           safeArea: AppColors.white,
-          appBar: PreferredSize(preferredSize: Size.fromHeight(HeightDimensions.h_60),
+          appBar: PreferredSize(
+              preferredSize: Size.fromHeight(HeightDimensions.h_60),
               child: Stack(
                 children: [
-                  const OzAppBar(title: 'Notification',backButton: true),
+                  const OzAppBar(title: 'Notification', backButton: true),
                   Positioned(
                       top: HeightDimensions.h_13,
                       left: WidthDimensions.w_10,
                       child: GestureDetector(
-                        onTap: ()=> Get.back(),
+                        onTap: () => Get.back(),
                         child: SizedBox(
                             height: HeightDimensions.h_28,
                             width: HeightDimensions.h_28,
@@ -53,62 +57,131 @@ class _NotificationState extends State<Notification> {
                       ))
                 ],
               )),
-          body:controller.loading ? const Center(
-            child: OZActivityIndicator(),
-          ):  SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.only(left: WidthDimensions.w_20,right: WidthDimensions.w_20,top: HeightDimensions.h_25),
-              child: ListView.builder(
-                shrinkWrap: true,
-                reverse:  true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: controller.notificationList.length,
-                itemBuilder: (BuildContext context, int index) {
-                  // VideoPlayerController videoPlayerController =  VideoPlayerController.network(controller.notificationList[index].video ?? '')
-                  //   ..initialize().then((_) {});
-                  // videoPlayerController.play();
-                  return OzContainer(
-                    margin: EdgeInsets.only(bottom: HeightDimensions.h_10),
-                    padding: EdgeInsets.only(top: HeightDimensions.h_12,bottom: HeightDimensions.h_12,left: WidthDimensions.w_10,right: WidthDimensions.w_10),
-                    decoration: BoxDecoration(
-                        color: AppColors.borderColorLight.withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(15)
-                    ),
-                    child: Column(
-                      children: [
-                        OzContainer(
-                          child: Row(
-                            children: [
-                              SizedBox(
-                                  height: HeightDimensions.h_35,
-                                  width: HeightDimensions.h_35,
-                                  child: Image.network(controller.notificationList[index].photoUrl ?? '')),
-                              HorizontalSpacing(width: WidthDimensions.w_15),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+          body: Stack(
+            children: [
+              (controller.notificationList.isEmpty && !controller.loading)
+                  ? const SizedBox(
+                      height: HeightDimensions.halfDeviceHeight,
+                      child: NoRecordContainer(
+                          message: Constants.noNotificationMessage,
+                          iconName: Images.cantLogin),
+                    )
+                  : SingleChildScrollView(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                            left: WidthDimensions.w_20,
+                            right: WidthDimensions.w_20,
+                            top: HeightDimensions.h_25),
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          reverse: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: controller.notificationList.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            final notification =
+                                controller.notificationList[index];
+                            // VideoPlayerController videoPlayerController =  VideoPlayerController.network(controller.notificationList[index].video ?? '')
+                            //   ..initialize().then((_) {});
+                            // videoPlayerController.play();
+                            return OzContainer(
+                              margin: EdgeInsets.only(
+                                  bottom: HeightDimensions.h_10),
+                              padding: EdgeInsets.only(
+                                  top: HeightDimensions.h_12,
+                                  bottom: HeightDimensions.h_12,
+                                  left: WidthDimensions.w_10,
+                                  right: WidthDimensions.w_10),
+                              decoration: BoxDecoration(
+                                  color: AppColors.borderColorLight
+                                      .withOpacity(0.8),
+                                  borderRadius: BorderRadius.circular(15)),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  OZTextWidget(title: controller.notificationList[index].title ?? '', style: AppTextStyle.themeBoldNormalTextStyle(fontSize: FontSize.sp_12)),
-                                  OZTextWidget(title: 'Just now', style: AppTextStyle.normalTextStyle( FontSize.sp_10,AppColors.blackLight))
+                                  OzContainer(
+                                    child: Row(
+                                      children: [
+                                        OzContainer(
+                                            decoration: const BoxDecoration(
+                                                color: AppColors.white,
+                                                borderRadius: BorderRadius.all(
+                                                    Radius.circular(6))),
+                                            height: HeightDimensions.h_35,
+                                            width: HeightDimensions.h_35,
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(6)),
+                                              child: Image.network(
+                                                  notification.photoUrl ?? ''),
+                                            )),
+                                        HorizontalSpacing(
+                                            width: WidthDimensions.w_15),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            OZTextWidget(
+                                                title: notification.title ?? '',
+                                                style: AppTextStyle
+                                                    .themeBoldNormalTextStyle(
+                                                        fontSize:
+                                                            FontSize.sp_12)),
+                                            OZTextWidget(
+                                                title: notification.title !=
+                                                        null
+                                                    ? notification.createdAt!
+                                                        .timeAgo()
+                                                    : '',
+                                                style: AppTextStyle
+                                                    .normalTextStyle(
+                                                        FontSize.sp_10,
+                                                        AppColors.blackLight))
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  VerticalSpacing(
+                                      height: HeightDimensions.h_10),
+                                  if (notification.photoUrl?.isNotEmpty ??
+                                      false)
+                                    OzContainer(
+                                        width: double.infinity,
+                                        decoration: const BoxDecoration(
+                                            color: AppColors.white,
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(6))),
+                                        height: HeightDimensions.h_155,
+                                        child: ClipRRect(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(6)),
+                                          child: Image.network(
+                                            notification.photoUrl ?? '',
+                                            fit: BoxFit.cover,
+                                          ),
+                                        )),
+                                  // SizedBox(
+                                  //   height: HeightDimensions.h_200,
+                                  //     child: VideoPlayer(videoPlayerController))
                                 ],
                               ),
-                            ],
-                          ),
+                            );
+                          },
                         ),
-                        VerticalSpacing(height: HeightDimensions.h_4),
-                        // SizedBox(
-                        //   height: HeightDimensions.h_200,
-                        //     child: VideoPlayer(videoPlayerController))
-                      ],
+                      ),
                     ),
-                  );
-                },
-              ),
-            ),
-          ));
-    },
-
+              if (controller.loading)
+                const Center(
+                  child: OZActivityIndicator(),
+                )
+            ],
+          ),
+        );
+      },
     );
   }
+
   get() async {
     await notificationController.getNotifications(context);
     // videoController = PodPlayerController(
