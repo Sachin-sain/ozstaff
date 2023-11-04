@@ -48,7 +48,7 @@ class OZScaffold extends StatelessWidget {
             drawerEnableOpenDragGesture: false,
             endDrawer: endDrawer,
             extendBodyBehindAppBar: extendBodyBehindAppBar,
-            resizeToAvoidBottomInset: true,
+            resizeToAvoidBottomInset: false,
             appBar: appBar,
             body: body,
             key: scaffoldKey,

@@ -52,6 +52,7 @@ dependencies:
   flutter_layout_grid: ^1.0.6
   share_plus: ^7.2.1
   url_launcher: ^6.2.1
+  video_player: ^2.7.2
 
 dev_dependencies:
   flutter_test:

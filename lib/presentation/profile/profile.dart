@@ -8,15 +8,16 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
+import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/presentation/profile/profile_controller.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
+import 'package:ozstaff/widgets/oz_switch.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
-import 'package:ozstaff/widgets/switch.dart';
 import 'package:share_plus/share_plus.dart';
 
 class Profile extends StatelessWidget {
@@ -25,7 +26,7 @@ class Profile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ProfileController profileController = Get.find<ProfileController>();
-    final controller = ValueNotifier<bool>(false);
+    final HomeController homeController = Get.put(HomeController());
     return GetBuilder(
       id: ControllerBuilders.logoutController,
       init: profileController,
@@ -65,7 +66,7 @@ class Profile extends StatelessWidget {
             safeArea: AppColors.white,
             bottom: false,
             appBar: PreferredSize(
-                preferredSize: Size.fromHeight(HeightDimensions.h_60),
+                preferredSize: Size.fromHeight(HeightDimensions.h_50),
                 child: Stack(
                   children: [
                     const OzAppBar(title: 'Profile Settings', backButton: true),
@@ -115,55 +116,49 @@ class Profile extends StatelessWidget {
                                     GetXStorageConstants.profilePic)))),
                       ),
                       HorizontalSpacing(width: WidthDimensions.w_15),
-                      Padding(
-                        padding: EdgeInsets.only(top: HeightDimensions.h_10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            OZTextWidget(
-                                title: LocalStorage.getString(
-                                    GetXStorageConstants.userName),
-                                style: AppTextStyle.themeBoldTextStyle(
-                                    fontSize: FontSize.sp_20)),
-                            OZTextWidget(
-                                title: LocalStorage.getString(
-                                    GetXStorageConstants.email),
-                                style: AppTextStyle.normalTextStyle(
-                                    FontSize.sp_12, AppColors.black)),
-                            GestureDetector(
-                              onTap: () => Get.toNamed(AppRoutes.viewProfile),
-                              child: OzContainer(
-                                margin:
-                                    EdgeInsets.only(top: HeightDimensions.h_10),
-                                padding: EdgeInsets.only(
-                                    top: HeightDimensions.h_8,
-                                    bottom: HeightDimensions.h_8,
-                                    left: WidthDimensions.w_20,
-                                    right: WidthDimensions.w_20),
-                                decoration: BoxDecoration(
-                                    color: AppColors.appColor,
-                                    borderRadius: BorderRadius.circular(8)),
-                                child: OZTextWidget(
-                                    title: 'View Profile',
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_10,
-                                            color: AppColors.white)),
-                              ),
-                            )
-                          ],
-                        ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          OZTextWidget(
+                              title: LocalStorage.getString(GetXStorageConstants.userName),
+                              style: AppTextStyle.themeBoldTextStyle(fontSize: FontSize.sp_18)),
+                          OZTextWidget(
+                              title: LocalStorage.getString(
+                                  GetXStorageConstants.email),
+                              style: AppTextStyle.normalTextStyle(
+                                  FontSize.sp_11, AppColors.black)),
+                          GestureDetector(
+                            onTap: () => Get.toNamed(AppRoutes.viewProfile),
+                            child: OzContainer(
+                              margin: EdgeInsets.only(top: HeightDimensions.h_8),
+                              padding: EdgeInsets.only(
+                                  top: HeightDimensions.h_8,
+                                  bottom: HeightDimensions.h_8,
+                                  left: WidthDimensions.w_20,
+                                  right: WidthDimensions.w_20),
+                              decoration: BoxDecoration(
+                                  color: AppColors.appColor,
+                                  borderRadius: BorderRadius.circular(8)),
+                              child: OZTextWidget(
+                                  title: 'View Profile',
+                                  style:
+                                      AppTextStyle.themeBoldNormalTextStyle(
+                                          fontSize: FontSize.sp_10,
+                                          color: AppColors.white)),
+                            ),
+                          )
+                        ],
                       ),
                     ],
                   ),
-                  VerticalSpacing(height: HeightDimensions.h_30),
+                  VerticalSpacing(height: HeightDimensions.h_20),
                   OzContainer(
                     padding: EdgeInsets.only(
                         left: WidthDimensions.w_15,
                         right: WidthDimensions.w_15,
-                        top: HeightDimensions.h_15,
-                        bottom: HeightDimensions.h_15),
+                        top: HeightDimensions.h_13,
+                        bottom: HeightDimensions.h_13),
                     decoration: BoxDecoration(
                         color: AppColors.blackButton,
                         borderRadius: BorderRadius.circular(15)),
@@ -173,32 +168,27 @@ class Profile extends StatelessWidget {
                         OZTextWidget(
                             title: 'Availability',
                             style: AppTextStyle.themeBoldNormalTextStyle(
-                                fontSize: FontSize.sp_16,
+                                fontSize: FontSize.sp_14,
                                 color: AppColors.white)),
-                        OzSwitch(
-                          activeColor: AppColors.appColor,
-                          controller: controller,
-                          thumb: ValueListenableBuilder<bool>(
-                            valueListenable: controller,
-                            builder: (_, value, __) {
-                              return value == true
-                                  ? OzContainer(
-                                      padding: const EdgeInsets.all(5),
-                                      height: HeightDimensions.h_10,
-                                      width: HeightDimensions.h_10,
-                                      decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AppColors.white),
-                                      child: Image.asset(Images.profile))
-                                  : OzContainer(
-                                      height: HeightDimensions.h_10,
-                                      width: HeightDimensions.h_10,
-                                      decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AppColors.white));
-                            },
-                          ),
-                        ),
+                        SizedBox(
+                            height: HeightDimensions.h_30,
+                            child: OzStaffSwitch(
+                                value: LocalStorage.getString(GetXStorageConstants.availability)  == '2' ? true : false,
+                                onChanged: (v) {
+                                  if (v == false) {
+                                    showDialog(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return OzStaffCheckDialog(
+                                          value: v,
+                                          reason: LocalStorage.getList(GetXStorageConstants.reasonList),
+                                        );
+                                      },
+                                    );
+                                  } else {
+                                    homeController.changeAvailability(context, '1', 'available');
+                                  }
+                                }))
                       ],
                     ),
                   ),

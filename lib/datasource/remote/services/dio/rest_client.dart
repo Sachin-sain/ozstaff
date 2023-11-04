@@ -48,7 +48,7 @@ class RestClient implements BaseService {
           throw Dio.LogoutException(Constants.logoutMessage);
         } else {
           Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
-          final String message = errorResponse['message'];
+          final String message = errorResponse['message'] ?? '';
           throw Dio.DioException(message);
         }
       }

@@ -14,6 +14,7 @@ import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/presentation/face_punch/face_punch.dart';
 import 'package:ozstaff/presentation/job_detail/job_detail.dart';
 import 'package:ozstaff/presentation/notification/notification.dart';
+import 'package:ozstaff/presentation/notification/notification_controller.dart';
 import 'package:ozstaff/presentation/profile/profile.dart';
 import 'package:ozstaff/presentation/profile/profile_controller.dart';
 import 'package:ozstaff/presentation/profile/view_profile.dart';
@@ -76,6 +77,9 @@ class AppPages {
       transition: transition,
       name: AppRoutes.notification,
       page: () =>  const Notification(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<NotificationController>(() => NotificationController());
+        })
     ),
 
     GetPage(

@@ -39,8 +39,7 @@ class _ChatState extends State<Chat> {
         padding: EdgeInsets.only(
             left: WidthDimensions.w_20, right: WidthDimensions.w_20),
         child: OzContainer(
-          padding: EdgeInsets.only(
-              bottom: HeightDimensions.h_10, top: HeightDimensions.h_8),
+          padding: EdgeInsets.only(top: HeightDimensions.h_3),
           decoration: const BoxDecoration(color: AppColors.scaffold),
           child: Row(
             children: <Widget>[
@@ -69,6 +68,7 @@ class _ChatState extends State<Chat> {
                   );
                 },
                 child: OzContainer(
+                  margin: EdgeInsets.only(bottom: HeightDimensions.h_20),
                   padding: EdgeInsets.all(HeightDimensions.h_10),
                   height: HeightDimensions.h_40,
                   width: HeightDimensions.h_40,
@@ -94,26 +94,22 @@ class _ChatState extends State<Chat> {
                 controller: _scrollController,
                 itemCount: messages.length,
                 shrinkWrap: true,
-                padding: EdgeInsets.only(
-                    top: HeightDimensions.h_10, bottom: HeightDimensions.h_10),
-                physics: const NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.only(top: HeightDimensions.h_10, bottom: HeightDimensions.h_10),
                 itemBuilder: (context, index) {
                   return OzContainer(
-                    padding: EdgeInsets.only(
-                        top: HeightDimensions.h_10,
-                        bottom: HeightDimensions.h_10),
+                    padding: EdgeInsets.only(top: HeightDimensions.h_10, bottom: HeightDimensions.h_10),
                     child: Align(
                       alignment: (messages[index].messageType == "receiver"
                           ? Alignment.topLeft
                           : Alignment.topRight),
                       child: OzContainer(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(15),
                           color: (messages[index].messageType == "receiver"
                               ? AppColors.borderColor.withOpacity(0.6)
                               : AppColors.appColor),
                         ),
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(12),
                         child: OZTextWidget(
                           title: messages[index].messageContent,
                           style: AppTextStyle.normalTextStyle(

@@ -31,6 +31,7 @@ class HomeController extends GetxController {
       }
     }, (r) {
       changeStatus = r.data?.employeeType == 2 ? true : false;
+      LocalStorage.writeString(GetXStorageConstants.availability, r.data?.employeeType == 2 ? '2' : '1');
       update([ControllerBuilders.homeController]);
     });
     update([ControllerBuilders.homeController]);

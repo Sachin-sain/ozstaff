@@ -11,6 +11,7 @@ class GetXStorageConstants {
   static const isRemember = "isRemember";
   static const userEmail = "userEmail";
   static const userPassword = "userPassword";
+  static const status = "userPassword";
 }
 
 class Constants {
@@ -44,6 +45,7 @@ class ControllerBuilders {
   static String homeController = 'homeController';
   static String jobDetailsController = 'JobDetailsController';
   static String ticketController = 'TicketController';
+  static String notificationController = 'NotificationController';
 }
 
 class DateFormats {
