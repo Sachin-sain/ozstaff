@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 
-
 class OZScaffold extends StatelessWidget {
   final Widget? body;
   final Widget? bottomNavigationBar;
@@ -20,45 +19,46 @@ class OZScaffold extends StatelessWidget {
 
   const OZScaffold(
       {Key? key,
-        required this.body,
-        this.backgroundColor,
-        this.bottomNavigationBar,
-        this.drawer,
-        this.appBar,
-        this.safeAreaColor,
-        this.endDrawer,
-        this.scaffoldKey,
-        this.extendBodyBehindAppBar = false,
-        this.isLoading = false,
-        this.floatingActionButton,
-        this.bottom = true,
-        this.top = true,
-        this.safeArea})
+      required this.body,
+      this.backgroundColor,
+      this.bottomNavigationBar,
+      this.drawer,
+      this.appBar,
+      this.safeAreaColor,
+      this.endDrawer,
+      this.scaffoldKey,
+      this.extendBodyBehindAppBar = false,
+      this.isLoading = false,
+      this.floatingActionButton,
+      this.bottom = true,
+      this.top = true,
+      this.safeArea})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return  Container(
+    return Container(
       color: safeArea ?? AppColors.scaffold,
       child: SafeArea(
         top: top,
         bottom: bottom,
         child: Scaffold(
-            endDrawerEnableOpenDragGesture: false,
-            drawerEnableOpenDragGesture: false,
-            endDrawer: endDrawer,
-            extendBodyBehindAppBar: extendBodyBehindAppBar,
-            resizeToAvoidBottomInset: false,
-            appBar: appBar,
-            body: body,
-            key: scaffoldKey,
-            bottomNavigationBar: bottomNavigationBar,
-            drawer: drawer,
-            backgroundColor: backgroundColor ?? AppColors.scaffold,
-            extendBody: true,
-            floatingActionButton: floatingActionButton,
-            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-          ),
+          endDrawerEnableOpenDragGesture: false,
+          drawerEnableOpenDragGesture: false,
+          endDrawer: endDrawer,
+          extendBodyBehindAppBar: extendBodyBehindAppBar,
+          resizeToAvoidBottomInset: true,
+          appBar: appBar,
+          body: body,
+          key: scaffoldKey,
+          bottomNavigationBar: bottomNavigationBar,
+          drawer: drawer,
+          backgroundColor: backgroundColor ?? AppColors.scaffold,
+          extendBody: true,
+          floatingActionButton: floatingActionButton,
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerDocked,
+        ),
       ),
     );
   }
