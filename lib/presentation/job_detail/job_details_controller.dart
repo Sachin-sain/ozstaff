@@ -41,7 +41,6 @@ class JobDetailsController extends GetxController {
         update([ControllerBuilders.jobDetailsController]);
       }
     }, (r) {
-      final message = r.message ?? '';
       showDialog(context: context, builder: (BuildContext context) {
         return const OzStaffDialog(title: "Thanks for applying the Job, We will sent you shift  roster", buttonTitle: 'Okay',);
       });

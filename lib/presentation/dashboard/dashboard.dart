@@ -30,7 +30,7 @@ class _DashBoardState extends State<DashBoard> {
       const HomePage(),
       const Jobs(),
       const Shift(),
-      const Ticket(),
+      const TicketScreen(),
       const Chat()
     ];
     super.initState();
@@ -152,7 +152,7 @@ Widget? callPage(int i) {
       return const Shift();
 
     case 3:
-      return const Ticket();
+      return const TicketScreen();
 
     case 4:
       return const Chat();

@@ -19,17 +19,23 @@ class Constants {
   static const responseSuccess = 'SUCCESS';
   static const someThingWentWrong = 'Something went wrong.';
   static const reCaptchaSiteKey = '6LdpybgmAAAAAISLIzZ5Orj6922divJgT3_EeYJh';
-  static const logoutMessage = 'You have logged in on another device. Please login again to continue on this device.';
+  static const logoutMessage =
+      'You have logged in on another device. Please login again to continue on this device.';
   static const nonApplied = 'notapplied';
   static const emptyAppliedErrorMessage = 'You don\'t have any applied jobs';
+  static const noTicketsFoundErrorMessage = 'No ticket found. Please retry';
+  static const noTicketsAvailableErrorMessage = 'You don\'t  have any tickets.';
+
   static const emptyOpenJobsErrorMessage = 'You don\'t  have jobs to apply';
   static const emptyCurrentWeekErrorMessage =
       'You don\'t have any shift this week';
 
   static const shareMessage =
       'Local experts in Recruitment & Workplace services. Guaranteed compliance with Australian ethical employment, safety and industry standards. https://apps.apple.com/in/app/ozstaff-app/id1596093876';
-  static const privacyPolicy = 'https://ozstaff.com/privacy-policy?device=mobile';
-  static const termsCondition = 'https://ozstaff.com/terms-conditions?device=mobil';
+  static const privacyPolicy =
+      'https://ozstaff.com/privacy-policy?device=mobile';
+  static const termsCondition =
+      'https://ozstaff.com/terms-conditions?device=mobil';
 }
 
 class ControllerBuilders {
@@ -46,6 +52,7 @@ class ControllerBuilders {
   static String jobDetailsController = 'JobDetailsController';
   static String ticketController = 'TicketController';
   static String notificationController = 'NotificationController';
+  static String createTicketController = 'CreateTicketController';
 }
 
 class DateFormats {

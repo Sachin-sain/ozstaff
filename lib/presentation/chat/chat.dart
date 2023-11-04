@@ -30,7 +30,7 @@ class _ChatState extends State<Chat> {
         messageContent: "Is there any thing wrong?", messageType: "sender"),
   ];
   final textEditor = TextEditingController();
-  ScrollController _scrollController = new ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ class _ChatState extends State<Chat> {
                   child: OzTextLabelField(
                 color: AppColors.borderColor.withOpacity(0.6),
                 borderColor: AppColors.transParent,
-                hintText: 'Message.....',
+                hintText: 'Reply.....',
                 controller: textEditor,
               )),
               HorizontalSpacing(width: WidthDimensions.w_15),

@@ -13,4 +13,6 @@ class Apis {
   static const similarJobs = '$baseUrl/similar-jobs';
   static const applyJob = '$baseUrl/apply-job';
   static const notification = '$baseUrl/notifications/get';
+  static const createTicket = '$baseUrl/create-ticket';
+  static const tickets = '$baseUrl/tickets';
 }

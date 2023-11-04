@@ -51,7 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
               children: [
                 const Spacer(),
                 Image.asset(
-                  Images.splash_top,
+                  Images.splashTop,
                   width: MediaQuery.of(context).size.width / 2,
                 ),
               ],

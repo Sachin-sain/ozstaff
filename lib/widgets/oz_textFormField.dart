@@ -21,30 +21,32 @@ class OzTextField extends StatelessWidget {
   final FloatingLabelBehavior floatingLabelBehavior;
   final TextStyle? style;
   final String? Function(String?)? validator;
+  final bool readOnly;
 
-  const OzTextField({
-    super.key,
-    this.height,
-    this.maxlines,
-    this.label,
-    this.prefixIcon,
-    this.controller,
-    this.color,
-    this.borderColor,
-    this.heightEnable = true,
-    this.boldStyle = false,
-    this.borderRadius,
-    this.hintText,
-    this.style,
-    this.sufixIcon,
-    this.isObscureText,
-    this.floatingLabelBehavior = FloatingLabelBehavior.auto,
-    this.validator,
-  });
+  const OzTextField(
+      {super.key,
+      this.height,
+      this.maxlines,
+      this.label,
+      this.prefixIcon,
+      this.controller,
+      this.color,
+      this.borderColor,
+      this.heightEnable = true,
+      this.boldStyle = false,
+      this.borderRadius,
+      this.hintText,
+      this.style,
+      this.sufixIcon,
+      this.isObscureText,
+      this.floatingLabelBehavior = FloatingLabelBehavior.auto,
+      this.validator,
+      this.readOnly = false});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      readOnly: readOnly,
       validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       obscureText: isObscureText ?? false,
@@ -110,8 +112,10 @@ class OzTextLabelField extends StatelessWidget {
   final Color? borderColor;
   final int? maxlines;
   final bool heightEnable;
+  final TextInputAction? inputAction;
   final String? hintText;
   final String? Function(String?)? validator;
+  final ValueChanged<String>? onFieldSubmitted;
 
   const OzTextLabelField(
       {super.key,
@@ -121,7 +125,9 @@ class OzTextLabelField extends StatelessWidget {
       this.validator,
       this.prefixIcon,
       this.controller,
+      this.inputAction = TextInputAction.done,
       this.color,
+      this.onFieldSubmitted,
       this.borderColor,
       this.heightEnable = true,
       this.borderRadius,
@@ -131,11 +137,13 @@ class OzTextLabelField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       maxLines: maxlines ?? 1,
+      onFieldSubmitted: onFieldSubmitted,
       validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       style: AppTextStyle.normalTextStyle(FontSize.sp_12, Colors.black),
       cursorColor: AppColors.appColor,
       controller: controller,
+      textInputAction: inputAction,
       decoration: InputDecoration(
         isDense: true,
         helperText: " ",

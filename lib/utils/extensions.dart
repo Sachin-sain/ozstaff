@@ -41,3 +41,11 @@ extension DateFormating on DateTime {
     return DateFormat(toFormat).format(this);
   }
 }
+
+extension StringExtension on String {
+  String capitalizeFirstChar() {
+    return isNotEmpty
+        ? "${this[0].toUpperCase()}${substring(1).toLowerCase()}"
+        : '';
+  }
+}

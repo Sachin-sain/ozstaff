@@ -34,44 +34,37 @@ class AppPages {
       name: AppRoutes.onBoarding,
       page: () => const OnBoardingScreenWidget(),
     ),
-
     GetPage(
-      transitionDuration: duration,
-      transition: transition,
-      name: AppRoutes.login,
-      page: () => const Login(),
-      binding: BindingsBuilder(() {
-        Get.lazyPut<LoginController>(() => LoginController());
-      })
-    ),
-
-    GetPage(
-      transitionDuration: duration,
-      transition: transition,
-      name: AppRoutes.forgot,
-      page: () => const ForgotPassword(),
+        transitionDuration: duration,
+        transition: transition,
+        name: AppRoutes.login,
+        page: () => const Login(),
         binding: BindingsBuilder(() {
-          Get.lazyPut<ForgotPasswordController>(() => ForgotPasswordController());
-        })
-    ),
-
+          Get.lazyPut<LoginController>(() => LoginController());
+        })),
     GetPage(
-      transitionDuration: duration,
-      transition: transition,
-      name: AppRoutes.otp,
-      page: () => const OtpScreen(),
+        transitionDuration: duration,
+        transition: transition,
+        name: AppRoutes.forgot,
+        page: () => const ForgotPassword(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<ForgotPasswordController>(
+              () => ForgotPasswordController());
+        })),
+    GetPage(
+        transitionDuration: duration,
+        transition: transition,
+        name: AppRoutes.otp,
+        page: () => const OtpScreen(),
         binding: BindingsBuilder(() {
           Get.lazyPut<OtpController>(() => OtpController());
-        })
-    ),
-
+        })),
     GetPage(
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.dashBoard,
-      page: () =>  DashBoard(),
+      page: () => DashBoard(),
     ),
-
     GetPage(
       transitionDuration: duration,
       transition: transition,
@@ -81,74 +74,59 @@ class AppPages {
           Get.lazyPut<NotificationController>(() => NotificationController());
         })
     ),
-
     GetPage(
-      transitionDuration: duration,
-      transition: transition,
-      name: AppRoutes.profile,
-      page: () =>  const Profile(),
+        transitionDuration: duration,
+        transition: transition,
+        name: AppRoutes.profile,
+        page: () => const Profile(),
         binding: BindingsBuilder(() {
           Get.lazyPut<ProfileController>(() => ProfileController());
-        })
-    ),
-
+        })),
     GetPage(
-      transitionDuration: duration,
-      transition: transition,
-      name: AppRoutes.viewProfile,
-      page: () =>  const ViewProfile(),
+        transitionDuration: duration,
+        transition: transition,
+        name: AppRoutes.viewProfile,
+        page: () => const ViewProfile(),
         binding: BindingsBuilder(() {
           Get.lazyPut<ProfileController>(() => ProfileController());
-        })
-    ),
-
+        })),
     GetPage(
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.createTicket,
-      page: () =>  const CreateTicket(),
-        binding: BindingsBuilder(() {
-          Get.lazyPut<TicketController>(() => TicketController());
-        })
+      page: () => const CreateTicket(),
     ),
-
     GetPage(
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.jobDetail,
-      page: () =>  const JobDetails(),
+      page: () => const JobDetails(),
     ),
-
     GetPage(
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.shiftDetail,
-      page: () =>  const ShiftDetail(),
+      page: () => const ShiftDetail(),
     ),
-
     GetPage(
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.splash,
-      page: () =>  const SplashScreen(),
+      page: () => const SplashScreen(),
     ),
-
     GetPage(
-      transitionDuration: duration,
-      transition: transition,
-      name: AppRoutes.facePunch,
-      page: () =>  const FacePunch(),
+        transitionDuration: duration,
+        transition: transition,
+        name: AppRoutes.facePunch,
+        page: () => const FacePunch(),
         binding: BindingsBuilder(() {
           Get.lazyPut<FaceController>(() => FaceController());
-        })
-    ),
-
+        })),
     GetPage(
       transitionDuration: duration,
       transition: transition,
       name: AppRoutes.attendancePunch,
-      page: () =>  const AttendancePunch(),
+      page: () => const AttendancePunch(),
     ),
-
   ];
 }
