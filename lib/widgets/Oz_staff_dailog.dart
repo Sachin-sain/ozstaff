@@ -138,8 +138,9 @@ class OzStaffDialog extends StatelessWidget {
 class OzStaffCheckDialog extends StatefulWidget {
   final List<AvailabilityReason> reason;
   final bool value;
-  const OzStaffCheckDialog(
-      {super.key, required this.reason, required this.value});
+  Function() callback;
+  OzStaffCheckDialog(
+      {super.key, required this.reason, required this.value, required this.callback});
 
   @override
   State<OzStaffCheckDialog> createState() => _OzStaffCheckDialogState();
@@ -176,7 +177,10 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                           fontSize: FontSize.sp_20)),
                   HorizontalSpacing(width: WidthDimensions.w_20),
                   GestureDetector(
-                    onTap: () => Navigator.of(context).pop(),
+                    onTap: () {
+                      widget.callback.call();
+                      Navigator.of(context).pop();
+                    },
                     child: Align(
                       alignment: Alignment.topRight,
                       child: SizedBox(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
@@ -46,6 +47,8 @@ class _ChatState extends State<Chat> {
             children: <Widget>[
               Expanded(
                   child: OzTextLabelField(
+                maxlines: 6,
+                inputFormatters: [LengthLimitingTextInputFormatter(140)],
                 color: AppColors.borderColor.withOpacity(0.6),
                 borderColor: AppColors.transParent,
                 hintText: 'Reply.....',

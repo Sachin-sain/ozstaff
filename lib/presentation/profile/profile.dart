@@ -21,13 +21,19 @@ import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 import 'package:share_plus/share_plus.dart';
 
-class Profile extends StatelessWidget {
+class Profile extends StatefulWidget {
   const Profile({super.key});
 
   @override
+  State<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<Profile> {
+  final ProfileController profileController = Get.find<ProfileController>();
+  final HomeController homeController = Get.put(HomeController());
+  @override
   Widget build(BuildContext context) {
-    final ProfileController profileController = Get.find<ProfileController>();
-    final HomeController homeController = Get.put(HomeController());
+
     return GetBuilder(
       id: ControllerBuilders.logoutController,
       init: profileController,
@@ -175,30 +181,40 @@ class Profile extends StatelessWidget {
                                 color: AppColors.white)),
                         SizedBox(
                             height: HeightDimensions.h_30,
-                            child: OzStaffSwitch(
-                                value: LocalStorage.getString(
-                                            GetXStorageConstants
-                                                .availability) ==
-                                        '2'
-                                    ? true
-                                    : false,
-                                onChanged: (v) {
-                                  if (v == false) {
-                                    showDialog(
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        return OzStaffCheckDialog(
-                                          value: v,
-                                          reason: LocalStorage.getList(
-                                              GetXStorageConstants.reasonList),
+                            child:  GetBuilder(
+                              init: homeController,
+                              id: ControllerBuilders.homeController,
+                              builder: ( controller) {
+                                 return OzStaffSwitch(
+                                    value: controller.changeStatus,
+                                    onChanged: (v) {
+                                      if (v == false) {
+                                        showDialog(
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return OzStaffCheckDialog(
+                                              value: v,
+                                              reason: LocalStorage.getList(
+                                                  GetXStorageConstants.reasonList),
+                                              callback: () {
+                                                controller.changeStatus = true;
+                                              },
+                                            );
+                                          },
                                         );
-                                      },
-                                    );
-                                  } else {
-                                    homeController.changeAvailability(
-                                        context, '1', 'available');
-                                  }
-                                }))
+                                      } else {
+                                        homeController.changeAvailability(
+                                            context, '1', 'available');
+                                        setState(() {
+                                          controller.changeStatus = true;
+                                        });
+                                      }
+                                    });
+                              },
+
+                            ),
+
+                            ),
                       ],
                     ),
                   ),

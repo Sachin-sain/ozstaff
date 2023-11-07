@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
@@ -116,7 +117,7 @@ class OzTextLabelField extends StatelessWidget {
   final String? hintText;
   final String? Function(String?)? validator;
   final ValueChanged<String>? onFieldSubmitted;
-
+  final List<TextInputFormatter>? inputFormatters;
   const OzTextLabelField(
       {super.key,
       this.height,
@@ -131,7 +132,8 @@ class OzTextLabelField extends StatelessWidget {
       this.borderColor,
       this.heightEnable = true,
       this.borderRadius,
-      this.hintText});
+      this.hintText,
+      this.inputFormatters});
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +146,7 @@ class OzTextLabelField extends StatelessWidget {
       cursorColor: AppColors.appColor,
       controller: controller,
       textInputAction: inputAction,
+      inputFormatters: inputFormatters,
       decoration: InputDecoration(
         isDense: true,
         helperText: " ",

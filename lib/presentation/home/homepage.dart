@@ -145,6 +145,7 @@ class _HomePageState extends State<HomePage> {
                                 SizedBox(
                                     height: HeightDimensions.h_30,
                                     child: OzStaffSwitch(
+                                      key: UniqueKey(),
                                         value: getController.changeStatus,
                                         onChanged: (v) {
                                           if (v == false) {
@@ -154,14 +155,20 @@ class _HomePageState extends State<HomePage> {
                                                 return OzStaffCheckDialog(
                                                   value: v,
                                                   reason: LocalStorage.getList(
-                                                      GetXStorageConstants
-                                                          .reasonList),
+                                                      GetXStorageConstants.reasonList), callback: () {
+                                                    setState(() {
+                                                      getController.changeStatus = false;
+                                                    });
+                                                },
                                                 );
                                               },
                                             );
                                           } else {
                                             getController.changeAvailability(
                                                 context, '1', 'available');
+                                            setState(() {
+                                              getController.changeStatus = true;
+                                            });
                                           }
                                         }))
                               ],

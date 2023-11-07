@@ -23,7 +23,7 @@ class JobsResponse {
 class Job {
   final int? jobId;
   final String? title;
-  final int? jobType;
+  final dynamic jobType;
   final int? minSalary;
   final int? maxSalary;
   final DateTime? publishDate;
