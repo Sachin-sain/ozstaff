@@ -75,22 +75,22 @@ class CreateTicket extends StatelessWidget {
                       child: Column(
                         children: [
                           VerticalSpacing(height: HeightDimensions.h_30),
-                          OzTextField(
-                            readOnly: true,
-                            label: 'Contact',
-                            color: AppColors.borderColorLight,
-                            borderRadius: HeightDimensions.h_12,
-                            boldStyle: true,
-                            controller: TextEditingController(
-                                text: LocalStorage.getString(
-                                    GetXStorageConstants.userName)),
-                            style: AppTextStyle.themeNormalLightTextStyle(
-                                fontSize: FontSize.sp_12,
-                                color: AppColors.blackLight),
-                            hintText: 'Type here...',
-                            floatingLabelBehavior: FloatingLabelBehavior.always,
-                          ),
-                          VerticalSpacing(height: HeightDimensions.h_20),
+                          // OzTextField(
+                          //   readOnly: true,
+                          //   label: 'Contact',
+                          //   color: AppColors.borderColorLight,
+                          //   borderRadius: HeightDimensions.h_12,
+                          //   boldStyle: true,
+                          //   controller: TextEditingController(
+                          //       text: LocalStorage.getString(
+                          //           GetXStorageConstants.userName)),
+                          //   style: AppTextStyle.themeNormalLightTextStyle(
+                          //       fontSize: FontSize.sp_12,
+                          //       color: AppColors.blackLight),
+                          //   hintText: 'Type here...',
+                          //   floatingLabelBehavior: FloatingLabelBehavior.always,
+                          // ),
+                          // VerticalSpacing(height: HeightDimensions.h_20),
                           OzTextField(
                             controller: controller.companyController,
                             label: 'Company',

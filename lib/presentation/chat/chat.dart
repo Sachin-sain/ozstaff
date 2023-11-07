@@ -6,6 +6,7 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
+import 'package:ozstaff/widgets/oz_chat_text_field.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_textFormField.dart';
@@ -46,11 +47,7 @@ class _ChatState extends State<Chat> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Expanded(
-                  child: OzTextLabelField(
-                maxlines: 6,
-                inputFormatters: [LengthLimitingTextInputFormatter(140)],
-                color: AppColors.borderColor.withOpacity(0.6),
-                borderColor: AppColors.transParent,
+                  child: OZChatTextField(
                 hintText: 'Reply.....',
                 controller: textEditor,
               )),
@@ -117,8 +114,9 @@ class _ChatState extends State<Chat> {
                               : AppColors.appColor),
                         ),
                         padding: const EdgeInsets.all(12),
-                        child: OZTextWidget(
-                          title: messages[index].messageContent,
+                        child: Text(
+                          maxLines: null,
+                          messages[index].messageContent,
                           style: AppTextStyle.normalTextStyle(
                               FontSize.sp_11,
                               messages[index].messageType == "receiver"
