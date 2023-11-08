@@ -68,6 +68,12 @@
       "languageVersion": "2.15"
     },
     {
+      "name": "easy_image_viewer",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/easy_image_viewer-1.2.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "equatable",
       "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/equatable-2.0.5",
       "packageUri": "lib/",
@@ -566,7 +572,7 @@
       "languageVersion": "3.1"
     }
   ],
-  "generated": "2023-11-07T15:42:52.030088Z",
+  "generated": "2023-11-07T18:11:02.616127Z",
   "generator": "pub",
   "generatorVersion": "3.1.5"
 }

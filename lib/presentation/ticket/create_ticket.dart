@@ -10,9 +10,11 @@ import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/ticket/ticket_controller.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
+import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_textFormField.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
+import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
 class CreateTicket extends StatelessWidget {
@@ -135,7 +137,7 @@ class CreateTicket extends StatelessWidget {
                             alignment: Alignment.centerRight,
                             child: GestureDetector(
                               onTap: () {
-                                controller.openImagePicker();
+                                controller.showCupertinoSheet(context);
                               },
                               child: SizedBox(
                                 height: HeightDimensions.h_60,
@@ -144,6 +146,76 @@ class CreateTicket extends StatelessWidget {
                               ),
                             ),
                           ),
+                          Column(
+                            children: [
+                              VerticalSpacing(height: HeightDimensions.h_10),
+                              ListView.builder(
+                                physics: const NeverScrollableScrollPhysics(),
+                                shrinkWrap: true,
+                                itemCount: controller.attachFiles.length,
+                                  itemBuilder: (c,i) {
+                                return OzContainer(
+                                  margin: EdgeInsets.only(
+                                    bottom: HeightDimensions.h_10
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.borderColorLight,
+                                    borderRadius: BorderRadius.circular(HeightDimensions.h_10)
+                                  ),
+                                  padding: EdgeInsets.only(
+                                    top: HeightDimensions.h_8,
+                                    bottom: HeightDimensions.h_8,
+                                    left: WidthDimensions.w_10,
+                                    right: WidthDimensions.w_10
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      SizedBox(
+                                        height: HeightDimensions.h_30,
+                                          width: HeightDimensions.h_30,
+                                          child: Image.asset(Images.folder)),
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          SizedBox(
+                                            width: WidthDimensions.w_250,
+                                            child: OZTextWidget(
+                                              softWrap: false,
+                                              textOverflow: TextOverflow.ellipsis,
+                                                title: controller.attachFiles[i].name ?? 'null',
+                                                style: AppTextStyle.normalTextStyle(FontSize.sp_13,
+                                                    AppColors.black)),
+                                          ),
+                                          OZTextWidget(
+                                              title: controller.attachFiles[i].size ?? 'null',
+                                              style: AppTextStyle.normalTextStyle(FontSize.sp_11,
+                                                  AppColors.black)),
+                                        ],
+                                      ),
+                                      GestureDetector(
+                                        onTap: (){
+                                          controller.onRemove(i);
+                                        },
+                                        child: OzContainer(
+                                          height: HeightDimensions.h_20,
+                                          width: HeightDimensions.h_20,
+                                          padding: EdgeInsets.all(HeightDimensions.h_2),
+                                          decoration: const BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: AppColors.appColorLight
+                                          ),
+                                          child: const Center(child: Icon(
+                                            Icons.close,color: AppColors.white, size: 12)),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                );
+                              })
+                            ],
+                          )
                         ],
                       ),
                     ),

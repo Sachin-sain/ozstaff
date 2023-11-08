@@ -1,10 +1,14 @@
 import 'dart:async';
 import 'dart:io';
-
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:ozstaff/constants/appcolors.dart';
+import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/constants/dimensions.dart';
+import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/remote/models/request/create_ticket_request.dart';
@@ -12,6 +16,7 @@ import 'package:ozstaff/datasource/remote/models/request/tickets_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/tickets_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/tickets_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
+import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class TicketController extends GetxController {
@@ -21,6 +26,7 @@ class TicketController extends GetxController {
   final descriptionController = TextEditingController();
   final keywordController = TextEditingController();
   final listScrollController = ScrollController();
+  List<Attach> attachFiles = [];
 
   List<String> attachments = [];
   var page = '1';
@@ -29,13 +35,84 @@ class TicketController extends GetxController {
   List<Ticket> allTickets = [];
   File? image;
   bool isLoading = false;
-  Future<void> openImagePicker() async {
-    final XFile? pickedImage =
-        await _picker.pickImage(source: ImageSource.gallery);
+
+  void showCupertinoSheet(BuildContext context) {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (BuildContext context) {
+        return CupertinoActionSheet(
+          actions: [
+            GestureDetector(
+              onTap: () {
+                openImagePicker(context,ImageSource.camera);
+              },
+                child: Padding(
+                  padding:  EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15),
+                  child: OZTextWidget(title: 'Camera', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
+                )),
+            GestureDetector(
+              onTap: () {
+                openImagePicker(context,ImageSource.gallery);
+              },
+                child: Padding(
+                  padding:  EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15),
+                  child: OZTextWidget(title: 'Gallery', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
+                )),
+            GestureDetector(
+              onTap: () {
+                getVideo(context);
+              },
+                child: Padding(
+                  padding:  EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15),
+                  child: OZTextWidget(title: 'Video', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
+                )),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child:  OZTextWidget(title: 'Cancel', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> openImagePicker(BuildContext context,ImageSource source) async {
+    final XFile? pickedImage = await _picker.pickImage(source: source);
     if (pickedImage != null) {
       image = File(pickedImage.path);
-      update([ControllerBuilders.ticketController]);
+      String imagePath = pickedImage.name;
+      List<String> parts = imagePath.split('image_picker_');
+      if (parts.length >= 2) {
+        String fileName = parts[1];
+        attachFiles.add(Attach(name: fileName, size: '1.8mb'));
+        update([ControllerBuilders.createTicketController]);
+      }
+      Navigator.pop(context);
     }
+    update([ControllerBuilders.createTicketController]);
+  }
+
+  Future<void> getVideo(BuildContext context) async {
+    final XFile? pickedImage = await _picker.pickVideo(source: ImageSource.gallery);
+    if (pickedImage != null) {
+      image = File(pickedImage.path);
+      String imagePath = pickedImage.name;
+      List<String> parts = imagePath.split('image_picker_');
+      if (parts.length >= 2) {
+        String fileName = parts[1];
+        attachFiles.add(Attach(name: fileName, size: '1.8mb'));
+        update([ControllerBuilders.createTicketController]);
+      }
+      Navigator.pop(context);
+    }
+    update([ControllerBuilders.createTicketController]);
+  }
+
+  onRemove(int index){
+    attachFiles.removeAt(index);
+    update([ControllerBuilders.createTicketController]);
   }
 
   void scrollToLatestTicket() {
@@ -125,4 +202,12 @@ class TicketController extends GetxController {
     });
     update([ControllerBuilders.createTicketController]);
   }
+}
+
+class Attach {
+  final String? size;
+  final String? name;
+
+  Attach({required this.size, required this.name,});
+
 }

@@ -6,6 +6,7 @@ class OZTextWidget extends StatelessWidget {
   final TextAlign textAlign;
   final TextOverflow textOverflow;
   final int? maxLines;
+  final bool softWrap;
 
   const OZTextWidget(
       {Key? key,
@@ -13,7 +14,8 @@ class OZTextWidget extends StatelessWidget {
         required this.style,
         this.textAlign = TextAlign.start,
         this.textOverflow = TextOverflow.ellipsis,
-        this.maxLines})
+        this.maxLines,
+      this.softWrap = true})
       : super(key: key);
 
   @override
@@ -24,6 +26,7 @@ class OZTextWidget extends StatelessWidget {
       textAlign: textAlign,
       overflow: textOverflow,
       maxLines: maxLines,
+      softWrap: softWrap,
     );
   }
 }

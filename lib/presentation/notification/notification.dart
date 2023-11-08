@@ -1,3 +1,4 @@
+import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/appcolors.dart';
@@ -153,12 +154,21 @@ class _NotificationState extends State<Notification> {
                                             borderRadius: BorderRadius.all(
                                                 Radius.circular(6))),
                                         height: HeightDimensions.h_155,
-                                        child: ClipRRect(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(6)),
-                                          child: Image.network(
-                                            notification.photoUrl ?? '',
-                                            fit: BoxFit.cover,
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            showImageViewer(
+                                                context,
+                                                Image.network(notification.photoUrl ?? '',fit: BoxFit.cover).image,
+                                                swipeDismissible: true,
+                                                doubleTapZoomable: true);
+                                          },
+                                          child: ClipRRect(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(6)),
+                                            child: Image.network(
+                                              notification.photoUrl ?? '',
+                                              fit: BoxFit.cover,
+                                            ),
                                           ),
                                         )),
                                   // SizedBox(

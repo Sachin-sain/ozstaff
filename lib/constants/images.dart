@@ -66,4 +66,5 @@ class Images {
   static const String splashTop = 'assets/images/splash_top.png';
   static const String noCurrentWeekJob =
       'assets/images/no_current_week_job.png';
+  static const String folder = 'assets/images/folder.png';
 }
