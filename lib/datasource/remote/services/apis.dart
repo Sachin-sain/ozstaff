@@ -15,4 +15,5 @@ class Apis {
   static const notification = '$baseUrl/notifications/get';
   static const createTicket = '$baseUrl/create-ticket';
   static const tickets = '$baseUrl/tickets';
+  static const dashBoard = '$baseUrl/dashboard';
 }

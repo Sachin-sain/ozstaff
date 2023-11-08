@@ -9,6 +9,7 @@ import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
+import 'package:ozstaff/presentation/shift/shift.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -16,7 +17,6 @@ import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_switch.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
-import 'package:ozstaff/widgets/switch.dart';
 import 'package:ozstaff/utils/extensions.dart';
 
 import '../../datasource/remote/models/response/otp_response.dart';
@@ -35,6 +35,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     homeController.requestSimilarJobs(context);
+    homeController.fetchDashboard(context);
     super.initState();
   }
 
@@ -145,7 +146,7 @@ class _HomePageState extends State<HomePage> {
                                 SizedBox(
                                     height: HeightDimensions.h_30,
                                     child: OzStaffSwitch(
-                                      key: UniqueKey(),
+                                        key: UniqueKey(),
                                         value: getController.changeStatus,
                                         onChanged: (v) {
                                           if (v == false) {
@@ -155,11 +156,14 @@ class _HomePageState extends State<HomePage> {
                                                 return OzStaffCheckDialog(
                                                   value: v,
                                                   reason: LocalStorage.getList(
-                                                      GetXStorageConstants.reasonList), callback: () {
+                                                      GetXStorageConstants
+                                                          .reasonList),
+                                                  callback: () {
                                                     setState(() {
-                                                      getController.changeStatus = false;
+                                                      getController
+                                                          .changeStatus = false;
                                                     });
-                                                },
+                                                  },
                                                 );
                                               },
                                             );
@@ -728,10 +732,11 @@ class _HomePageState extends State<HomePage> {
                                 ],
                               ),
                             ),
-                          if (tempFlag)
-                            VerticalSpacing(height: HeightDimensions.h_15),
-                          if (tempFlag)
+                          if (getController.shifts.isNotEmpty)
                             OzContainer(
+                              margin: EdgeInsets.only(
+                                top: WidthDimensions.w_15,
+                              ),
                               padding: EdgeInsets.only(
                                   left: WidthDimensions.w_15,
                                   right: WidthDimensions.w_15,
@@ -760,24 +765,33 @@ class _HomePageState extends State<HomePage> {
                                               .themeBoldNormalTextStyle(
                                                   fontSize: FontSize.sp_13,
                                                   color: AppColors.black)),
-                                      OzContainer(
-                                        margin: EdgeInsets.only(
-                                            top: HeightDimensions.h_10),
-                                        padding: EdgeInsets.only(
-                                            top: HeightDimensions.h_6,
-                                            bottom: HeightDimensions.h_6,
-                                            left: WidthDimensions.w_20,
-                                            right: WidthDimensions.w_20),
-                                        decoration: BoxDecoration(
-                                            color: AppColors.appColor,
-                                            borderRadius:
-                                                BorderRadius.circular(20)),
-                                        child: OZTextWidget(
-                                            title: 'View',
-                                            style: AppTextStyle
-                                                .themeBoldNormalTextStyle(
-                                                    fontSize: FontSize.sp_13,
-                                                    color: AppColors.white)),
+                                      GestureDetector(
+                                        onTap: () {
+                                          Get.toNamed(AppRoutes.shiftDetail,
+                                              arguments: {
+                                                'shift':
+                                                    getController.shifts.first
+                                              });
+                                        },
+                                        child: OzContainer(
+                                          margin: EdgeInsets.only(
+                                              top: HeightDimensions.h_10),
+                                          padding: EdgeInsets.only(
+                                              top: HeightDimensions.h_6,
+                                              bottom: HeightDimensions.h_6,
+                                              left: WidthDimensions.w_20,
+                                              right: WidthDimensions.w_20),
+                                          decoration: BoxDecoration(
+                                              color: AppColors.appColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(20)),
+                                          child: OZTextWidget(
+                                              title: 'View',
+                                              style: AppTextStyle
+                                                  .themeBoldNormalTextStyle(
+                                                      fontSize: FontSize.sp_13,
+                                                      color: AppColors.white)),
+                                        ),
                                       )
                                     ],
                                   ),

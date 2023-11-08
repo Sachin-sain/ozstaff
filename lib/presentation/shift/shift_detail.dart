@@ -5,6 +5,7 @@ import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/remote/models/response/dashboard_response.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
@@ -12,8 +13,20 @@ import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
-class ShiftDetail extends StatelessWidget {
+class ShiftDetail extends StatefulWidget {
   const ShiftDetail({super.key});
+
+  @override
+  State<ShiftDetail> createState() => _ShiftDetailState();
+}
+
+class _ShiftDetailState extends State<ShiftDetail> {
+  ShiftRequest? shift;
+  @override
+  void initState() {
+    shift = Get.arguments['shift'];
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -121,17 +134,19 @@ class ShiftDetail extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        buildRow('Company :', 'Acme Corporation'),
+                        buildRow('Company :', shift?.companyName ?? ''),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Address :', 'Port Melbourne'),
+                        buildRow('Address :', shift?.address ?? ''),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Department :', 'Production'),
+                        buildRow('Department :', shift?.departmentName ?? ''),
                         VerticalSpacing(height: HeightDimensions.h_10),
+
                         buildRow('Shift :', '09:00 AM to 06:00 PM'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Duration : ', '2 Weeks'),
+                        buildRow(
+                            'Duration : ', '${shift?.workDuration ?? 0} Weeks'),
                         VerticalSpacing(height: HeightDimensions.h_10),
-                        buildRow('Position :', 'Production Worker'),
+                        buildRow('Position :', shift?.position ?? ''),
                         // VerticalSpacing(height: HeightDimensions.h_10),
                         // buildRow('Pay rate :', '\$24/hr'),
                       ],
@@ -207,6 +222,7 @@ class ShiftDetail extends StatelessWidget {
           child: OZTextWidget(
               textAlign: TextAlign.start,
               title: name,
+              maxLines: 2,
               style: AppTextStyle.themeBoldNormalTextStyle(
                   fontSize: FontSize.sp_11, color: AppColors.black)),
         ),
