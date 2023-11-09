@@ -24,7 +24,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(WidthDimensions.defaultWidth, HeightDimensions.deviceHeight),
+      designSize: const Size(
+          WidthDimensions.defaultWidth, HeightDimensions.deviceHeight),
       minTextAdapt: false,
       ensureScreenSize: true,
       useInheritedMediaQuery: true,
@@ -40,4 +41,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

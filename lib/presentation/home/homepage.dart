@@ -9,7 +9,6 @@ import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
-import 'package:ozstaff/presentation/shift/shift.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -178,14 +177,14 @@ class _HomePageState extends State<HomePage> {
                               ],
                             ),
                           ),
-                          if (tempFlag)
+                          if (getController.upcomingShifts.isNotEmpty)
                             VerticalSpacing(height: HeightDimensions.h_10),
-                          if (tempFlag)
+                          if (getController.upcomingShifts.isNotEmpty)
                             OZTextWidget(
                                 title: 'Upcoming Shift',
                                 style: AppTextStyle.themeBoldSixTextStyle(
                                     fontSize: FontSize.sp_14)),
-                          if (tempFlag)
+                          if (getController.upcomingShifts.isNotEmpty)
                             Stack(
                               children: [
                                 Positioned(
@@ -223,7 +222,14 @@ class _HomePageState extends State<HomePage> {
                                           Row(
                                             children: [
                                               OZTextWidget(
-                                                  title: 'Mon, 19 Jul',
+                                                  title: getController
+                                                          .upcomingShifts
+                                                          .first
+                                                          .createdAt
+                                                          ?.toDateString(
+                                                              DateFormats
+                                                                  .eDDMMM) ??
+                                                      '',
                                                   style: AppTextStyle
                                                       .themeBoldSixTextStyle(
                                                     fontSize: FontSize.sp_22,
@@ -246,7 +252,8 @@ class _HomePageState extends State<HomePage> {
                                                 ),
                                                 child: Center(
                                                   child: OZTextWidget(
-                                                      title: '9 hrs',
+                                                      title:
+                                                          '${getController.upcomingShifts.first.workDuration ?? 0} hrs',
                                                       style: AppTextStyle
                                                           .normalTextStyle(
                                                               FontSize.sp_13,
@@ -269,7 +276,9 @@ class _HomePageState extends State<HomePage> {
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_5),
                                           OZTextWidget(
-                                              title: '09:00 AM to 06:00 PM',
+                                              title: getController.getWorkTime(
+                                                  getController
+                                                      .ongoingShifts.first),
                                               style:
                                                   AppTextStyle.normalTextStyle(
                                                       FontSize.sp_12,
@@ -293,7 +302,11 @@ class _HomePageState extends State<HomePage> {
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_5),
                                           OZTextWidget(
-                                              title: 'Port Melbourne',
+                                              title: getController
+                                                      .upcomingShifts
+                                                      .first
+                                                      .siteAddress ??
+                                                  '',
                                               style:
                                                   AppTextStyle.normalTextStyle(
                                                       FontSize.sp_12,
@@ -302,37 +315,38 @@ class _HomePageState extends State<HomePage> {
                                       ),
                                       VerticalSpacing(
                                           height: HeightDimensions.h_15),
-                                      GestureDetector(
-                                        onTap: () {
-                                          showDialog(
-                                              context: context,
-                                              builder: (context) {
-                                                return const OzStaffImageDialog(
-                                                  title: 'Check-Start Alert',
-                                                  doubleEnable: true,
-                                                );
-                                              });
-                                        },
-                                        child: OzContainer(
-                                          decoration: BoxDecoration(
-                                              color: AppColors.appColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                      HeightDimensions.h_10)),
-                                          padding: EdgeInsets.only(
-                                              top: HeightDimensions.h_10,
-                                              bottom: HeightDimensions.h_10,
-                                              left: WidthDimensions.w_25,
-                                              right: WidthDimensions.w_25),
-                                          child: OZTextWidget(
-                                            title: 'Clock In',
-                                            style: AppTextStyle
-                                                .themeBoldNormalTextStyle(
-                                                    fontSize: FontSize.sp_12,
-                                                    color: AppColors.white),
+                                      if (tempFlag)
+                                        GestureDetector(
+                                          onTap: () {
+                                            showDialog(
+                                                context: context,
+                                                builder: (context) {
+                                                  return const OzStaffImageDialog(
+                                                    title: 'Check-Start Alert',
+                                                    doubleEnable: true,
+                                                  );
+                                                });
+                                          },
+                                          child: OzContainer(
+                                            decoration: BoxDecoration(
+                                                color: AppColors.appColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        HeightDimensions.h_10)),
+                                            padding: EdgeInsets.only(
+                                                top: HeightDimensions.h_10,
+                                                bottom: HeightDimensions.h_10,
+                                                left: WidthDimensions.w_25,
+                                                right: WidthDimensions.w_25),
+                                            child: OZTextWidget(
+                                              title: 'Clock In',
+                                              style: AppTextStyle
+                                                  .themeBoldNormalTextStyle(
+                                                      fontSize: FontSize.sp_12,
+                                                      color: AppColors.white),
+                                            ),
                                           ),
                                         ),
-                                      ),
                                     ],
                                   ),
                                 ),
@@ -483,14 +497,14 @@ class _HomePageState extends State<HomePage> {
                                 ],
                               ),
                             ),
-                          if (tempFlag)
+                          if (getController.nextShifts.isNotEmpty)
                             VerticalSpacing(height: HeightDimensions.h_20),
-                          if (tempFlag)
+                          if (getController.nextShifts.isNotEmpty)
                             OZTextWidget(
                                 title: 'Next Shift',
                                 style: AppTextStyle.themeBoldSixTextStyle(
                                     fontSize: FontSize.sp_14)),
-                          if (tempFlag)
+                          if (getController.nextShifts.isNotEmpty)
                             OzContainer(
                               padding: EdgeInsets.only(
                                   top: HeightDimensions.h_15,
@@ -514,7 +528,11 @@ class _HomePageState extends State<HomePage> {
                                       Row(
                                         children: [
                                           OZTextWidget(
-                                              title: 'Mon, 19 Jul',
+                                              title: getController.nextShifts
+                                                      .first.createdAt
+                                                      ?.toDateString(
+                                                          DateFormats.eDDMMM) ??
+                                                  '',
                                               style: AppTextStyle
                                                   .themeBoldNormalTextStyle(
                                                 fontSize: FontSize.sp_22,
@@ -536,7 +554,8 @@ class _HomePageState extends State<HomePage> {
                                             ),
                                             child: Center(
                                               child: OZTextWidget(
-                                                  title: '9 hrs',
+                                                  title:
+                                                      '${getController.nextShifts.first.workDuration ?? 0} hrs',
                                                   style: AppTextStyle
                                                       .normalTextStyle(
                                                           FontSize.sp_13,
@@ -560,7 +579,8 @@ class _HomePageState extends State<HomePage> {
                                         HorizontalSpacing(
                                             width: WidthDimensions.w_5),
                                         OZTextWidget(
-                                            title: '09:00 AM to 06:00 PM',
+                                            title: getController.getWorkTime(
+                                                getController.nextShifts.first),
                                             style: AppTextStyle.normalTextStyle(
                                                 FontSize.sp_12,
                                                 AppColors.black)),
@@ -583,7 +603,9 @@ class _HomePageState extends State<HomePage> {
                                         HorizontalSpacing(
                                             width: WidthDimensions.w_5),
                                         OZTextWidget(
-                                            title: 'Port Melbourne',
+                                            title: getController.nextShifts
+                                                    .first.siteAddress ??
+                                                '',
                                             style: AppTextStyle.normalTextStyle(
                                                 FontSize.sp_12,
                                                 AppColors.black)),

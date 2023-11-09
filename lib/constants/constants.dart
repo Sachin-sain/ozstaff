@@ -55,6 +55,7 @@ class ControllerBuilders {
   static String ticketController = 'TicketController';
   static String notificationController = 'NotificationController';
   static String createTicketController = 'CreateTicketController';
+  static String shiftDetailsController = 'ShiftDetailsController';
 }
 
 class DateFormats {
@@ -62,4 +63,7 @@ class DateFormats {
   static String ddMMMWithSpace = 'dd MMM';
   static String eeeDdMMMyyyy = 'EEEE dd MMM yyyy';
   static String ddMMMyyyy = 'dd MMM yyyy';
+  static String eDDMMM = 'E, dd MMM';
+    static String hhmma = 'hh:mm a';
+
 }

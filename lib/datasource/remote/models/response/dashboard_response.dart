@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
+
 DashboardResponse dashboardResponseFromJson(String str) =>
     DashboardResponse.fromJson(json.decode(str));
 
@@ -18,20 +20,42 @@ class DashboardResponse {
 }
 
 class DashboardData {
-  final List<ShiftRequest>? shiftRequest;
+  final List<RequestedShift>? shiftRequest;
+  final List<RequestedShift>? upcomingShifts;
+  final List<RequestedShift>? ongoingShift;
+  final List<RequestedShift>? nextShift;
 
-  DashboardData({this.shiftRequest});
+  DashboardData(
+      {this.shiftRequest,
+      this.upcomingShifts,
+      this.ongoingShift,
+      this.nextShift});
 
   factory DashboardData.fromJson(Map<String, dynamic> json) => DashboardData(
         shiftRequest: json["shift_requests"] == null
             ? []
-            : List<ShiftRequest>.from(
-                json["shift_requests"]!.map((x) => ShiftRequest.fromJson(x)),
+            : List<RequestedShift>.from(
+                json["shift_requests"]!.map((x) => RequestedShift.fromJson(x)),
+              ),
+        upcomingShifts: json["upcoming_shifts"] == null
+            ? []
+            : List<RequestedShift>.from(
+                json["upcoming_shifts"]!.map((x) => RequestedShift.fromJson(x)),
+              ),
+        ongoingShift: json["on_going_Shifts"] == null
+            ? []
+            : List<RequestedShift>.from(
+                json["on_going_Shifts"]!.map((x) => RequestedShift.fromJson(x)),
+              ),
+        nextShift: json["next_shift"] == null
+            ? []
+            : List<RequestedShift>.from(
+                json["next_shift"]!.map((x) => RequestedShift.fromJson(x)),
               ),
       );
 }
 
-class ShiftRequest {
+class RequestedShift {
   final int? id;
   final String? companyName;
   final String? address;
@@ -55,7 +79,7 @@ class ShiftRequest {
   final String? batch;
   final int? workDuration;
 
-  ShiftRequest({
+  RequestedShift({
     this.id,
     this.companyName,
     this.address,
@@ -80,7 +104,7 @@ class ShiftRequest {
     this.batch,
   });
 
-  factory ShiftRequest.fromJson(Map<String, dynamic> json) => ShiftRequest(
+  factory RequestedShift.fromJson(Map<String, dynamic> json) => RequestedShift(
         id: json["id"],
         companyName: json["company_name"],
         address: json["address"],

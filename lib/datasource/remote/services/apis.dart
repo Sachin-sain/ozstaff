@@ -16,4 +16,6 @@ class Apis {
   static const createTicket = '$baseUrl/create-ticket';
   static const tickets = '$baseUrl/tickets';
   static const dashBoard = '$baseUrl/dashboard';
+  static const changeShiftStatus = '$baseUrl/change-shift-status/';
+  static const getWeekShifts = '$baseUrl/get-week-shifts';
 }

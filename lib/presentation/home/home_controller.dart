@@ -4,8 +4,10 @@ import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
+import 'package:ozstaff/datasource/remote/models/request/change_shift_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/dashboard_response.dart';
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
+import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/dashboard_repository.impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
@@ -18,7 +20,10 @@ class HomeController extends GetxController {
   final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
   final DashboardRepositoryImpl dashboardRepositoryImpl =
       DashboardRepositoryImpl();
-  List<ShiftRequest> shifts = [];
+  List<RequestedShift> shifts = [];
+  List<WeeklyShift> upcomingShifts = [];
+  List<WeeklyShift> ongoingShifts = [];
+  List<WeeklyShift> nextShifts = [];
 
   List<Job> jobsList = [];
   bool isLoading = false;
@@ -26,9 +31,19 @@ class HomeController extends GetxController {
       LocalStorage.getString(GetXStorageConstants.availability) == '2'
           ? true
           : false;
+  String getWorkTime(WeeklyShift shift) {
+    final startTime = shift.shiftStart?.toDateString(DateFormats.hhmma) ?? '';
+    final endTime = shift.shiftEnd?.toDateString(DateFormats.hhmma) ?? '';
+    return '$startTime to $endTime';
+  }
 
   fetchDashboard(BuildContext context) async {
+    isLoading = true;
+    update([ControllerBuilders.homeController]);
+
     var data = await dashboardRepositoryImpl.getDashoard();
+    isLoading = false;
+
     data.fold((l) {
       if (l is ServerFailure) {
         ToastUtils.showCustomToast(context, l.message, false);
@@ -39,9 +54,40 @@ class HomeController extends GetxController {
       }
     }, (r) {
       shifts = r.data?.shiftRequest ?? [];
+      // upcomingShifts = r.data?.upcomingShifts ?? [];
+      // nextShifts = r.data?.nextShift ?? [];
+      // ongoingShifts = r.data?.ongoingShift ?? [];
       update([ControllerBuilders.homeController]);
     });
     update([ControllerBuilders.homeController]);
+  }
+
+  updateShift(BuildContext context, String status, String shiftId) async {
+    isLoading = true;
+    update([ControllerBuilders.shiftDetailsController]);
+
+    var data =
+        await dashboardRepositoryImpl.changeShiftStatus(ChangeShiftRequest(
+      status: status,
+      shiftId: shiftId,
+    ));
+    isLoading = false;
+
+    data.fold((l) {
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message, false);
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.shiftDetailsController]);
+      }
+    }, (r) {
+      ToastUtils.showCustomToast(context, r.message ?? '', true);
+      fetchDashboard(context);
+      Get.back();
+      update([ControllerBuilders.shiftDetailsController]);
+    });
+    update([ControllerBuilders.shiftDetailsController]);
   }
 
   changeAvailability(BuildContext context, String status, String reason) async {

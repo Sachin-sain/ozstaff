@@ -42,7 +42,7 @@ class AppTextStyle {
     return GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,
         color: color ?? Colors.black,
-        fontWeight: FontWeight.w500);
+        fontWeight: FontWeight.w600);
   }
 
   static TextStyle themeBoldInterTextStyle({double? fontSize, Color? color}) {
