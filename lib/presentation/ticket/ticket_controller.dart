@@ -41,7 +41,8 @@ class TicketController extends GetxController {
 
   putImage() async {
     isLoading = true;
-    var data = await restClient.post(url: Apis.uploadFile, request: part.upload(image));
+    var data = await restClient.post(
+        url: Apis.uploadFile, request: part.upload(image));
     data.fold((l) {
       if (l is ServerFailure) {
         if (l.type == ExceptionType.logout) {
@@ -55,83 +56,70 @@ class TicketController extends GetxController {
     update([ControllerBuilders.createTicketController]);
   }
 
-  void showCupertinoSheet(BuildContext context) {
-    showCupertinoModalPopup(
-      context: context,
-      builder: (BuildContext context) {
-        return CupertinoActionSheet(
-          actions: [
-            GestureDetector(
-              onTap: () {
-                openImagePicker(context,ImageSource.camera);
-              },
-                child: Padding(
-                  padding:  EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15),
-                  child: OZTextWidget(title: 'Camera', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
-                )),
-            GestureDetector(
-              onTap: () {
-                openImagePicker(context,ImageSource.gallery);
-              },
-                child: Padding(
-                  padding:  EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15),
-                  child: OZTextWidget(title: 'Gallery', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
-                )),
-            GestureDetector(
-              onTap: () {
-                getVideo(context);
-              },
-                child: Padding(
-                  padding:  EdgeInsets.only(top: HeightDimensions.h_15,bottom: HeightDimensions.h_15,left: WidthDimensions.w_15),
-                  child: OZTextWidget(title: 'Video', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
-                )),
-          ],
-          cancelButton: CupertinoActionSheetAction(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child:  OZTextWidget(title: 'Cancel', style: AppTextStyle.normalTextStyle(FontSize.sp_14, AppColors.black)),
-          ),
-        );
-      },
-    );
+  uploadImage(BuildContext context, File file) async {
+    isLoading = true;
+    var data = await ticketRepositoryImpl.uploadImage(file);
+    data.fold((l) {
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message, false);
+
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.createTicketController]);
+      }
+    }, (r) {
+      isLoading = false;
+      final fileData = r.data;
+      attachFiles.add(Attach(
+          name: fileData?.fileName ?? '',
+          size: '1.8mb',
+          url: fileData?.fileUrl ?? ''));
+
+      update([ControllerBuilders.createTicketController]);
+    });
+    update([ControllerBuilders.createTicketController]);
   }
 
-  Future<void> openImagePicker(BuildContext context,ImageSource source) async {
+  Future<void> openImagePicker(BuildContext context, ImageSource source) async {
     final XFile? pickedImage = await _picker.pickImage(source: source);
     if (pickedImage != null) {
       image = File(pickedImage.path);
-      String imagePath = pickedImage.name;
-      List<String> parts = imagePath.split('image_picker_');
-      if (parts.length >= 2) {
-        String fileName = parts[1];
-        attachFiles.add(Attach(name: fileName, size: '1.8mb'));
-        putImage();
-        update([ControllerBuilders.createTicketController]);
+      if (image != null && context.mounted) {
+        uploadImage(context, image!);
       }
-      Navigator.pop(context);
+      // String imagePath = pickedImage.name;
+      // List<String> parts = imagePath.split('image_picker_');
+      // if (parts.length >= 2) {
+      //   String fileName = parts[1];
+      //   attachFiles.add(Attach(name: fileName, size: '1.8mb'));
+      //   putImage();
+      //   update([ControllerBuilders.createTicketController]);
+      // }
+      Get.back();
     }
     update([ControllerBuilders.createTicketController]);
   }
 
   Future<void> getVideo(BuildContext context) async {
-    final XFile? pickedImage = await _picker.pickVideo(source: ImageSource.gallery);
+    final XFile? pickedImage =
+        await _picker.pickVideo(source: ImageSource.gallery);
     if (pickedImage != null) {
       image = File(pickedImage.path);
       String imagePath = pickedImage.name;
       List<String> parts = imagePath.split('image_picker_');
       if (parts.length >= 2) {
         String fileName = parts[1];
-        attachFiles.add(Attach(name: fileName, size: '1.8mb'));
+        attachFiles.add(Attach(name: fileName, size: '1.8mb', url: ''));
         putImage();
         update([ControllerBuilders.createTicketController]);
       }
-      Navigator.pop(context);
+      Get.back();
     }
     update([ControllerBuilders.createTicketController]);
   }
 
-  onRemove(int index){
+  onRemove(int index) {
     attachFiles.removeAt(index);
     update([ControllerBuilders.createTicketController]);
   }
@@ -228,7 +216,11 @@ class TicketController extends GetxController {
 class Attach {
   final String? size;
   final String? name;
+  final String? url;
 
-  Attach({required this.size, required this.name,});
-
+  Attach({
+    required this.size,
+    required this.name,
+    required this.url,
+  });
 }

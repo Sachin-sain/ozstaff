@@ -46,6 +46,14 @@ extension DateFormating on DateTime {
   ) {
     return DateFormat(toFormat).format(this);
   }
+
+  /// Returns the difference (in full days) between the provided date and today.
+  int calculateDifference() {
+    DateTime now = DateTime.now();
+    return DateTime(year, month, day)
+        .difference(DateTime(now.year, now.month, now.day))
+        .inDays;
+  }
 }
 
 extension DateTimeExtension on DateTime {

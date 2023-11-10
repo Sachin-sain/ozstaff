@@ -54,6 +54,8 @@ dependencies:
   url_launcher: ^6.2.1
   video_player: ^2.7.2
   easy_image_viewer: ^1.2.1
+  map_launcher: ^3.0.1
+  http_parser: ^4.0.2
 
 dev_dependencies:
   flutter_test:

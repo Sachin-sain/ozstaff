@@ -1,11 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart' as Dio;
-import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/services/base_client.dart';
 import 'package:ozstaff/datasource/remote/services/base_services.dart';
+import 'package:http_parser/http_parser.dart';
 
 class RestClient implements BaseService {
   var dioInstance = BaseNetworkClient();
@@ -96,5 +97,35 @@ class RestClient implements BaseService {
       }
     }
     throw Dio.ServerException(Constants.someThingWentWrong);
+  }
+
+  @override
+  Future uploadImage({required String url, required File file}) async {
+    String fileName = file.path.split('/').last;
+    FormData formData = FormData.fromMap({
+      "file": await MultipartFile.fromFile(
+        file.path, filename: fileName,
+        contentType: MediaType("image", "jpeg"), //important
+      ),
+    });
+    try {
+      final response =
+          await dioInstance.getNetworkClient.post(url, data: formData);
+      return response.data;
+    } catch (e) {
+      if (e is DioError) {
+        if (e.response?.statusCode == 401) {
+          throw Dio.LogoutException(Constants.logoutMessage);
+        } else {
+          Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
+          final String message = errorResponse['message'];
+          throw Dio.ServerException(message);
+        }
+      }
+      if (kDebugMode) {
+        print(e);
+      }
+      throw Dio.ServerException(Constants.someThingWentWrong);
+    }
   }
 }

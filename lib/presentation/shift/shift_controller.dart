@@ -16,12 +16,14 @@ class ShiftController extends GetxController {
   List<WeeklyShift> previousWeek = [];
   List<WeeklyShift> currentWeek = [];
   List<WeeklyShift> nextWeek = [];
+  final listScrollController = ScrollController();
 
   bool previous = false;
   bool current = true;
   bool next = false;
 
   onPrevious() {
+    scrollToLatestTicket();
     previous = true;
     current = false;
     next = false;
@@ -29,6 +31,7 @@ class ShiftController extends GetxController {
   }
 
   onCurrent() {
+    scrollToLatestTicket();
     previous = false;
     current = true;
     next = false;
@@ -36,6 +39,7 @@ class ShiftController extends GetxController {
   }
 
   onNext() {
+    scrollToLatestTicket();
     previous = false;
     current = false;
     next = true;
@@ -51,37 +55,22 @@ class ShiftController extends GetxController {
     return nextWeek;
   }
 
+  bool isCompletedShift(WeeklyShift shift) {
+    final days = shift.shiftEnd?.calculateDifference() ?? 0;
+    return days < 0;
+  }
+
   String getWorkTime(WeeklyShift shift) {
     final startTime = shift.shiftStart?.toDateString(DateFormats.hhmma) ?? '';
     final endTime = shift.shiftEnd?.toDateString(DateFormats.hhmma) ?? '';
     return '$startTime to $endTime';
   }
 
-  RequestedShift getFormattedShifts(WeeklyShift shift) {
-    return RequestedShift(
-      id: shift.id,
-      companyName: shift.companyName,
-      address: shift.address,
-      departmentName: shift.departmentName,
-      industry: shift.industry,
-      position: shift.position,
-      siteName: shift.siteName,
-      siteShowAddress: shift.siteAddress,
-      siteLatitude: shift.siteLatitude,
-      siteLongitude: shift.siteLongitude,
-      masterShiftId: shift.masterShiftId,
-      shiftStart: shift.shiftStart,
-      shiftEnd: shift.shiftEnd,
-      shiftLatitude: shift.shiftLatitude,
-      shiftLongitude: shift.shiftLongitude,
-      createdDate: shift.createdAt,
-      updatedAt: shift.updatedAt,
-      shiftBreak: shift.shiftBreak,
-      workDuration: shift.workDuration,
-      isShiftAccepted: shift.isShiftAccepted,
-      status: shift.status,
-      batch: shift.batch,
-    );
+  void scrollToLatestTicket() {
+    if (listScrollController.hasClients) {
+      final position = listScrollController.position.minScrollExtent;
+      listScrollController.jumpTo(position);
+    }
   }
 
   fetchShifts(BuildContext context) async {

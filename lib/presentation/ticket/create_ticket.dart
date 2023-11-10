@@ -1,6 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:dio/dio.dart' as Dio;
+import 'package:image_picker/image_picker.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/constants.dart';
@@ -137,7 +139,7 @@ class CreateTicket extends StatelessWidget {
                             alignment: Alignment.centerRight,
                             child: GestureDetector(
                               onTap: () {
-                                controller.showCupertinoSheet(context);
+                                showCupertinoSheet(context, controller);
                               },
                               child: SizedBox(
                                 height: HeightDimensions.h_60,
@@ -150,70 +152,95 @@ class CreateTicket extends StatelessWidget {
                             children: [
                               VerticalSpacing(height: HeightDimensions.h_10),
                               ListView.builder(
-                                physics: const NeverScrollableScrollPhysics(),
-                                shrinkWrap: true,
-                                itemCount: controller.attachFiles.length,
-                                  itemBuilder: (c,i) {
-                                return OzContainer(
-                                  margin: EdgeInsets.only(
-                                    bottom: HeightDimensions.h_10
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.borderColorLight,
-                                    borderRadius: BorderRadius.circular(HeightDimensions.h_10)
-                                  ),
-                                  padding: EdgeInsets.only(
-                                    top: HeightDimensions.h_8,
-                                    bottom: HeightDimensions.h_8,
-                                    left: WidthDimensions.w_10,
-                                    right: WidthDimensions.w_10
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      SizedBox(
-                                        height: HeightDimensions.h_30,
-                                          width: HeightDimensions.h_30,
-                                          child: Image.asset(Images.folder)),
-                                      Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  shrinkWrap: true,
+                                  itemCount: controller.attachFiles.length,
+                                  itemBuilder: (c, i) {
+                                    return OzContainer(
+                                      margin: EdgeInsets.only(
+                                          bottom: HeightDimensions.h_10),
+                                      decoration: BoxDecoration(
+                                          color: AppColors.borderColorLight,
+                                          borderRadius: BorderRadius.circular(
+                                              HeightDimensions.h_10)),
+                                      padding: EdgeInsets.only(
+                                          top: HeightDimensions.h_8,
+                                          bottom: HeightDimensions.h_8,
+                                          left: WidthDimensions.w_10,
+                                          right: WidthDimensions.w_10),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
                                         children: [
                                           SizedBox(
-                                            width: WidthDimensions.w_250,
-                                            child: OZTextWidget(
-                                              softWrap: false,
-                                              textOverflow: TextOverflow.ellipsis,
-                                                title: controller.attachFiles[i].name ?? 'null',
-                                                style: AppTextStyle.normalTextStyle(FontSize.sp_13,
-                                                    AppColors.black)),
+                                              height: HeightDimensions.h_30,
+                                              width: WidthDimensions.w_30,
+                                              child:
+                                                  Image.asset(Images.folder)),
+                                          SizedBox(
+                                            width: WidthDimensions.w_10,
                                           ),
-                                          OZTextWidget(
-                                              title: controller.attachFiles[i].size ?? 'null',
-                                              style: AppTextStyle.normalTextStyle(FontSize.sp_11,
-                                                  AppColors.black)),
+                                          Flexible(
+                                            fit: FlexFit.tight,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                SizedBox(
+                                                  width: WidthDimensions.w_250,
+                                                  child: OZTextWidget(
+                                                      softWrap: false,
+                                                      textOverflow:
+                                                          TextOverflow.ellipsis,
+                                                      title: controller
+                                                              .attachFiles[i]
+                                                              .name ??
+                                                          'null',
+                                                      style: AppTextStyle
+                                                          .normalTextStyle(
+                                                              FontSize.sp_10,
+                                                              AppColors.black)),
+                                                ),
+                                                OZTextWidget(
+                                                    title: controller
+                                                            .attachFiles[i]
+                                                            .size ??
+                                                        'null',
+                                                    style: AppTextStyle
+                                                        .normalTextStyle(
+                                                            FontSize.sp_10,
+                                                            AppColors.black)),
+                                              ],
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: WidthDimensions.w_10,
+                                          ),
+                                          GestureDetector(
+                                            onTap: () {
+                                              controller.onRemove(i);
+                                            },
+                                            child: OzContainer(
+                                              height: HeightDimensions.h_20,
+                                              width: HeightDimensions.h_20,
+                                              padding: EdgeInsets.all(
+                                                  HeightDimensions.h_2),
+                                              decoration: const BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color:
+                                                      AppColors.appColorLight),
+                                              child: const Center(
+                                                  child: Icon(Icons.close,
+                                                      color: AppColors.white,
+                                                      size: 12)),
+                                            ),
+                                          )
                                         ],
                                       ),
-                                      GestureDetector(
-                                        onTap: (){
-                                          controller.onRemove(i);
-                                        },
-                                        child: OzContainer(
-                                          height: HeightDimensions.h_20,
-                                          width: HeightDimensions.h_20,
-                                          padding: EdgeInsets.all(HeightDimensions.h_2),
-                                          decoration: const BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: AppColors.appColorLight
-                                          ),
-                                          child: const Center(child: Icon(
-                                            Icons.close,color: AppColors.white, size: 12)),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                );
-                              })
+                                    );
+                                  })
                             ],
                           )
                         ],
@@ -230,4 +257,69 @@ class CreateTicket extends StatelessWidget {
       },
     );
   }
+}
+
+void showCupertinoSheet(BuildContext context, TicketController controller) {
+  showCupertinoModalPopup(
+    context: context,
+    builder: (BuildContext context) {
+      return CupertinoActionSheet(
+        actions: [
+          GestureDetector(
+              onTap: () {
+                Get.back();
+                controller.openImagePicker(context, ImageSource.camera);
+              },
+              child: Padding(
+                padding: EdgeInsets.only(
+                    top: HeightDimensions.h_15,
+                    bottom: HeightDimensions.h_15,
+                    left: WidthDimensions.w_15),
+                child: OZTextWidget(
+                    title: 'Camera',
+                    style: AppTextStyle.normalTextStyle(
+                        FontSize.sp_14, AppColors.black)),
+              )),
+          GestureDetector(
+              onTap: () {
+                controller.openImagePicker(context, ImageSource.gallery);
+              },
+              child: Padding(
+                padding: EdgeInsets.only(
+                    top: HeightDimensions.h_15,
+                    bottom: HeightDimensions.h_15,
+                    left: WidthDimensions.w_15),
+                child: OZTextWidget(
+                    title: 'Gallery',
+                    style: AppTextStyle.normalTextStyle(
+                        FontSize.sp_14, AppColors.black)),
+              )),
+          GestureDetector(
+              onTap: () {
+                Get.back();
+                controller.getVideo(context);
+              },
+              child: Padding(
+                padding: EdgeInsets.only(
+                    top: HeightDimensions.h_15,
+                    bottom: HeightDimensions.h_15,
+                    left: WidthDimensions.w_15),
+                child: OZTextWidget(
+                    title: 'Video',
+                    style: AppTextStyle.normalTextStyle(
+                        FontSize.sp_14, AppColors.black)),
+              )),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () {
+            Get.back();
+          },
+          child: OZTextWidget(
+              title: 'Cancel',
+              style: AppTextStyle.normalTextStyle(
+                  FontSize.sp_14, AppColors.black)),
+        ),
+      );
+    },
+  );
 }

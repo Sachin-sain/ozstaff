@@ -10,6 +10,7 @@ import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
+import 'package:ozstaff/widgets/calender_view.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
@@ -177,145 +178,149 @@ class _HomePageState extends State<HomePage> {
                               ],
                             ),
                           ),
-                          if (getController.upcomingShifts.isNotEmpty)
-                            VerticalSpacing(height: HeightDimensions.h_10),
-                          if (getController.upcomingShifts.isNotEmpty)
+                          //const CalenderView(),
+                          if (getController.upcomingShift != null)
+                            VerticalSpacing(height: HeightDimensions.h_20),
+                          if (getController.upcomingShift != null)
                             OZTextWidget(
                                 title: 'Upcoming Shift',
                                 style: AppTextStyle.themeBoldSixTextStyle(
                                     fontSize: FontSize.sp_14)),
-                          if (getController.upcomingShifts.isNotEmpty)
+                          if (getController.upcomingShift != null)
                             Stack(
                               children: [
-                                Positioned(
-                                  bottom: HeightDimensions.h_5,
-                                  right: -HeightDimensions.h_3,
-                                  child: SizedBox(
-                                    height: HeightDimensions.h_50,
-                                    child: Image.asset(Images.directions),
-                                  ),
-                                ),
-                                OzContainer(
-                                  padding: EdgeInsets.only(
-                                      top: HeightDimensions.h_15,
-                                      bottom: HeightDimensions.h_15,
-                                      left: WidthDimensions.w_15,
-                                      right: WidthDimensions.w_15),
-                                  margin: EdgeInsets.only(
-                                      top: HeightDimensions.h_8),
-                                  width: double.infinity,
-                                  decoration: BoxDecoration(
-                                      color:
-                                          AppColors.appColor.withOpacity(0.1),
-                                      border: Border.all(
-                                          color: AppColors.appColor,
-                                          width: 0.3),
-                                      borderRadius: BorderRadius.circular(20)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              OZTextWidget(
-                                                  title: getController
-                                                          .upcomingShifts
-                                                          .first
-                                                          .createdAt
-                                                          ?.toDateString(
-                                                              DateFormats
-                                                                  .eDDMMM) ??
-                                                      '',
-                                                  style: AppTextStyle
-                                                      .themeBoldSixTextStyle(
-                                                    fontSize: FontSize.sp_22,
-                                                  )),
-                                              HorizontalSpacing(
-                                                  width: WidthDimensions.w_15),
-                                              OzContainer(
-                                                margin: EdgeInsets.only(
-                                                    top: HeightDimensions.h_5),
-                                                padding: EdgeInsets.only(
-                                                    left: WidthDimensions.w_8,
-                                                    right: WidthDimensions.w_8,
-                                                    top: HeightDimensions.h_2,
-                                                    bottom:
-                                                        HeightDimensions.h_2),
-                                                decoration: BoxDecoration(
-                                                  color: AppColors.appColor,
-                                                  borderRadius:
-                                                      BorderRadius.circular(4),
-                                                ),
-                                                child: Center(
-                                                  child: OZTextWidget(
-                                                      title:
-                                                          '${getController.upcomingShifts.first.workDuration ?? 0} hrs',
-                                                      style: AppTextStyle
-                                                          .normalTextStyle(
-                                                              FontSize.sp_13,
-                                                              AppColors.white)),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                          //const Icon(Icons.more_horiz),
-                                        ],
-                                      ),
-                                      VerticalSpacing(
-                                          height: HeightDimensions.h_10),
-                                      Row(
-                                        children: [
-                                          SizedBox(
-                                              height: HeightDimensions.h_15,
-                                              width: HeightDimensions.h_15,
-                                              child: Image.asset(Images.watch)),
-                                          HorizontalSpacing(
-                                              width: WidthDimensions.w_5),
-                                          OZTextWidget(
-                                              title: getController.getWorkTime(
-                                                  getController
-                                                      .ongoingShifts.first),
-                                              style:
-                                                  AppTextStyle.normalTextStyle(
-                                                      FontSize.sp_12,
-                                                      AppColors.black)),
-                                          HorizontalSpacing(
-                                              width: WidthDimensions.w_10),
-                                          OzContainer(
-                                            height: HeightDimensions.h_10,
-                                            width: 1,
-                                            decoration: BoxDecoration(
-                                                color: AppColors.black
-                                                    .withOpacity(0.3)),
-                                          ),
-                                          HorizontalSpacing(
-                                              width: WidthDimensions.w_10),
-                                          SizedBox(
-                                              height: HeightDimensions.h_15,
-                                              width: HeightDimensions.h_15,
-                                              child:
-                                                  Image.asset(Images.location)),
-                                          HorizontalSpacing(
-                                              width: WidthDimensions.w_5),
-                                          OZTextWidget(
-                                              title: getController
-                                                      .upcomingShifts
-                                                      .first
-                                                      .siteAddress ??
-                                                  '',
-                                              style:
-                                                  AppTextStyle.normalTextStyle(
-                                                      FontSize.sp_12,
-                                                      AppColors.black)),
-                                        ],
-                                      ),
-                                      VerticalSpacing(
-                                          height: HeightDimensions.h_15),
-                                      if (tempFlag)
+                                GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(AppRoutes.shiftDetail,
+                                        arguments: {
+                                          'shift': getController.upcomingShift
+                                        });
+                                  },
+                                  child: OzContainer(
+                                    padding: EdgeInsets.only(
+                                        top: HeightDimensions.h_15,
+                                        bottom: HeightDimensions.h_15,
+                                        left: WidthDimensions.w_15,
+                                        right: WidthDimensions.w_15),
+                                    margin: EdgeInsets.only(
+                                        top: HeightDimensions.h_8),
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                        color:
+                                            AppColors.appColor.withOpacity(0.1),
+                                        border: Border.all(
+                                            color: AppColors.appColor,
+                                            width: 0.3),
+                                        borderRadius:
+                                            BorderRadius.circular(20)),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                OZTextWidget(
+                                                    title: getController
+                                                            .upcomingShift
+                                                            ?.shiftStart
+                                                            ?.toDateString(
+                                                                DateFormats
+                                                                    .eDDMMM) ??
+                                                        '',
+                                                    style: AppTextStyle
+                                                        .themeBoldSixTextStyle(
+                                                      fontSize: FontSize.sp_20,
+                                                    )),
+                                                HorizontalSpacing(
+                                                    width:
+                                                        WidthDimensions.w_15),
+                                                OzContainer(
+                                                  margin: EdgeInsets.only(
+                                                      top:
+                                                          HeightDimensions.h_5),
+                                                  padding: EdgeInsets.only(
+                                                      left: WidthDimensions.w_8,
+                                                      right:
+                                                          WidthDimensions.w_8,
+                                                      top: HeightDimensions.h_2,
+                                                      bottom:
+                                                          HeightDimensions.h_2),
+                                                  decoration: BoxDecoration(
+                                                    color: AppColors.appColor,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            4),
+                                                  ),
+                                                  child: Center(
+                                                    child: OZTextWidget(
+                                                        title:
+                                                            '${getController.upcomingShift?.workDuration ?? 0} hrs',
+                                                        style: AppTextStyle
+                                                            .normalTextStyle(
+                                                                FontSize.sp_13,
+                                                                AppColors
+                                                                    .white)),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                            //const Icon(Icons.more_horiz),
+                                          ],
+                                        ),
+                                        VerticalSpacing(
+                                            height: HeightDimensions.h_10),
+                                        Row(
+                                          children: [
+                                            SizedBox(
+                                                height: HeightDimensions.h_15,
+                                                width: HeightDimensions.h_15,
+                                                child:
+                                                    Image.asset(Images.watch)),
+                                            HorizontalSpacing(
+                                                width: WidthDimensions.w_5),
+                                            OZTextWidget(
+                                                title: getController
+                                                    .getWorkTime(getController
+                                                        .upcomingShift!),
+                                                style: AppTextStyle
+                                                    .normalTextStyle(
+                                                        FontSize.sp_12,
+                                                        AppColors.black)),
+                                            HorizontalSpacing(
+                                                width: WidthDimensions.w_10),
+                                            OzContainer(
+                                              height: HeightDimensions.h_10,
+                                              width: 1,
+                                              decoration: BoxDecoration(
+                                                  color: AppColors.black
+                                                      .withOpacity(0.3)),
+                                            ),
+                                            HorizontalSpacing(
+                                                width: WidthDimensions.w_10),
+                                            SizedBox(
+                                                height: HeightDimensions.h_15,
+                                                width: HeightDimensions.h_15,
+                                                child: Image.asset(
+                                                    Images.location)),
+                                            HorizontalSpacing(
+                                                width: WidthDimensions.w_5),
+                                            OZTextWidget(
+                                                title: getController
+                                                        .upcomingShift
+                                                        ?.siteAddress ??
+                                                    '',
+                                                style: AppTextStyle
+                                                    .normalTextStyle(
+                                                        FontSize.sp_12,
+                                                        AppColors.black)),
+                                          ],
+                                        ),
+                                        VerticalSpacing(
+                                            height: HeightDimensions.h_15),
                                         GestureDetector(
                                           onTap: () {
                                             showDialog(
@@ -347,19 +352,34 @@ class _HomePageState extends State<HomePage> {
                                             ),
                                           ),
                                         ),
-                                    ],
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  bottom: HeightDimensions.h_5,
+                                  right: -HeightDimensions.h_3,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      getController.openMap(context,
+                                          getController.upcomingShift!);
+                                    },
+                                    child: SizedBox(
+                                      height: HeightDimensions.h_50,
+                                      child: Image.asset(Images.directions),
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
-                          if (tempFlag)
+                          if (getController.ongoingShift != null)
                             VerticalSpacing(height: HeightDimensions.h_20),
-                          if (tempFlag)
+                          if (getController.ongoingShift != null)
                             OZTextWidget(
                                 title: 'Ongoing Shift',
                                 style: AppTextStyle.themeBoldSixTextStyle(
                                     fontSize: FontSize.sp_14)),
-                          if (tempFlag)
+                          if (getController.ongoingShift != null)
                             OzContainer(
                               padding: EdgeInsets.only(
                                   top: HeightDimensions.h_15,
@@ -384,10 +404,14 @@ class _HomePageState extends State<HomePage> {
                                       Row(
                                         children: [
                                           OZTextWidget(
-                                              title: 'Mon, 19 Jul',
+                                              title: getController
+                                                      .ongoingShift?.shiftStart
+                                                      ?.toDateString(
+                                                          DateFormats.eDDMMM) ??
+                                                  '',
                                               style: AppTextStyle
                                                   .themeBoldSixTextStyle(
-                                                fontSize: FontSize.sp_24,
+                                                fontSize: FontSize.sp_20,
                                               )),
                                           HorizontalSpacing(
                                               width: WidthDimensions.w_15),
@@ -406,7 +430,8 @@ class _HomePageState extends State<HomePage> {
                                             ),
                                             child: Center(
                                               child: OZTextWidget(
-                                                  title: '9 hrs',
+                                                  title:
+                                                      '${getController.ongoingShift?.workDuration ?? 0} hrs',
                                                   style: AppTextStyle
                                                       .normalTextStyle(
                                                           FontSize.sp_13,
@@ -429,7 +454,8 @@ class _HomePageState extends State<HomePage> {
                                       HorizontalSpacing(
                                           width: WidthDimensions.w_5),
                                       OZTextWidget(
-                                          title: '09:00 AM to 06:00 PM',
+                                          title: getController.getWorkTime(
+                                              getController.ongoingShift!),
                                           style: AppTextStyle.normalTextStyle(
                                               FontSize.sp_12, AppColors.black)),
                                       HorizontalSpacing(
@@ -450,7 +476,9 @@ class _HomePageState extends State<HomePage> {
                                       HorizontalSpacing(
                                           width: WidthDimensions.w_5),
                                       OZTextWidget(
-                                          title: 'Port Melbourne',
+                                          title: getController
+                                                  .ongoingShift?.siteAddress ??
+                                              '',
                                           style: AppTextStyle.normalTextStyle(
                                               FontSize.sp_12, AppColors.black)),
                                     ],
@@ -497,79 +525,85 @@ class _HomePageState extends State<HomePage> {
                                 ],
                               ),
                             ),
-                          if (getController.nextShifts.isNotEmpty)
+                          if (getController.nextShift != null)
                             VerticalSpacing(height: HeightDimensions.h_20),
-                          if (getController.nextShifts.isNotEmpty)
+                          if (getController.nextShift != null)
                             OZTextWidget(
                                 title: 'Next Shift',
                                 style: AppTextStyle.themeBoldSixTextStyle(
                                     fontSize: FontSize.sp_14)),
-                          if (getController.nextShifts.isNotEmpty)
-                            OzContainer(
-                              padding: EdgeInsets.only(
-                                  top: HeightDimensions.h_15,
-                                  bottom: HeightDimensions.h_15,
-                                  left: WidthDimensions.w_15,
-                                  right: WidthDimensions.w_15),
-                              margin:
-                                  EdgeInsets.only(top: HeightDimensions.h_8),
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                  color: AppColors.borderColorLight,
-                                  border:
-                                      Border.all(color: AppColors.lightGrey),
-                                  borderRadius: BorderRadius.circular(20)),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          OZTextWidget(
-                                              title: getController.nextShifts
-                                                      .first.createdAt
-                                                      ?.toDateString(
-                                                          DateFormats.eDDMMM) ??
-                                                  '',
-                                              style: AppTextStyle
-                                                  .themeBoldNormalTextStyle(
-                                                fontSize: FontSize.sp_22,
-                                              )),
-                                          HorizontalSpacing(
-                                              width: WidthDimensions.w_10),
-                                          OzContainer(
-                                            margin: EdgeInsets.only(
-                                                top: HeightDimensions.h_5),
-                                            padding: EdgeInsets.only(
-                                                left: WidthDimensions.w_8,
-                                                right: WidthDimensions.w_8,
-                                                top: HeightDimensions.h_2,
-                                                bottom: HeightDimensions.h_2),
-                                            decoration: BoxDecoration(
-                                              color: AppColors.appColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(4),
-                                            ),
-                                            child: Center(
-                                              child: OZTextWidget(
-                                                  title:
-                                                      '${getController.nextShifts.first.workDuration ?? 0} hrs',
-                                                  style: AppTextStyle
-                                                      .normalTextStyle(
-                                                          FontSize.sp_13,
-                                                          AppColors.white)),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      //const Icon(Icons.more_horiz),
-                                    ],
-                                  ),
-                                  VerticalSpacing(
-                                      height: HeightDimensions.h_10),
-                                  if (tempFlag)
+                          if (getController.nextShift != null)
+                            GestureDetector(
+                              onTap: () {
+                                Get.toNamed(AppRoutes.shiftDetail, arguments: {
+                                  'shift': getController.nextShift
+                                });
+                              },
+                              child: OzContainer(
+                                padding: EdgeInsets.only(
+                                    top: HeightDimensions.h_15,
+                                    bottom: HeightDimensions.h_15,
+                                    left: WidthDimensions.w_15,
+                                    right: WidthDimensions.w_15),
+                                margin:
+                                    EdgeInsets.only(top: HeightDimensions.h_8),
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                    color: AppColors.borderColorLight,
+                                    border:
+                                        Border.all(color: AppColors.lightGrey),
+                                    borderRadius: BorderRadius.circular(20)),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            OZTextWidget(
+                                                title: getController
+                                                        .nextShift?.shiftStart
+                                                        ?.toDateString(
+                                                            DateFormats
+                                                                .eDDMMM) ??
+                                                    '',
+                                                style: AppTextStyle
+                                                    .themeBoldNormalTextStyle(
+                                                  fontSize: FontSize.sp_20,
+                                                )),
+                                            HorizontalSpacing(
+                                                width: WidthDimensions.w_10),
+                                            OzContainer(
+                                              margin: EdgeInsets.only(
+                                                  top: HeightDimensions.h_5),
+                                              padding: EdgeInsets.only(
+                                                  left: WidthDimensions.w_8,
+                                                  right: WidthDimensions.w_8,
+                                                  top: HeightDimensions.h_2,
+                                                  bottom: HeightDimensions.h_2),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.appColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(4),
+                                              ),
+                                              child: Center(
+                                                child: OZTextWidget(
+                                                    title:
+                                                        '${getController.nextShift?.workDuration ?? 0} hrs',
+                                                    style: AppTextStyle
+                                                        .normalTextStyle(
+                                                            FontSize.sp_13,
+                                                            AppColors.white)),
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                        //const Icon(Icons.more_horiz),
+                                      ],
+                                    ),
+                                    VerticalSpacing(
+                                        height: HeightDimensions.h_10),
                                     Row(
                                       children: [
                                         SizedBox(
@@ -580,7 +614,7 @@ class _HomePageState extends State<HomePage> {
                                             width: WidthDimensions.w_5),
                                         OZTextWidget(
                                             title: getController.getWorkTime(
-                                                getController.nextShifts.first),
+                                                getController.nextShift!),
                                             style: AppTextStyle.normalTextStyle(
                                                 FontSize.sp_12,
                                                 AppColors.black)),
@@ -603,15 +637,16 @@ class _HomePageState extends State<HomePage> {
                                         HorizontalSpacing(
                                             width: WidthDimensions.w_5),
                                         OZTextWidget(
-                                            title: getController.nextShifts
-                                                    .first.siteAddress ??
+                                            title: getController
+                                                    .nextShift?.siteAddress ??
                                                 '',
                                             style: AppTextStyle.normalTextStyle(
                                                 FontSize.sp_12,
                                                 AppColors.black)),
                                       ],
                                     ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           if (tempFlag)
@@ -757,7 +792,7 @@ class _HomePageState extends State<HomePage> {
                           if (getController.shifts.isNotEmpty)
                             OzContainer(
                               margin: EdgeInsets.only(
-                                top: WidthDimensions.w_15,
+                                top: HeightDimensions.h_15,
                               ),
                               padding: EdgeInsets.only(
                                   left: WidthDimensions.w_15,

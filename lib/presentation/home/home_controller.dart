@@ -1,16 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:map_launcher/map_launcher.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/change_shift_request.dart';
-import 'package:ozstaff/datasource/remote/models/response/dashboard_response.dart';
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
 import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/dashboard_repository.impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
+import 'package:ozstaff/utils/utility.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:ozstaff/datasource/remote/models/request/availability_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/home_repository_impl.dart';
@@ -20,10 +21,10 @@ class HomeController extends GetxController {
   final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
   final DashboardRepositoryImpl dashboardRepositoryImpl =
       DashboardRepositoryImpl();
-  List<RequestedShift> shifts = [];
-  List<WeeklyShift> upcomingShifts = [];
-  List<WeeklyShift> ongoingShifts = [];
-  List<WeeklyShift> nextShifts = [];
+  List<WeeklyShift> shifts = [];
+  WeeklyShift? upcomingShift;
+  WeeklyShift? ongoingShift;
+  WeeklyShift? nextShift;
 
   List<Job> jobsList = [];
   bool isLoading = false;
@@ -54,9 +55,9 @@ class HomeController extends GetxController {
       }
     }, (r) {
       shifts = r.data?.shiftRequest ?? [];
-      // upcomingShifts = r.data?.upcomingShifts ?? [];
-      // nextShifts = r.data?.nextShift ?? [];
-      // ongoingShifts = r.data?.ongoingShift ?? [];
+      upcomingShift = r.data?.upcomingShifts;
+      nextShift = r.data?.nextShift;
+      ongoingShift = r.data?.ongoingShift;
       update([ControllerBuilders.homeController]);
     });
     update([ControllerBuilders.homeController]);
@@ -128,5 +129,20 @@ class HomeController extends GetxController {
       isLoading = false;
       update([ControllerBuilders.homeController]);
     });
+  }
+
+  void openMap(BuildContext context, WeeklyShift shift) {
+    final siteLatitude = shift.siteLatitude ?? '';
+    final siteLongitude = shift.siteLongitude ?? '';
+
+    if (siteLatitude.isNotEmpty && siteLongitude.isNotEmpty) {
+      double latitude = double.parse(siteLatitude);
+      double longitude = double.parse(siteLongitude);
+      DirectionLauncher.openMap(
+          Coords(latitude, longitude), shift.siteName ?? '', context);
+    } else {
+      ToastUtils.showCustomToast(
+          context, 'Something went wrong, please try later', false);
+    }
   }
 }
