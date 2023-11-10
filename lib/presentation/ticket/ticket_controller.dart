@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ozstaff/constants/appcolors.dart';
@@ -11,9 +10,12 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
+import 'package:ozstaff/datasource/remote/models/request/attach_file_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/create_ticket_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/tickets_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/tickets_response.dart';
+import 'package:ozstaff/datasource/remote/services/apis.dart';
+import 'package:ozstaff/datasource/remote/services/dio/rest_client.dart';
 import 'package:ozstaff/datasource/repository_Impl/tickets_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
@@ -27,7 +29,6 @@ class TicketController extends GetxController {
   final keywordController = TextEditingController();
   final listScrollController = ScrollController();
   List<Attach> attachFiles = [];
-
   List<String> attachments = [];
   var page = '1';
   final perPage = '50';
@@ -35,6 +36,24 @@ class TicketController extends GetxController {
   List<Ticket> allTickets = [];
   File? image;
   bool isLoading = false;
+  final restClient = Get.find<RestClient>();
+  final part = MultiPart();
+
+  putImage() async {
+    isLoading = true;
+    var data = await restClient.post(url: Apis.uploadFile, request: part.upload(image));
+    data.fold((l) {
+      if (l is ServerFailure) {
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.createTicketController]);
+      }
+    }, (r) {
+      update([ControllerBuilders.createTicketController]);
+    });
+    update([ControllerBuilders.createTicketController]);
+  }
 
   void showCupertinoSheet(BuildContext context) {
     showCupertinoModalPopup(
@@ -87,6 +106,7 @@ class TicketController extends GetxController {
       if (parts.length >= 2) {
         String fileName = parts[1];
         attachFiles.add(Attach(name: fileName, size: '1.8mb'));
+        putImage();
         update([ControllerBuilders.createTicketController]);
       }
       Navigator.pop(context);
@@ -103,6 +123,7 @@ class TicketController extends GetxController {
       if (parts.length >= 2) {
         String fileName = parts[1];
         attachFiles.add(Attach(name: fileName, size: '1.8mb'));
+        putImage();
         update([ControllerBuilders.createTicketController]);
       }
       Navigator.pop(context);

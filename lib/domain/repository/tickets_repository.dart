@@ -7,6 +7,5 @@ import 'package:ozstaff/datasource/remote/models/response/tickets_response.dart'
 
 abstract class TicketsRepository {
   Future<Either<Failure, TicketsResponse>> getTickets(TicketsRequest request);
-  Future<Either<Failure, CommonResponse>> createTicket(
-      CreateTicketsRequest request);
+  Future<Either<Failure, CommonResponse>> createTicket(CreateTicketsRequest request);
 }

@@ -18,4 +18,5 @@ class Apis {
   static const dashBoard = '$baseUrl/dashboard';
   static const changeShiftStatus = '$baseUrl/change-shift-status/';
   static const getWeekShifts = '$baseUrl/get-week-shifts';
+  static const uploadFile = '$baseUrl/upload-file';
 }
