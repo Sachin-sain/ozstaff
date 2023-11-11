@@ -56,6 +56,7 @@ class ControllerBuilders {
   static String notificationController = 'NotificationController';
   static String createTicketController = 'CreateTicketController';
   static String shiftDetailsController = 'ShiftDetailsController';
+  static String chatController = 'ChatController';
 }
 
 class DateFormats {
