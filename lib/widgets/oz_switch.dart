@@ -20,7 +20,8 @@ class OzStaffSwitch extends StatefulWidget {
   final double textSize;
   final Duration animationDuration;
 
-  const OzStaffSwitch({super.key,
+  const OzStaffSwitch({
+    super.key,
     this.value = false,
     this.width = 80,
     this.textOff = "",
@@ -85,7 +86,6 @@ class RollingSwitchState extends State<OzStaffSwitch>
     return GestureDetector(
       onDoubleTap: () {
         _action();
-
       },
       onTap: () {
         _action();
@@ -220,14 +220,19 @@ class RollingSwitchState extends State<OzStaffSwitch>
                     children: <Widget>[
                       Center(
                         child: Opacity(
-                          opacity: (1 - value).clamp(0.0, 1.0),
-                          child:Image.asset(Images.profile ,color: transitionColor,)
-                        ),
+                            opacity: (1 - value).clamp(0.0, 1.0),
+                            child: Image.asset(
+                              Images.profile,
+                              color: transitionColor,
+                            )),
                       ),
                       Center(
                         child: Opacity(
                           opacity: value.clamp(0.0, 1.0),
-                          child: Image.asset(Images.profile ,color: transitionColor,),
+                          child: Image.asset(
+                            Images.profile,
+                            color: transitionColor,
+                          ),
                         ),
                       ),
                     ],
@@ -246,14 +251,14 @@ class RollingSwitchState extends State<OzStaffSwitch>
   }
 
   _determine({bool changeState = false}) {
-    setState(() {
-      if (changeState) turnState = !turnState;
-      (turnState)
-          ? animationController.forward()
-          : animationController.reverse();
+    // setState(() {
+    //   if (changeState) turnState = !turnState;
+    //   (turnState)
+    //       ? animationController.forward()
+    //       : animationController.reverse();
 
-      widget.onChanged(turnState);
-    });
+    widget.onChanged(!widget.value);
+    // });
   }
 }
 

@@ -13,4 +13,6 @@ abstract class TicketsRepository {
   Future<Either<Failure, CommonResponse>> createTicket(
       CreateTicketsRequest request);
   Future<Either<Failure, FileUploadResponse>> uploadImage(File file);
+  Future<Either<Failure, FileUploadResponse>> uploadVideo(File file);
+  Future<Either<Failure, FileUploadResponse>> uploadDocument(File file);
 }

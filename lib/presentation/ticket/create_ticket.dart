@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as Dio;
 import 'package:image_picker/image_picker.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
@@ -19,12 +18,24 @@ import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
-class CreateTicket extends StatelessWidget {
+class CreateTicket extends StatefulWidget {
   const CreateTicket({super.key});
 
   @override
+  State<CreateTicket> createState() => _CreateTicketState();
+}
+
+class _CreateTicketState extends State<CreateTicket> {
+  final TicketController ticketController = Get.put(TicketController());
+
+  @override
+  void initState() {
+    ticketController.clear();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final TicketController ticketController = Get.put(TicketController());
     return GetBuilder(
       init: ticketController,
       id: ControllerBuilders.createTicketController,
@@ -195,9 +206,7 @@ class CreateTicket extends StatelessWidget {
                                                       textOverflow:
                                                           TextOverflow.ellipsis,
                                                       title: controller
-                                                              .attachFiles[i]
-                                                              .name ??
-                                                          'null',
+                                                          .attachFiles[i].name,
                                                       style: AppTextStyle
                                                           .normalTextStyle(
                                                               FontSize.sp_10,
@@ -205,9 +214,12 @@ class CreateTicket extends StatelessWidget {
                                                 ),
                                                 OZTextWidget(
                                                     title: controller
-                                                            .attachFiles[i]
-                                                            .size ??
-                                                        'null',
+                                                        .getFileSizeString(
+                                                            bytes: controller
+                                                                    .attachFiles[
+                                                                        i]
+                                                                    .size ??
+                                                                0),
                                                     style: AppTextStyle
                                                         .normalTextStyle(
                                                             FontSize.sp_10,
@@ -282,6 +294,7 @@ void showCupertinoSheet(BuildContext context, TicketController controller) {
               )),
           GestureDetector(
               onTap: () {
+                Get.back();
                 controller.openImagePicker(context, ImageSource.gallery);
               },
               child: Padding(

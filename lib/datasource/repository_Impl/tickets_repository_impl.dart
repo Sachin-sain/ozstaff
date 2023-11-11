@@ -36,11 +36,40 @@ class TicketsRepositoryImpl implements TicketsRepository {
       return Right(commonResponseFromJson(response));
     } on ApiException catch (e) {
       return Left(ServerFailure(e.message, e.type));
+    } on Exception catch (e) {
+      return Left(
+        ServerFailure(
+          'Something went wrong, try again later',
+          ExceptionType.custom,
+        ),
+      );
     }
   }
 
   @override
   Future<Either<Failure, FileUploadResponse>> uploadImage(File file) async {
+    try {
+      final response =
+          await _restClient.uploadImage(url: Apis.uploadFile, file: file);
+      return Right(fileUploadResponseFromJson(response));
+    } on ApiException catch (e) {
+      return Left(ServerFailure(e.message, e.type));
+    }
+  }
+
+  @override
+  Future<Either<Failure, FileUploadResponse>> uploadVideo(File file) async {
+    try {
+      final response =
+          await _restClient.uploadImage(url: Apis.uploadFile, file: file);
+      return Right(fileUploadResponseFromJson(response));
+    } on ApiException catch (e) {
+      return Left(ServerFailure(e.message, e.type));
+    }
+  }
+
+  @override
+  Future<Either<Failure, FileUploadResponse>> uploadDocument(File file) async {
     try {
       final response =
           await _restClient.uploadImage(url: Apis.uploadFile, file: file);

@@ -30,12 +30,17 @@ class HomeController extends GetxController {
   bool isLoading = false;
   bool changeStatus =
       LocalStorage.getString(GetXStorageConstants.availability) == '2'
-          ? true
-          : false;
+          ? false
+          : true;
   String getWorkTime(WeeklyShift shift) {
     final startTime = shift.shiftStart?.toDateString(DateFormats.hhmma) ?? '';
     final endTime = shift.shiftEnd?.toDateString(DateFormats.hhmma) ?? '';
     return '$startTime to $endTime';
+  }
+
+  updateAvailability(bool to) {
+    changeStatus = to;
+    update([ControllerBuilders.homeController]);
   }
 
   fetchDashboard(BuildContext context) async {
@@ -93,22 +98,27 @@ class HomeController extends GetxController {
 
   changeAvailability(BuildContext context, String status, String reason) async {
     final req = AvailabilityRequest(status: status, availabilityReason: reason);
+    isLoading = true;
+    update([ControllerBuilders.homeController]);
+
     var data = await homeRepositoryImpl.changeAvailability(req);
+    isLoading = false;
+    update([ControllerBuilders.homeController]);
+
     data.fold((l) {
       if (l is ServerFailure) {
         ToastUtils.showCustomToast(context, l.message, false);
         if (l.type == ExceptionType.logout) {
           logoutUser();
+        } else {
+          changeStatus = !changeStatus;
         }
         update([ControllerBuilders.homeController]);
       }
     }, (r) {
-      changeStatus = r.data?.employeeType == 2 ? true : false;
       LocalStorage.writeString(GetXStorageConstants.availability,
           r.data?.employeeType == 2 ? '2' : '1');
-      update([ControllerBuilders.homeController]);
     });
-    update([ControllerBuilders.homeController]);
   }
 
   requestSimilarJobs(BuildContext context) async {

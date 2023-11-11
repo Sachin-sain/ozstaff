@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -11,6 +12,7 @@ import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/remote/models/request/attach_file_request.dart';
+import 'package:ozstaff/datasource/remote/models/request/attachment_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/create_ticket_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/tickets_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/tickets_response.dart';
@@ -18,7 +20,6 @@ import 'package:ozstaff/datasource/remote/services/apis.dart';
 import 'package:ozstaff/datasource/remote/services/dio/rest_client.dart';
 import 'package:ozstaff/datasource/repository_Impl/tickets_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
-import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class TicketController extends GetxController {
@@ -28,7 +29,7 @@ class TicketController extends GetxController {
   final descriptionController = TextEditingController();
   final keywordController = TextEditingController();
   final listScrollController = ScrollController();
-  List<Attach> attachFiles = [];
+  List<AttachmentRequest> attachFiles = [];
   List<String> attachments = [];
   var page = '1';
   final perPage = '50';
@@ -57,7 +58,13 @@ class TicketController extends GetxController {
   }
 
   uploadImage(BuildContext context, File file) async {
+    final bytes = await file.length();
+    if (bytes / (1024 * 1024) >= 5 && context.mounted) {
+      ToastUtils.showCustomToast(context, 'Max allowed size is 5 MB', false);
+      return;
+    }
     isLoading = true;
+
     var data = await ticketRepositoryImpl.uploadImage(file);
     data.fold((l) {
       if (l is ServerFailure) {
@@ -68,12 +75,77 @@ class TicketController extends GetxController {
         }
         update([ControllerBuilders.createTicketController]);
       }
-    }, (r) {
+    }, (r) async {
       isLoading = false;
       final fileData = r.data;
-      attachFiles.add(Attach(
+
+      attachFiles.add(AttachmentRequest(
           name: fileData?.fileName ?? '',
-          size: '1.8mb',
+          size: bytes,
+          url: fileData?.fileUrl ?? ''));
+
+      update([ControllerBuilders.createTicketController]);
+    });
+    update([ControllerBuilders.createTicketController]);
+  }
+
+  uploadVideo(BuildContext context, File file) async {
+    final bytes = await file.length();
+    if (bytes / (1024 * 1024) >= 20 && context.mounted) {
+      ToastUtils.showCustomToast(context, 'Max allowed size is 20 MB', false);
+      return;
+    }
+    isLoading = true;
+
+    var data = await ticketRepositoryImpl.uploadVideo(file);
+    data.fold((l) {
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message, false);
+
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.createTicketController]);
+      }
+    }, (r) async {
+      isLoading = false;
+      final fileData = r.data;
+
+      attachFiles.add(AttachmentRequest(
+          name: fileData?.fileName ?? '',
+          size: bytes,
+          url: fileData?.fileUrl ?? ''));
+
+      update([ControllerBuilders.createTicketController]);
+    });
+    update([ControllerBuilders.createTicketController]);
+  }
+
+  uploadDocument(BuildContext context, File file) async {
+    final bytes = await file.length();
+    if (bytes / (1024 * 1024) >= 5 && context.mounted) {
+      ToastUtils.showCustomToast(context, 'Max allowed size is 5 MB', false);
+      return;
+    }
+    isLoading = true;
+
+    var data = await ticketRepositoryImpl.uploadVideo(file);
+    data.fold((l) {
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message, false);
+
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        }
+        update([ControllerBuilders.createTicketController]);
+      }
+    }, (r) async {
+      isLoading = false;
+      final fileData = r.data;
+
+      attachFiles.add(AttachmentRequest(
+          name: fileData?.fileName ?? '',
+          size: bytes,
           url: fileData?.fileUrl ?? ''));
 
       update([ControllerBuilders.createTicketController]);
@@ -88,33 +160,35 @@ class TicketController extends GetxController {
       if (image != null && context.mounted) {
         uploadImage(context, image!);
       }
-      // String imagePath = pickedImage.name;
-      // List<String> parts = imagePath.split('image_picker_');
-      // if (parts.length >= 2) {
-      //   String fileName = parts[1];
-      //   attachFiles.add(Attach(name: fileName, size: '1.8mb'));
-      //   putImage();
-      //   update([ControllerBuilders.createTicketController]);
-      // }
       Get.back();
     }
     update([ControllerBuilders.createTicketController]);
+  }
+
+  String getFileSizeString({required int bytes, int decimals = 2}) {
+    const suffixes = ["b", "kb", "mb", "gb", "tb"];
+    if (bytes == 0) return '0${suffixes[0]}';
+    var i = (log(bytes) / log(1024)).floor();
+    return '${(bytes / pow(1024, i)).toStringAsFixed(decimals)} ${suffixes[i]}';
   }
 
   Future<void> getVideo(BuildContext context) async {
     final XFile? pickedImage =
         await _picker.pickVideo(source: ImageSource.gallery);
     if (pickedImage != null) {
-      image = File(pickedImage.path);
-      String imagePath = pickedImage.name;
-      List<String> parts = imagePath.split('image_picker_');
-      if (parts.length >= 2) {
-        String fileName = parts[1];
-        attachFiles.add(Attach(name: fileName, size: '1.8mb', url: ''));
-        putImage();
-        update([ControllerBuilders.createTicketController]);
+      File video = File(pickedImage.path);
+      if (video != null) {
+        uploadVideo(context, video!);
       }
-      Get.back();
+      // String imagePath = pickedImage.name;
+      // List<String> parts = imagePath.split('image_picker_');
+      // if (parts.length >= 2) {
+      //   String fileName = parts[1];
+      //   // attachFiles.add(Attach(name: fileName, size: '1.8mb', url: ''));
+      //   putImage();
+      //   update([ControllerBuilders.createTicketController]);
+      // }
+      //Get.back();
     }
     update([ControllerBuilders.createTicketController]);
   }
@@ -166,7 +240,7 @@ class TicketController extends GetxController {
     return true;
   }
 
-  void clearFormData() {
+  void clear() {
     subjectController.text = '';
     companyController.text = '';
     descriptionController.text = '';
@@ -183,7 +257,7 @@ class TicketController extends GetxController {
         subject: subjectController.text,
         description: descriptionController.text,
         company: companyController.text,
-        attachment: attachments));
+        attachment: []));
     isLoading = false;
     update([ControllerBuilders.createTicketController]);
 
@@ -200,7 +274,7 @@ class TicketController extends GetxController {
       if (message == 'Ticket created successfully') {
         getAllTickets(context);
         ToastUtils.showCustomToast(context, message, true);
-        clearFormData();
+        clear();
         Timer(const Duration(seconds: 1), () {
           Get.back();
         });

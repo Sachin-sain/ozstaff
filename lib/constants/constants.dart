@@ -6,7 +6,7 @@ class GetXStorageConstants {
   static const email = "email";
   static const isUserLogged = "isUserLogged";
   static const profilePic = "profilePic";
-  static const availability = "availability";
+  static const availability = "employee_type";
   static const reasonList = "reasonList";
   static const isRemember = "isRemember";
   static const userEmail = "userEmail";
@@ -64,6 +64,5 @@ class DateFormats {
   static String eeeDdMMMyyyy = 'EEEE dd MMM yyyy';
   static String ddMMMyyyy = 'dd MMM yyyy';
   static String eDDMMM = 'E, dd MMM';
-    static String hhmma = 'hh:mm a';
-
+  static String hhmma = 'hh:mm a';
 }

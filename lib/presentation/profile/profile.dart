@@ -33,7 +33,6 @@ class _ProfileState extends State<Profile> {
   final HomeController homeController = Get.put(HomeController());
   @override
   Widget build(BuildContext context) {
-
     return GetBuilder(
       id: ControllerBuilders.logoutController,
       init: profileController,
@@ -180,41 +179,40 @@ class _ProfileState extends State<Profile> {
                                 fontSize: FontSize.sp_14,
                                 color: AppColors.white)),
                         SizedBox(
-                            height: HeightDimensions.h_30,
-                            child:  GetBuilder(
-                              init: homeController,
-                              id: ControllerBuilders.homeController,
-                              builder: ( controller) {
-                                 return OzStaffSwitch(
-                                    value: controller.changeStatus,
-                                    onChanged: (v) {
-                                      if (v == false) {
-                                        showDialog(
-                                          context: context,
-                                          builder: (BuildContext context) {
-                                            return OzStaffCheckDialog(
-                                              value: v,
-                                              reason: LocalStorage.getList(
-                                                  GetXStorageConstants.reasonList),
-                                              callback: () {
-                                                controller.changeStatus = true;
-                                              },
-                                            );
-                                          },
-                                        );
-                                      } else {
-                                        homeController.changeAvailability(
-                                            context, '1', 'available');
-                                        setState(() {
-                                          controller.changeStatus = true;
-                                        });
-                                      }
-                                    });
-                              },
-
-                            ),
-
-                            ),
+                          height: HeightDimensions.h_30,
+                          child: GetBuilder(
+                            init: homeController,
+                            id: ControllerBuilders.homeController,
+                            builder: (controller) {
+                              return OzStaffSwitch(
+                                  value: controller.changeStatus,
+                                  onChanged: (v) {
+                                    controller.updateAvailability(v);
+                                    if (v == false) {
+                                      showDialog(
+                                        barrierDismissible: false,
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return OzStaffCheckDialog(
+                                            value: v,
+                                            reason: LocalStorage.getList(
+                                                GetXStorageConstants
+                                                    .reasonList),
+                                            callback: () {
+                                              controller
+                                                  .updateAvailability(true);
+                                            },
+                                          );
+                                        },
+                                      );
+                                    } else {
+                                      homeController.changeAvailability(
+                                          context, '1', 'available');
+                                    }
+                                  });
+                            },
+                          ),
+                        ),
                       ],
                     ),
                   ),

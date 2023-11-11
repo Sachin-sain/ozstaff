@@ -128,4 +128,65 @@ class RestClient implements BaseService {
       throw Dio.ServerException(Constants.someThingWentWrong);
     }
   }
+
+  @override
+  Future uploadVideo({required String url, required File file}) async {
+    String fileName = file.path.split('/').last;
+    FormData formData = FormData.fromMap({
+      "file": await MultipartFile.fromFile(
+        file.path,
+        filename: fileName,
+        contentType: MediaType("video", "mp4"),
+      ),
+    });
+    try {
+      final response =
+          await dioInstance.getNetworkClient.post(url, data: formData);
+      return response.data;
+    } catch (e) {
+      if (e is DioError) {
+        if (e.response?.statusCode == 401) {
+          throw Dio.LogoutException(Constants.logoutMessage);
+        } else {
+          Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
+          final String message = errorResponse['message'];
+          throw Dio.ServerException(message);
+        }
+      }
+      if (kDebugMode) {
+        print(e);
+      }
+      throw Dio.ServerException(Constants.someThingWentWrong);
+    }
+  }
+
+  @override
+  Future uploadDocument({required String url, required File file}) async {
+    String fileName = file.path.split('/').last;
+    FormData formData = FormData.fromMap({
+      "file": await MultipartFile.fromFile(
+        file.path, filename: fileName,
+        contentType: MediaType("application", "pdf"), //important
+      ),
+    });
+    try {
+      final response =
+          await dioInstance.getNetworkClient.post(url, data: formData);
+      return response.data;
+    } catch (e) {
+      if (e is DioError) {
+        if (e.response?.statusCode == 401) {
+          throw Dio.LogoutException(Constants.logoutMessage);
+        } else {
+          Map<String, dynamic> errorResponse = jsonDecode(e.response?.data);
+          final String message = errorResponse['message'];
+          throw Dio.ServerException(message);
+        }
+      }
+      if (kDebugMode) {
+        print(e);
+      }
+      throw Dio.ServerException(Constants.someThingWentWrong);
+    }
+  }
 }
