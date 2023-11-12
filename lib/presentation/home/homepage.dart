@@ -270,8 +270,17 @@ class _HomePageState extends State<HomePage> {
                               ),
                               VerticalSpacing(height: HeightDimensions.h_18),
                               SizedBox(
-                                height: HeightDimensions.h_20,
-                                child: Image.asset(Images.slider),
+                                height: HeightDimensions.h_15,
+                                child: const ClipRRect(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                  child: LinearProgressIndicator(
+                                    value: 0.5,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                        AppColors.appColor),
+                                    backgroundColor: AppColors.white,
+                                  ),
+                                ),
                               ),
                               VerticalSpacing(height: HeightDimensions.h_10),
                               GestureDetector(
@@ -502,7 +511,7 @@ class _HomePageState extends State<HomePage> {
                           padding: EdgeInsets.only(
                             left: WidthDimensions.w_15,
                             right: WidthDimensions.w_15,
-                            top: HeightDimensions.h_8,
+                            top: HeightDimensions.h_12,
                             bottom: HeightDimensions.h_12,
                           ),
                           decoration: BoxDecoration(

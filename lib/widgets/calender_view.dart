@@ -139,19 +139,20 @@ class CalenderView extends StatelessWidget {
                       SizedBox(
                         height: HeightDimensions.h_15,
                         child: ClipRRect(
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          borderRadius: const BorderRadius.all(Radius.circular(10)),
                           child: LinearProgressIndicator(
                             value: progress(),
                             valueColor: const AlwaysStoppedAnimation<Color>(
                                 AppColors.appColor),
-                            backgroundColor: const Color(0xffD6D6D6),
+                            backgroundColor: AppColors.white,
                           ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(top: 6),
+                        padding: const EdgeInsets.only(top: 1),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
                               '$hoursWorked hr',
