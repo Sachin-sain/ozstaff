@@ -52,6 +52,20 @@ class AppTextStyle {
         fontWeight: FontWeight.w700);
   }
 
+  static TextStyle themeNormaInterTextStyle({double? fontSize, Color? color}) {
+    return GoogleFonts.inter(
+        fontSize: fontSize ?? FontSize.sp_20,
+        color: color ?? Colors.black,
+        fontWeight: FontWeight.w400);
+  }
+
+  static TextStyle themeDarkInterTextStyle({double? fontSize, Color? color}) {
+    return GoogleFonts.inter(
+        fontSize: fontSize ?? FontSize.sp_20,
+        color: color ?? Colors.black,
+        fontWeight: FontWeight.w500);
+  }
+
   static TextStyle themeBoldSixTextStyle({double? fontSize, Color? color}) {
     return GoogleFonts.poppins(
         fontSize: fontSize ?? FontSize.sp_24,

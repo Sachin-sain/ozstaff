@@ -185,6 +185,7 @@ class _ProfileState extends State<Profile> {
                             id: ControllerBuilders.homeController,
                             builder: (controller) {
                               return OzStaffSwitch(
+                                  key: UniqueKey(),
                                   value: controller.changeStatus,
                                   onChanged: (v) {
                                     controller.updateAvailability(v);

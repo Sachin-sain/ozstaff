@@ -48,7 +48,7 @@ class _LoginState extends State<Login> {
         return OZScaffold(
             bottom: false,
             body: SingleChildScrollView(
-              reverse: true,
+              physics: const ClampingScrollPhysics(),
               child: Padding(
                 padding: EdgeInsets.only(
                     left: WidthDimensions.w_15, right: WidthDimensions.w_15),
@@ -78,8 +78,7 @@ class _LoginState extends State<Login> {
                           child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                VerticalSpacing(
-                                    height: HeightDimensions.h_16),
+                                VerticalSpacing(height: HeightDimensions.h_16),
                                 Align(
                                   alignment: Alignment.center,
                                   child: OzContainer(
@@ -87,20 +86,17 @@ class _LoginState extends State<Login> {
                                     width: WidthDimensions.w_80,
                                     decoration: BoxDecoration(
                                         color: AppColors.blackButton,
-                                        borderRadius:
-                                            BorderRadius.circular(2)),
+                                        borderRadius: BorderRadius.circular(2)),
                                   ),
                                 ),
-                                VerticalSpacing(
-                                    height: HeightDimensions.h_30),
+                                VerticalSpacing(height: HeightDimensions.h_30),
                                 OZTextWidget(
                                     title: 'Login to continue',
                                     style:
                                         AppTextStyle.themeBoldNormalTextStyle(
                                             fontSize: FontSize.sp_24,
                                             color: AppColors.blackButton)),
-                                VerticalSpacing(
-                                    height: HeightDimensions.h_15),
+                                VerticalSpacing(height: HeightDimensions.h_15),
                                 OzContainer(
                                   padding: EdgeInsets.only(
                                       left: WidthDimensions.w_6,
@@ -132,9 +128,8 @@ class _LoginState extends State<Login> {
                                                 ? Row(
                                                     children: [
                                                       HorizontalSpacing(
-                                                          width:
-                                                              WidthDimensions
-                                                                  .w_5),
+                                                          width: WidthDimensions
+                                                              .w_5),
                                                       OzContainer(
                                                           padding: EdgeInsets.all(
                                                               HeightDimensions
@@ -145,18 +140,18 @@ class _LoginState extends State<Login> {
                                                           width:
                                                               HeightDimensions
                                                                   .h_30,
-                                                          decoration: const BoxDecoration(
-                                                              color: AppColors
-                                                                  .yellow,
-                                                              shape: BoxShape
-                                                                  .circle),
+                                                          decoration:
+                                                              const BoxDecoration(
+                                                                  color: AppColors
+                                                                      .yellow,
+                                                                  shape: BoxShape
+                                                                      .circle),
                                                           child: Image.asset(
                                                               Images.email,
                                                               scale: 3.5)),
                                                       HorizontalSpacing(
-                                                          width:
-                                                              WidthDimensions
-                                                                  .w_10),
+                                                          width: WidthDimensions
+                                                              .w_10),
                                                       OZTextWidget(
                                                         title: 'Email',
                                                         style: AppTextStyle
@@ -164,7 +159,8 @@ class _LoginState extends State<Login> {
                                                                 fontSize:
                                                                     FontSize
                                                                         .sp_14,
-                                                                color: controller.email
+                                                                color: controller
+                                                                        .email
                                                                     ? AppColors
                                                                         .white
                                                                     : Colors
@@ -176,14 +172,13 @@ class _LoginState extends State<Login> {
                                                     title: 'Email',
                                                     style: AppTextStyle
                                                         .themeBoldNormalTextStyle(
-                                                            fontSize: FontSize
-                                                                .sp_14,
+                                                            fontSize:
+                                                                FontSize.sp_14,
                                                             color: controller
                                                                     .email
                                                                 ? AppColors
                                                                     .white
-                                                                : Colors
-                                                                    .black),
+                                                                : Colors.black),
                                                   ),
                                           ),
                                         ),
@@ -206,9 +201,8 @@ class _LoginState extends State<Login> {
                                                 ? Row(
                                                     children: [
                                                       HorizontalSpacing(
-                                                          width:
-                                                              WidthDimensions
-                                                                  .w_5),
+                                                          width: WidthDimensions
+                                                              .w_5),
                                                       OzContainer(
                                                           padding: EdgeInsets.all(
                                                               HeightDimensions
@@ -219,18 +213,18 @@ class _LoginState extends State<Login> {
                                                           width:
                                                               HeightDimensions
                                                                   .h_30,
-                                                          decoration: const BoxDecoration(
-                                                              color: AppColors
-                                                                  .yellow,
-                                                              shape: BoxShape
-                                                                  .circle),
+                                                          decoration:
+                                                              const BoxDecoration(
+                                                                  color: AppColors
+                                                                      .yellow,
+                                                                  shape: BoxShape
+                                                                      .circle),
                                                           child: Image.asset(
                                                               Images.phone,
                                                               scale: 3.5)),
                                                       HorizontalSpacing(
-                                                          width:
-                                                              WidthDimensions
-                                                                  .w_10),
+                                                          width: WidthDimensions
+                                                              .w_10),
                                                       OZTextWidget(
                                                         title: 'Phone',
                                                         style: AppTextStyle
@@ -238,7 +232,8 @@ class _LoginState extends State<Login> {
                                                                 fontSize:
                                                                     FontSize
                                                                         .sp_14,
-                                                                color: controller.phone
+                                                                color: controller
+                                                                        .phone
                                                                     ? AppColors
                                                                         .white
                                                                     : Colors
@@ -250,14 +245,13 @@ class _LoginState extends State<Login> {
                                                     title: 'Phone',
                                                     style: AppTextStyle
                                                         .themeBoldNormalTextStyle(
-                                                            fontSize: FontSize
-                                                                .sp_14,
+                                                            fontSize:
+                                                                FontSize.sp_14,
                                                             color: controller
                                                                     .phone
                                                                 ? AppColors
                                                                     .white
-                                                                : Colors
-                                                                    .black),
+                                                                : Colors.black),
                                                   ),
                                           ),
                                         ),
@@ -265,8 +259,7 @@ class _LoginState extends State<Login> {
                                     ],
                                   ),
                                 ),
-                                VerticalSpacing(
-                                    height: HeightDimensions.h_45),
+                                VerticalSpacing(height: HeightDimensions.h_45),
                                 controller.email
                                     ? Form(
                                         key: controller.formKey,
@@ -279,8 +272,7 @@ class _LoginState extends State<Login> {
                                                         Colors.black),
                                                 height: HeightDimensions.h_50,
                                                 floatingLabelBehavior:
-                                                    FloatingLabelBehavior
-                                                        .auto,
+                                                    FloatingLabelBehavior.auto,
                                                 controller: controller
                                                     .emailTextController,
                                                 label: "Email",
@@ -290,11 +282,10 @@ class _LoginState extends State<Login> {
                                                     Images.emailIcon,
                                                     scale: 3.5)),
                                             VerticalSpacing(
-                                                height:
-                                                    HeightDimensions.h_20),
+                                                height: HeightDimensions.h_20),
                                             OzTextField(
-                                              style: AppTextStyle
-                                                  .normalTextStyle(
+                                              style:
+                                                  AppTextStyle.normalTextStyle(
                                                       FontSize.sp_12,
                                                       Colors.black),
                                               heightEnable: true,
@@ -302,36 +293,34 @@ class _LoginState extends State<Login> {
                                               controller: controller
                                                   .passwordTextController,
                                               label: "Password",
-                                              isObscureText:
-                                                  controller.isEyeON,
+                                              isObscureText: controller.isEyeON,
                                               validator:
                                                   Validator.passwordValidate,
                                               prefixIcon: Image.asset(
                                                   Images.password,
                                                   scale: 3.5),
-                                              sufixIcon: controller.isEyeON ==
-                                                      true
-                                                  ? GestureDetector(
-                                                      onTap: () {
-                                                        controller.onEye();
-                                                      },
-                                                      child: Image.asset(
-                                                        Images.eyesOff,
-                                                        scale: 6.5,
-                                                      ))
-                                                  : GestureDetector(
-                                                      onTap: () {
-                                                        controller.onEye();
-                                                      },
-                                                      child: Image.asset(
-                                                          Images
-                                                              .passwordVisible,
-                                                          scale: 3.5),
-                                                    ),
+                                              sufixIcon:
+                                                  controller.isEyeON == true
+                                                      ? GestureDetector(
+                                                          onTap: () {
+                                                            controller.onEye();
+                                                          },
+                                                          child: Image.asset(
+                                                            Images.eyesOff,
+                                                            scale: 6.5,
+                                                          ))
+                                                      : GestureDetector(
+                                                          onTap: () {
+                                                            controller.onEye();
+                                                          },
+                                                          child: Image.asset(
+                                                              Images
+                                                                  .passwordVisible,
+                                                              scale: 3.5),
+                                                        ),
                                             ),
                                             VerticalSpacing(
-                                                height:
-                                                    HeightDimensions.h_15),
+                                                height: HeightDimensions.h_15),
                                             Padding(
                                               padding: EdgeInsets.only(
                                                 left: WidthDimensions.w_15,
@@ -344,9 +333,8 @@ class _LoginState extends State<Login> {
                                                   Row(
                                                     children: [
                                                       GestureDetector(
-                                                        onTap: () =>
-                                                            controller
-                                                                .onRemember(),
+                                                        onTap: () => controller
+                                                            .onRemember(),
                                                         child: OzContainer(
                                                           height:
                                                               HeightDimensions
@@ -375,12 +363,10 @@ class _LoginState extends State<Login> {
                                                         ),
                                                       ),
                                                       HorizontalSpacing(
-                                                          width:
-                                                              WidthDimensions
-                                                                  .w_8),
+                                                          width: WidthDimensions
+                                                              .w_8),
                                                       OZTextWidget(
-                                                          title:
-                                                              'Remember me',
+                                                          title: 'Remember me',
                                                           style: AppTextStyle
                                                               .normalTextStyle(
                                                                   FontSize
@@ -407,15 +393,14 @@ class _LoginState extends State<Login> {
                                               ),
                                             ),
                                             VerticalSpacing(
-                                                height:
-                                                    HeightDimensions.h_30),
+                                                height: HeightDimensions.h_30),
                                             OzTextButton(
                                                 loading:
                                                     controller.buttonLoading,
                                                 title: 'Login',
                                                 margin: EdgeInsets.zero,
-                                                onTap: () => controller
-                                                    .login(context)),
+                                                onTap: () =>
+                                                    controller.login(context)),
                                           ],
                                         ),
                                       )
@@ -433,14 +418,13 @@ class _LoginState extends State<Login> {
                                                 label: "Phone",
                                                 validator: Validator
                                                     .phoneNumberValidate,
-                                                controller: controller
-                                                    .phoneController,
+                                                controller:
+                                                    controller.phoneController,
                                                 prefixIcon: Image.asset(
                                                     Images.phoneIcon,
                                                     scale: 2.5)),
                                             VerticalSpacing(
-                                                height:
-                                                    HeightDimensions.h_45),
+                                                height: HeightDimensions.h_45),
                                             OzTextButton(
                                                 loading:
                                                     controller.buttonLoading,
@@ -451,7 +435,11 @@ class _LoginState extends State<Login> {
                                           ],
                                         ),
                                       ),
-                                Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom))
+                                Padding(
+                                    padding: EdgeInsets.only(
+                                        bottom: MediaQuery.of(context)
+                                            .viewInsets
+                                            .bottom))
                               ]),
                         )
                       ]),

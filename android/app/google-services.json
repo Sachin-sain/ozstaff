@@ -1,0 +1,161 @@
+{
+  "project_info": {
+    "project_number": "492071631585",
+    "firebase_url": "https://ozstaff-app.firebaseio.com",
+    "project_id": "ozstaff-app",
+    "storage_bucket": "ozstaff-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:492071631585:android:f63eea477f3279eec955a0",
+        "android_client_info": {
+          "package_name": "com.ozstaff"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "492071631585-eb3qfips20i28su19tckaconctufobii.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ozstaff",
+            "certificate_hash": "ebefa671dfbda25b40fc526fa6c66316db18be0a"
+          }
+        },
+        {
+          "client_id": "492071631585-kofl73l20njfpc1o9o2ltrb0coltij4k.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ozstaff",
+            "certificate_hash": "496360261e8f86723f82a03d7e3db733653ad80f"
+          }
+        },
+        {
+          "client_id": "492071631585-578iad0deq8jm5c6ht40rt78n8veo9v0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpP4jxuKYZC6Ur3g249nm9ZjJV7ni7WKM"
+        },
+        {
+          "current_key": "AIzaSyBGC-dCjttn2Upoa9qT4GsPnQ8WgBlDFDI"
+        },
+        {
+          "current_key": "AIzaSyCdoQyf7jL_dVZ6P0rYu1ESMWj8qZZRyiA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "492071631585-578iad0deq8jm5c6ht40rt78n8veo9v0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "492071631585-bu8c7m6vgeld17c0vhghs6910h9au6gk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ozstaffapp"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:492071631585:android:66771ce5427a8e95c955a0",
+        "android_client_info": {
+          "package_name": "com.ozstaff.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "492071631585-578iad0deq8jm5c6ht40rt78n8veo9v0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpP4jxuKYZC6Ur3g249nm9ZjJV7ni7WKM"
+        },
+        {
+          "current_key": "AIzaSyBGC-dCjttn2Upoa9qT4GsPnQ8WgBlDFDI"
+        },
+        {
+          "current_key": "AIzaSyCdoQyf7jL_dVZ6P0rYu1ESMWj8qZZRyiA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "492071631585-578iad0deq8jm5c6ht40rt78n8veo9v0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "492071631585-bu8c7m6vgeld17c0vhghs6910h9au6gk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ozstaffapp"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:492071631585:android:792bc522d4ec498cc955a0",
+        "android_client_info": {
+          "package_name": "com.ozstaff.mystaff"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "492071631585-jn3bnnetdbs0tt98hs6ftv9toqc3vec4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ozstaff.mystaff",
+            "certificate_hash": "fe7e3606d621f6858529a5ac22ea77a2549080af"
+          }
+        },
+        {
+          "client_id": "492071631585-578iad0deq8jm5c6ht40rt78n8veo9v0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpP4jxuKYZC6Ur3g249nm9ZjJV7ni7WKM"
+        },
+        {
+          "current_key": "AIzaSyBGC-dCjttn2Upoa9qT4GsPnQ8WgBlDFDI"
+        },
+        {
+          "current_key": "AIzaSyCdoQyf7jL_dVZ6P0rYu1ESMWj8qZZRyiA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "492071631585-578iad0deq8jm5c6ht40rt78n8veo9v0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "492071631585-bu8c7m6vgeld17c0vhghs6910h9au6gk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ozstaffapp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

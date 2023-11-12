@@ -34,4 +34,17 @@ class DashboardRepositoryImpl extends DashboardRepository {
       return Left(ServerFailure(e.message, e.type));
     }
   }
+
+  @override
+  Future<Either<Failure, CommonResponse>> changeCheckStart(
+      ChangeShiftRequest request) async {
+    try {
+      final response = await _restClient.post(
+          url: '${Apis.upcomingCheckStart}${request.shiftId}',
+          request: request.toJson());
+      return Right(commonResponseFromJson(response));
+    } on ApiException catch (e) {
+      return Left(ServerFailure(e.message, e.type));
+    }
+  }
 }

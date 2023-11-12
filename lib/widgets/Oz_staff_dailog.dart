@@ -140,7 +140,10 @@ class OzStaffCheckDialog extends StatefulWidget {
   final bool value;
   Function() callback;
   OzStaffCheckDialog(
-      {super.key, required this.reason, required this.value, required this.callback});
+      {super.key,
+      required this.reason,
+      required this.value,
+      required this.callback});
 
   @override
   State<OzStaffCheckDialog> createState() => _OzStaffCheckDialogState();
@@ -279,18 +282,23 @@ class OzStaffImageDialog extends StatelessWidget {
   final String? subtitle;
   final String? image;
   final bool isLogout;
+  final void Function()? onPositiveTap;
+  final void Function()? onNegativeTap;
 
-  const OzStaffImageDialog(
-      {super.key,
-      required this.title,
-      this.fontSize,
-      this.buttonTitle,
-      this.doubleEnable = false,
-      this.logout,
-      this.cancel,
-      this.subtitle,
-      this.image,
-      this.isLogout = false});
+  const OzStaffImageDialog({
+    super.key,
+    required this.title,
+    this.fontSize,
+    this.buttonTitle,
+    this.doubleEnable = false,
+    this.logout,
+    this.cancel,
+    this.subtitle,
+    this.image,
+    this.onPositiveTap,
+    this.onNegativeTap,
+    this.isLogout = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -366,7 +374,12 @@ class OzStaffImageDialog extends StatelessWidget {
                                   buttonColor: AppColors.appColor,
                                   fontSize: FontSize.sp_15,
                                   onTap: () {
-                                    Get.toNamed(AppRoutes.facePunch);
+                                    Get.back();
+                                    if (onPositiveTap != null) {
+                                      onPositiveTap!();
+                                    }
+
+                                    // Get.toNamed(AppRoutes.facePunch);
                                   })),
                           HorizontalSpacing(width: WidthDimensions.w_10),
                           Expanded(
@@ -381,7 +394,12 @@ class OzStaffImageDialog extends StatelessWidget {
                                       AppColors.appColor.withOpacity(0.1),
                                   fontSize: FontSize.sp_15,
                                   onTap: () {
-                                    Get.toNamed(AppRoutes.attendancePunch);
+                                    Get.back();
+                                    if (onNegativeTap != null) {
+                                      onNegativeTap!();
+                                    }
+
+                                    // Get.toNamed(AppRoutes.attendancePunch);
                                   })),
                         ],
                       ),

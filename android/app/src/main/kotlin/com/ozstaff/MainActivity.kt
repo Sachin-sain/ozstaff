@@ -1,4 +1,4 @@
-package com.example.ozstaff
+package com.ozstaff
 
 import io.flutter.embedding.android.FlutterActivity
 

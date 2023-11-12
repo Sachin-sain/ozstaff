@@ -102,3 +102,9 @@ class Launcher {
     }
   }
 }
+
+extension Substring on String {
+  String firstCharOnly() {
+    return isNotEmpty ? this[0] : '';
+  }
+}

@@ -64,9 +64,11 @@ class RollingSwitchState extends State<OzStaffSwitch>
     animation =
         CurvedAnimation(parent: animationController, curve: Curves.easeInOut);
     animationController.addListener(() {
-      setState(() {
-        value = animation.value;
-      });
+      if (value != animation.value) {
+        setState(() {
+          value = animation.value;
+        });
+      }
     });
     turnState = widget.value;
 

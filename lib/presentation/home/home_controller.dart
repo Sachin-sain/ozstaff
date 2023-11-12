@@ -25,6 +25,8 @@ class HomeController extends GetxController {
   WeeklyShift? upcomingShift;
   WeeklyShift? ongoingShift;
   WeeklyShift? nextShift;
+  int? hoursWorked;
+  int? hoursTotal;
 
   List<Job> jobsList = [];
   bool isLoading = false;
@@ -36,6 +38,17 @@ class HomeController extends GetxController {
     final startTime = shift.shiftStart?.toDateString(DateFormats.hhmma) ?? '';
     final endTime = shift.shiftEnd?.toDateString(DateFormats.hhmma) ?? '';
     return '$startTime to $endTime';
+  }
+
+  String greeting() {
+    var hour = DateTime.now().hour;
+    if (hour < 12) {
+      return 'Good Morning';
+    }
+    if (hour < 17) {
+      return 'Good Afternoon';
+    }
+    return 'Good Evening';
   }
 
   updateAvailability(bool to) {
@@ -63,6 +76,8 @@ class HomeController extends GetxController {
       upcomingShift = r.data?.upcomingShifts;
       nextShift = r.data?.nextShift;
       ongoingShift = r.data?.ongoingShift;
+      hoursWorked = r.data?.hoursWorked;
+      hoursTotal = r.data?.totalHours;
       update([ControllerBuilders.homeController]);
     });
     update([ControllerBuilders.homeController]);
@@ -98,10 +113,47 @@ class HomeController extends GetxController {
 
   changeAvailability(BuildContext context, String status, String reason) async {
     final req = AvailabilityRequest(status: status, availabilityReason: reason);
+    // isLoading = true;
+    // update([
+    //   ControllerBuilders.homeController,
+    //   ControllerBuilders.profileAvailability
+    // ]);
+    var data = await homeRepositoryImpl.changeAvailability(req);
+    //isLoading = false;
+    // update([
+    //   ControllerBuilders.homeController,
+    //   ControllerBuilders.profileAvailability
+    // ]);
+    data.fold((l) {
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message, false);
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        } else {
+          changeStatus = !changeStatus;
+        }
+        update([
+          ControllerBuilders.homeController,
+          ControllerBuilders.profileAvailability
+        ]);
+      }
+    }, (r) {
+      LocalStorage.setAuthToken(r.data?.token ?? '');
+      LocalStorage.writeString(GetXStorageConstants.availability,
+          r.data?.employeeType == 2 ? '2' : '1');
+    });
+  }
+
+  updateUpcomingShiftCheckStart(BuildContext context, String status) async {
+    if (upcomingShift == null) {
+      return;
+    }
+    final req =
+        ChangeShiftRequest(status: status, shiftId: '${upcomingShift!.id}');
     isLoading = true;
     update([ControllerBuilders.homeController]);
 
-    var data = await homeRepositoryImpl.changeAvailability(req);
+    var data = await dashboardRepositoryImpl.changeCheckStart(req);
     isLoading = false;
     update([ControllerBuilders.homeController]);
 
@@ -116,8 +168,8 @@ class HomeController extends GetxController {
         update([ControllerBuilders.homeController]);
       }
     }, (r) {
-      LocalStorage.writeString(GetXStorageConstants.availability,
-          r.data?.employeeType == 2 ? '2' : '1');
+      fetchDashboard(context);
+      update([ControllerBuilders.homeController]);
     });
   }
 

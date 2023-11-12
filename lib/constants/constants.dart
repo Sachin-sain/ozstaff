@@ -12,6 +12,7 @@ class GetXStorageConstants {
   static const userEmail = "userEmail";
   static const userPassword = "userPassword";
   static const status = "userPassword";
+  static const firebaseID = "firebaseId";
 }
 
 class Constants {
@@ -38,6 +39,8 @@ class Constants {
       'https://ozstaff.com/privacy-policy?device=mobile';
   static const termsCondition =
       'https://ozstaff.com/terms-conditions?device=mobil';
+
+  static const kFirebasePassword = '123456';
 }
 
 class ControllerBuilders {
@@ -57,6 +60,7 @@ class ControllerBuilders {
   static String createTicketController = 'CreateTicketController';
   static String shiftDetailsController = 'ShiftDetailsController';
   static String chatController = 'ChatController';
+  static String profileAvailability = 'ProfileAvailabilityController';
 }
 
 class DateFormats {
@@ -66,4 +70,6 @@ class DateFormats {
   static String ddMMMyyyy = 'dd MMM yyyy';
   static String eDDMMM = 'E, dd MMM';
   static String hhmma = 'hh:mm a';
+  static String month = 'MMMM';
+  static String eeeee = 'EEEEE';
 }

@@ -19,4 +19,5 @@ class Apis {
   static const changeShiftStatus = '$baseUrl/change-shift-status/';
   static const getWeekShifts = '$baseUrl/get-week-shifts';
   static const uploadFile = '$baseUrl/upload-file';
+  static const upcomingCheckStart = '$baseUrl/shifts/check-start/';
 }

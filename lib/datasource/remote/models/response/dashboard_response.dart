@@ -24,27 +24,34 @@ class DashboardData {
   final WeeklyShift? upcomingShifts;
   final WeeklyShift? ongoingShift;
   final WeeklyShift? nextShift;
+  final int? hoursWorked;
+  final int? totalHours;
 
   DashboardData({
     this.shiftRequest,
     this.upcomingShifts,
     this.ongoingShift,
     this.nextShift,
+    this.hoursWorked,
+    this.totalHours,
   });
 
   factory DashboardData.fromJson(Map<String, dynamic> json) => DashboardData(
-      shiftRequest: json["shift_requests"] == null
-          ? []
-          : List<WeeklyShift>.from(
-              json["shift_requests"]!.map((x) => WeeklyShift.fromJson(x)),
-            ),
-      upcomingShifts: json["upcoming_shifts"] == null
-          ? null
-          : WeeklyShift.fromJson(json["upcoming_shifts"]),
-      ongoingShift: json["on_going_Shifts"] == null
-          ? null
-          : WeeklyShift.fromJson(json["on_going_Shifts"]),
-      nextShift: json["next_shift"] == null
-          ? null
-          : WeeklyShift.fromJson(json["next_shift"]));
+        hoursWorked: json['hours_worked'],
+        totalHours: json['total_hours'],
+        shiftRequest: json["shift_requests"] == null
+            ? []
+            : List<WeeklyShift>.from(
+                json["shift_requests"]!.map((x) => WeeklyShift.fromJson(x)),
+              ),
+        upcomingShifts: json["upcoming_shifts"] == null
+            ? null
+            : WeeklyShift.fromJson(json["upcoming_shifts"]),
+        ongoingShift: json["on_going_Shifts"] == null
+            ? null
+            : WeeklyShift.fromJson(json["on_going_Shifts"]),
+        nextShift: json["next_shift"] == null
+            ? null
+            : WeeklyShift.fromJson(json["next_shift"]),
+      );
 }

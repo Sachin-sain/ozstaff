@@ -6,10 +6,12 @@ class HeightDimensions {
   static double initHeight() {
     return ScreenUtil().screenHeight;
   }
+
   static double getHeight(double value) {
-    final calculatedValue = (ScreenUtil().screenHeight/690) * value;
+    final calculatedValue = (ScreenUtil().screenHeight / 690) * value;
     return calculatedValue;
   }
+
   static double get screenHeight => initHeight();
   static final height = getHeight(deviceHeight);
   static final h_5 = getHeight(5.0);
@@ -75,17 +77,20 @@ class HeightDimensions {
 class WidthDimensions {
   static const defaultWidth = 360.0;
   static double getWidth(double value) {
-    final calculatedValue = (ScreenUtil().screenWidth/360) * value;
+    final calculatedValue = (ScreenUtil().screenWidth / 360) * value;
     return calculatedValue;
   }
+
   static double initWidth() {
     return ScreenUtil().screenWidth;
   }
+
   static double get screenWidth => initWidth();
   static final width = getWidth(defaultWidth);
   static final w_2 = getWidth(2.0);
   static final w_3 = getWidth(3.0);
   static final w_5 = getWidth(5.0);
+  static final w_7 = getWidth(7.0);
   static final w_8 = getWidth(8.0);
   static final w_10 = getWidth(10.0);
   static final w_12 = getWidth(12.0);

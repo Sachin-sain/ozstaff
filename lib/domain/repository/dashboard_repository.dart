@@ -8,4 +8,6 @@ abstract class DashboardRepository {
   Future<Either<Failure, DashboardResponse>> getDashoard();
   Future<Either<Failure, CommonResponse>> changeShiftStatus(
       ChangeShiftRequest request);
+  Future<Either<Failure, CommonResponse>> changeCheckStart(
+      ChangeShiftRequest request);
 }

@@ -80,8 +80,23 @@ class LoginController extends GetxController {
         // String message = r.message ?? '';
         // ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
-        Get.toNamed(AppRoutes.otp,
-            arguments: {'email': emailTextController.text, 'type': "email"});
+        LocalStorage.writeString(
+            GetXStorageConstants.userId, r.data?.id.toString() ?? '');
+        LocalStorage.writeString(GetXStorageConstants.userName,
+            "${r.data?.firstName.toString()} ${r.data?.lastName.toString()}");
+        LocalStorage.writeString(
+            GetXStorageConstants.email, r.data?.email ?? '');
+        LocalStorage.setAuthToken(r.data?.token ?? '');
+        LocalStorage.writeBool(GetXStorageConstants.isUserLogged, true);
+        LocalStorage.writeString(GetXStorageConstants.availability,
+            r.data?.employeeType.toString() ?? '');
+        LocalStorage.writeString(
+            GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
+        LocalStorage.writeList(
+            GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
+        Get.toNamed(AppRoutes.dashBoard);
+        // Get.toNamed(AppRoutes.otp,
+        //    arguments: {'email': emailTextController.text, 'type': "email"});
         update([ControllerBuilders.loginController]);
       });
       update([ControllerBuilders.loginController]);

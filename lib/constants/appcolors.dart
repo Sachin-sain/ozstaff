@@ -18,4 +18,5 @@ class AppColors {
   static const red = Color(0xffFF2C2C);
   static const splashColor = Color(0xff23BB38);
   static const grayishBackground = Color(0xffF3F3F3);
+  static const lightBackground = Color(0xffE7E7E7);
 }
