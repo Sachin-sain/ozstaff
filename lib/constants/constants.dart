@@ -13,6 +13,9 @@ class GetXStorageConstants {
   static const userPassword = "userPassword";
   static const status = "userPassword";
   static const firebaseID = "firebaseId";
+  static const latitude = "latitude";
+  static const longitude = "longitude";
+  static const fcmToken = "fcmToken";
 }
 
 class Constants {
@@ -60,6 +63,7 @@ class ControllerBuilders {
   static String createTicketController = 'CreateTicketController';
   static String shiftDetailsController = 'ShiftDetailsController';
   static String chatController = 'ChatController';
+  static String switchController = 'switchController';
   static String profileAvailability = 'ProfileAvailabilityController';
 }
 

@@ -1,3 +1,5 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,14 +9,17 @@ import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/di/di.dart';
 import 'package:ozstaff/presentation/getx/app_pages.dart';
+import 'package:ozstaff/utils/firebase_notifications.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   runApp(const MyApp());
 }
 

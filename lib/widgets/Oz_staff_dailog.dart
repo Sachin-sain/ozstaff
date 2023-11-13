@@ -150,7 +150,7 @@ class OzStaffCheckDialog extends StatefulWidget {
 }
 
 class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
-  final HomeController homeController = Get.put(HomeController());
+  final SwitchController switchController = Get.put(SwitchController());
   int? selectedIndex;
 
   @override
@@ -257,7 +257,7 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   onTap: () async {
                     Get.back();
                     if (selectedIndex != null) {
-                      await homeController.changeAvailability(context, "2",
+                      await switchController.changeAvailability(context, "2",
                           widget.reason[selectedIndex ?? 0].reasonName ?? '');
                     }
                   },

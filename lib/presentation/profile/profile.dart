@@ -30,7 +30,7 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   final ProfileController profileController = Get.find<ProfileController>();
-  final HomeController homeController = Get.put(HomeController());
+  final SwitchController switchController = Get.put(SwitchController());
   @override
   Widget build(BuildContext context) {
     return GetBuilder(
@@ -181,8 +181,8 @@ class _ProfileState extends State<Profile> {
                         SizedBox(
                           height: HeightDimensions.h_30,
                           child: GetBuilder(
-                            init: homeController,
-                            id: ControllerBuilders.homeController,
+                            init: switchController,
+                            id: ControllerBuilders.switchController,
                             builder: (controller) {
                               return OzStaffSwitch(
                                   key: UniqueKey(),
@@ -207,7 +207,7 @@ class _ProfileState extends State<Profile> {
                                         },
                                       );
                                     } else {
-                                      homeController.changeAvailability(
+                                      controller.changeAvailability(
                                           context, '1', 'available');
                                     }
                                   });

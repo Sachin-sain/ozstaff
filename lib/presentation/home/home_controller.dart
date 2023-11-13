@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:ozstaff/constants/constants.dart';
@@ -40,6 +41,18 @@ class HomeController extends GetxController {
     return '$startTime to $endTime';
   }
 
+  Future<void> getCurrentLocation() async {
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      await Geolocator.requestPermission();
+    }
+    Position position = await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+    LocalStorage.setLatitude(position.latitude.toString());
+    LocalStorage.setLongitude(position.longitude.toString());
+  }
+
   String greeting() {
     var hour = DateTime.now().hour;
     if (hour < 12) {
@@ -53,13 +66,12 @@ class HomeController extends GetxController {
 
   updateAvailability(bool to) {
     changeStatus = to;
-    update([ControllerBuilders.homeController]);
+    update([ControllerBuilders.switchController]);
   }
 
   fetchDashboard(BuildContext context) async {
     isLoading = true;
     update([ControllerBuilders.homeController]);
-
     var data = await dashboardRepositoryImpl.getDashoard();
     isLoading = false;
 
@@ -111,38 +123,6 @@ class HomeController extends GetxController {
     update([ControllerBuilders.shiftDetailsController]);
   }
 
-  changeAvailability(BuildContext context, String status, String reason) async {
-    final req = AvailabilityRequest(status: status, availabilityReason: reason);
-    // isLoading = true;
-    // update([
-    //   ControllerBuilders.homeController,
-    //   ControllerBuilders.profileAvailability
-    // ]);
-    var data = await homeRepositoryImpl.changeAvailability(req);
-    //isLoading = false;
-    // update([
-    //   ControllerBuilders.homeController,
-    //   ControllerBuilders.profileAvailability
-    // ]);
-    data.fold((l) {
-      if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        } else {
-          changeStatus = !changeStatus;
-        }
-        update([
-          ControllerBuilders.homeController,
-          ControllerBuilders.profileAvailability
-        ]);
-      }
-    }, (r) {
-      LocalStorage.setAuthToken(r.data?.token ?? '');
-      LocalStorage.writeString(GetXStorageConstants.availability,
-          r.data?.employeeType == 2 ? '2' : '1');
-    });
-  }
 
   updateUpcomingShiftCheckStart(BuildContext context, String status) async {
     if (upcomingShift == null) {
@@ -207,4 +187,51 @@ class HomeController extends GetxController {
           context, 'Something went wrong, please try later', false);
     }
   }
+}
+
+class SwitchController extends GetxController {
+  bool changeStatus =
+  LocalStorage.getString(GetXStorageConstants.availability) == '2'
+      ? false
+      : true;
+  final HomeRepositoryImpl homeRepositoryImpl = HomeRepositoryImpl();
+
+  updateAvailability(bool to) {
+    changeStatus = to;
+    update([ControllerBuilders.switchController]);
+  }
+
+  changeAvailability(BuildContext context, String status, String reason) async {
+    final req = AvailabilityRequest(status: status, availabilityReason: reason);
+    // isLoading = true;
+    // update([
+    //   ControllerBuilders.homeController,
+    //   ControllerBuilders.profileAvailability
+    // ]);
+    var data = await homeRepositoryImpl.changeAvailability(req);
+    //isLoading = false;
+    // update([
+    //   ControllerBuilders.homeController,
+    //   ControllerBuilders.profileAvailability
+    // ]);
+    data.fold((l) {
+      if (l is ServerFailure) {
+        ToastUtils.showCustomToast(context, l.message, false);
+        if (l.type == ExceptionType.logout) {
+          logoutUser();
+        } else {
+          changeStatus = !changeStatus;
+        }
+        update([
+          ControllerBuilders.switchController,
+          ControllerBuilders.profileAvailability
+        ]);
+      }
+    }, (r) {
+      LocalStorage.setAuthToken(r.data?.token ?? '');
+      LocalStorage.writeString(GetXStorageConstants.availability,
+          r.data?.employeeType == 2 ? '2' : '1');
+    });
+  }
+
 }

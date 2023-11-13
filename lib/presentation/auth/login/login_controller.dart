@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
@@ -76,7 +77,8 @@ class LoginController extends GetxController {
           buttonLoading = false;
           update([ControllerBuilders.loginController]);
         }
-      }, (r) {
+      }, (r) async {
+        await firebaseLogin();
         // String message = r.message ?? '';
         // ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
@@ -127,5 +129,42 @@ class LoginController extends GetxController {
       });
       update([ControllerBuilders.loginController]);
     } else {}
+  }
+
+  firebaseLogin() async {
+    try {
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: LocalStorage.getString(GetXStorageConstants.email),
+        password: Constants.kFirebasePassword,
+      );
+      final userId = credential.user?.uid ?? '';
+      LocalStorage.writeString(GetXStorageConstants.firebaseID, userId);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') {
+        createFirebaseUserIfNotExist();
+        print('No user found for that email.');
+      } else if (e.code == 'wrong-password') {
+        print('Wrong password provided for that user.');
+      }
+    }
+  }
+
+  createFirebaseUserIfNotExist() async {
+    try {
+      final credential =
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: LocalStorage.getString(GetXStorageConstants.email),
+        password: Constants.kFirebasePassword,
+      );
+      await firebaseLogin();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'weak-password') {
+        print('The password provided is too weak.');
+      } else if (e.code == 'email-already-in-use') {
+        print('The account already exists for that email.');
+      }
+    } catch (e) {
+      print(e);
+    }
   }
 }

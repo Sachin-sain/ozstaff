@@ -19,6 +19,7 @@ class ChatController extends GetxController {
         messageContent: "Is there any thing wrong?",
         messageType: MessageType.receiver),
   ];
+
   void scrollToLatestTicket() {
     if (scrollController.hasClients) {
       final position = scrollController.position.minScrollExtent;

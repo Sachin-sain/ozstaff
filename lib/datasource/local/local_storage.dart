@@ -37,8 +37,24 @@ class LocalStorage {
     box.write(GetXStorageConstants.authToken, token);
   }
 
+  static void setLatitude(String value) {
+    box.write(GetXStorageConstants.latitude, value);
+  }
+
+  static void setLongitude(String value) {
+    box.write(GetXStorageConstants.longitude, value);
+  }
+
   static String getAuthToken() {
     return box.read(GetXStorageConstants.authToken) ?? "";
+  }
+
+  static void setFCM(String token) {
+     box.write(GetXStorageConstants.fcmToken,token);
+  }
+
+  static void getFCM() {
+    box.read(GetXStorageConstants.fcmToken);
   }
 
   static void clear() {
