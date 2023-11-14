@@ -78,7 +78,6 @@ class LoginController extends GetxController {
           update([ControllerBuilders.loginController]);
         }
       }, (r) async {
-        await firebaseLogin();
         // String message = r.message ?? '';
         // ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
@@ -96,9 +95,8 @@ class LoginController extends GetxController {
             GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
         LocalStorage.writeList(
             GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
+        await firebaseLogin();
         Get.toNamed(AppRoutes.dashBoard);
-        // Get.toNamed(AppRoutes.otp,
-        //    arguments: {'email': emailTextController.text, 'type': "email"});
         update([ControllerBuilders.loginController]);
       });
       update([ControllerBuilders.loginController]);
@@ -151,7 +149,6 @@ class LoginController extends GetxController {
 
   createFirebaseUserIfNotExist() async {
     try {
-      final credential =
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: LocalStorage.getString(GetXStorageConstants.email),
         password: Constants.kFirebasePassword,

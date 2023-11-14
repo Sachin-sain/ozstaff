@@ -153,10 +153,10 @@ class TicketController extends GetxController {
     final XFile? pickedImage = await _picker.pickImage(source: source);
     if (pickedImage != null) {
       image = File(pickedImage.path);
-      if (image != null && context.mounted) {
+      if (image != null) {
         uploadImage(context, image!);
       }
-      Get.back();
+      //Get.back();
     }
     update([ControllerBuilders.createTicketController]);
   }
