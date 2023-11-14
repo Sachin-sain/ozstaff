@@ -54,14 +54,14 @@ class _LoginState extends State<Login> {
                   padding: EdgeInsets.only(
                       left: WidthDimensions.w_15, right: WidthDimensions.w_15),
                   child: OzContainer(
-                    //height: MediaQuery.of(context).size.height,
+                    // height: MediaQuery.of(context).size.height,
                     width: double.infinity,
                     child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          VerticalSpacing(height: HeightDimensions.h_80),
+                          VerticalSpacing(height: HeightDimensions.h_60),
                           SizedBox(
                               width: HeightDimensions.h_200,
                               child: Image.asset(Images.ozStaff)),

@@ -68,4 +68,8 @@ class Images {
       'assets/images/no_current_week_job.png';
   static const String folder = 'assets/images/folder.png';
   static const String calenderGreen = 'assets/images/calender_green.png';
+  static const String edges = 'assets/images/edges.png';
+  static const String faceIcon = 'assets/images/face_icon.png';
+  static const String rounded = 'assets/images/rounded.png';
+  static const String seperatorGreen = 'assets/images/seperator_green.png';
 }

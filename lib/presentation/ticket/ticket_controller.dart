@@ -160,7 +160,7 @@ class TicketController extends GetxController {
       if (image != null && context.mounted) {
         uploadImage(context, image!);
       }
-      Get.back();
+      // Get.back();
     }
     update([ControllerBuilders.createTicketController]);
   }

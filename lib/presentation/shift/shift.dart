@@ -368,9 +368,9 @@ class _ShiftState extends State<Shift> {
                                                             .w_5),
                                                     Expanded(
                                                       child: OZTextWidget(
-                                                          title: shift
-                                                                  .siteAddress ??
-                                                              '',
+                                                          title:
+                                                              shift.siteCity ??
+                                                                  '',
                                                           maxLines: 2,
                                                           style: AppTextStyle
                                                               .normalTextStyle(

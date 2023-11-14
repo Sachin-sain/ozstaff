@@ -28,3 +28,5 @@ class DirectionLauncher {
     }
   }
 }
+
+enum ShiftActionType { clockIn, clockOut }

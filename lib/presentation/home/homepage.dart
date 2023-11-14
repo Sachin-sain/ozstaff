@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
@@ -8,7 +10,9 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
+import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
+import 'package:ozstaff/utils/utility.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/calender_view.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
@@ -18,7 +22,7 @@ import 'package:ozstaff/widgets/oz_switch.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 import 'package:ozstaff/utils/extensions.dart';
-
+// import 'package:permission_handler/permission_handler.dart';
 import '../../datasource/remote/models/response/otp_response.dart';
 
 class HomePage extends StatefulWidget {
@@ -31,6 +35,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final HomeController homeController = Get.put(HomeController());
+  final FaceController faceController = Get.put(FaceController());
 
   final tempFlag = false;
   @override
@@ -38,6 +43,11 @@ class _HomePageState extends State<HomePage> {
     homeController.requestSimilarJobs(context);
     homeController.fetchDashboard(context);
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
@@ -262,7 +272,7 @@ class _HomePageState extends State<HomePage> {
                                   HorizontalSpacing(width: WidthDimensions.w_5),
                                   OZTextWidget(
                                       title: getController
-                                              .ongoingShift?.siteAddress ??
+                                              .ongoingShift?.siteCity ??
                                           '',
                                       style: AppTextStyle.normalTextStyle(
                                           FontSize.sp_12, AppColors.black)),
@@ -271,13 +281,15 @@ class _HomePageState extends State<HomePage> {
                               VerticalSpacing(height: HeightDimensions.h_18),
                               SizedBox(
                                 height: HeightDimensions.h_15,
-                                child: const ClipRRect(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
+                                child: ClipRRect(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(10)),
                                   child: LinearProgressIndicator(
-                                    value: 0.5,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                        AppColors.appColor),
+                                    value: getController.getOngoingProgress(
+                                        getController.ongoingShift!),
+                                    valueColor:
+                                        const AlwaysStoppedAnimation<Color>(
+                                            AppColors.appColor),
                                     backgroundColor: AppColors.white,
                                   ),
                                 ),
@@ -288,12 +300,29 @@ class _HomePageState extends State<HomePage> {
                                   showDialog(
                                       context: context,
                                       builder: (context) {
-                                        return const OzStaffDialog(
+                                        return OzStaffDialog(
                                           title:
-                                              "Your Today's Shift has been ended please click button to clock out",
-                                          buttonTitle: 'Clock out',
+                                              "You are going to check out for today's shift",
+                                          buttonTitle: 'Okay',
+                                          onTap: () {
+                                            getController.actionType =
+                                                ShiftActionType.clockOut;
+                                            getController.postAttendence(
+                                                context,
+                                                getController.ongoingShift!,
+                                                '31b4f1ab1380061760290322dbbdc9ca.jpg');
+                                          },
                                         );
                                       });
+                                  // showDialog(
+                                  //     context: context,
+                                  //     builder: (context) {
+                                  //       return const OzStaffDialog(
+                                  //         title:
+                                  //             "Your Today's Shift has been ended please click button to clock out",
+                                  //         buttonTitle: 'Clock out',
+                                  //       );
+                                  //     });
                                 },
                                 child: OzContainer(
                                   decoration: BoxDecoration(
@@ -433,8 +462,8 @@ class _HomePageState extends State<HomePage> {
                                         HorizontalSpacing(
                                             width: WidthDimensions.w_5),
                                         OZTextWidget(
-                                            title: getController.upcomingShift
-                                                    ?.siteAddress ??
+                                            title: getController
+                                                    .upcomingShift?.siteCity ??
                                                 '',
                                             style: AppTextStyle.normalTextStyle(
                                                 FontSize.sp_12,
@@ -444,18 +473,33 @@ class _HomePageState extends State<HomePage> {
                                     VerticalSpacing(
                                         height: HeightDimensions.h_15),
                                     GestureDetector(
-                                      onTap: () {
-                                        showDialog(
-                                            context: context,
-                                            builder: (context) {
-                                              return const OzStaffImageDialog(
-                                                title: 'Sorry! Can’t Login ',
-                                                subtitle:
-                                                    'You’re far from from your work\nlocation',
-                                                image: Images.cantLogin,
-                                                isLogout: true,
-                                              );
-                                            });
+                                      onTap: () async {
+                                        getController.actionType =
+                                            ShiftActionType.clockIn;
+
+                                        final permissionStatus =
+                                            await faceController
+                                                .cameraSetup(context);
+                                        // if (permissionStatus) {
+                                        Timer(const Duration(seconds: 1), () {
+                                          Get.toNamed(
+                                            AppRoutes.facePunch,
+                                          );
+                                        });
+                                        // }
+
+                                        // TODO: When location manager integrated
+                                        // showDialog(
+                                        //     context: context,
+                                        //     builder: (context) {
+                                        //       return const OzStaffImageDialog(
+                                        //         title: 'Sorry! Can’t Login ',
+                                        //         subtitle:
+                                        //             'You’re far from from your work\nlocation',
+                                        //         image: Images.cantLogin,
+                                        //         isLogout: true,
+                                        //       );
+                                        //     });
                                       },
                                       child: OzContainer(
                                         decoration: BoxDecoration(
@@ -677,9 +721,9 @@ class _HomePageState extends State<HomePage> {
                                     HorizontalSpacing(
                                         width: WidthDimensions.w_5),
                                     OZTextWidget(
-                                        title: getController
-                                                .nextShift?.siteAddress ??
-                                            '',
+                                        title:
+                                            getController.nextShift?.siteCity ??
+                                                '',
                                         style: AppTextStyle.normalTextStyle(
                                             FontSize.sp_12, AppColors.black)),
                                   ],
@@ -815,7 +859,8 @@ class _HomePageState extends State<HomePage> {
                                     onTap: () {
                                       Get.toNamed(AppRoutes.shiftDetail,
                                           arguments: {
-                                            'shift': getController.shifts.first
+                                            'shift': getController.shifts.first,
+                                            'inDays': true
                                           });
                                     },
                                     child: OzContainer(
