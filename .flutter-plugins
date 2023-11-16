@@ -1,6 +1,7 @@
 # This is a generated file; do not edit or check into version control.
 cloud_firestore=/Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore-4.13.0/
 cloud_firestore_web=/Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore_web-3.8.4/
+file_picker=/Users/rohit/.pub-cache/hosted/pub.dev/file_picker-6.1.1/
 file_selector_linux=/Users/rohit/.pub-cache/hosted/pub.dev/file_selector_linux-0.9.2+1/
 file_selector_macos=/Users/rohit/.pub-cache/hosted/pub.dev/file_selector_macos-0.9.3+3/
 file_selector_windows=/Users/rohit/.pub-cache/hosted/pub.dev/file_selector_windows-0.9.3+1/
@@ -25,6 +26,7 @@ image_picker_linux=/Users/rohit/.pub-cache/hosted/pub.dev/image_picker_linux-0.2
 image_picker_macos=/Users/rohit/.pub-cache/hosted/pub.dev/image_picker_macos-0.2.1+1/
 image_picker_windows=/Users/rohit/.pub-cache/hosted/pub.dev/image_picker_windows-0.2.1+1/
 map_launcher=/Users/rohit/.pub-cache/hosted/pub.dev/map_launcher-3.0.1/
+package_info_plus=/Users/rohit/.pub-cache/hosted/pub.dev/package_info_plus-4.2.0/
 path_provider=/Users/rohit/.pub-cache/hosted/pub.dev/path_provider-2.1.1/
 path_provider_android=/Users/rohit/.pub-cache/hosted/pub.dev/path_provider_android-2.2.0/
 path_provider_foundation=/Users/rohit/.pub-cache/hosted/pub.dev/path_provider_foundation-2.3.1/
@@ -42,3 +44,4 @@ video_player=/Users/rohit/.pub-cache/hosted/pub.dev/video_player-2.8.1/
 video_player_android=/Users/rohit/.pub-cache/hosted/pub.dev/video_player_android-2.4.10/
 video_player_avfoundation=/Users/rohit/.pub-cache/hosted/pub.dev/video_player_avfoundation-2.5.1/
 video_player_web=/Users/rohit/.pub-cache/hosted/pub.dev/video_player_web-2.1.2/
+wakelock_plus=/Users/rohit/.pub-cache/hosted/pub.dev/wakelock_plus-1.1.3/

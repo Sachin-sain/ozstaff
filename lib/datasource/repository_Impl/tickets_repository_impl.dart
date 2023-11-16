@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -32,6 +33,7 @@ class TicketController extends GetxController {
   final TicketsRepositoryImpl ticketRepositoryImpl = TicketsRepositoryImpl();
   List<Ticket> allTickets = [];
   File? image;
+  FilePickerResult? document;
   bool isLoading = false;
   final restClient = Get.find<RestClient>();
   final part = MultiPart();
@@ -51,6 +53,15 @@ class TicketController extends GetxController {
       update([ControllerBuilders.createTicketController]);
     });
     update([ControllerBuilders.createTicketController]);
+  }
+
+  void pickFile(BuildContext context) async {
+    final result = await FilePicker.platform.pickFiles(allowMultiple: false);
+     document = result;
+     if(result !=null) {
+       print(document?.paths);
+     }
+     update([ControllerBuilders.createTicketController]);
   }
 
   uploadImage(BuildContext context, File file) async {
@@ -124,7 +135,6 @@ class TicketController extends GetxController {
       return;
     }
     isLoading = true;
-
     var data = await ticketRepositoryImpl.uploadVideo(file);
     data.fold((l) {
       if (l is ServerFailure) {
