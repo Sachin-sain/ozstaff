@@ -174,8 +174,10 @@ class TicketScreen extends StatelessWidget {
                   )
               ],
             ),
-            bottomNavigationBar: Padding(
+            bottomNavigationBar: Container(
+              color: AppColors.white,
               padding: EdgeInsets.only(
+                top: HeightDimensions.h_10,
                 left: WidthDimensions.w_15,
                 right: WidthDimensions.w_15,
                 bottom: HeightDimensions.h_10,

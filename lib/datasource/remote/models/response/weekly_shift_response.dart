@@ -94,6 +94,7 @@ class WeeklyShift {
   String? position;
   String? siteName;
   String? siteShowAddress;
+  String? siteCity;
   String? siteAddress;
   String? siteLatitude;
   String? siteLongitude;
@@ -162,6 +163,7 @@ class WeeklyShift {
       this.isShiftAccepted,
       this.shiftBreak,
       this.batch,
+      this.siteCity,
       this.workDuration});
 
   WeeklyShift.fromJson(Map<String, dynamic> json) {
@@ -241,5 +243,6 @@ class WeeklyShift {
     shiftBreak = json['shift_break'];
     batch = json['batch'];
     workDuration = json['work_duration'];
+    siteCity = json['site_city'];
   }
 }

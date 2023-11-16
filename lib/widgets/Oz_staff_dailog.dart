@@ -120,6 +120,9 @@ class OzStaffDialog extends StatelessWidget {
                       child: OzTextButton(
                           onTap: () {
                             Navigator.pop(context);
+                            if (onTap != null) {
+                              onTap!();
+                            }
                           },
                           title: buttonTitle ?? 'view',
                           margin: EdgeInsets.zero,
@@ -378,8 +381,6 @@ class OzStaffImageDialog extends StatelessWidget {
                                     if (onPositiveTap != null) {
                                       onPositiveTap!();
                                     }
-
-                                    // Get.toNamed(AppRoutes.facePunch);
                                   })),
                           HorizontalSpacing(width: WidthDimensions.w_10),
                           Expanded(

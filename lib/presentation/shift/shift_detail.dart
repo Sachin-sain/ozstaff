@@ -7,7 +7,6 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
-import 'package:ozstaff/datasource/remote/models/response/dashboard_response.dart';
 import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/presentation/shift/shift_controller.dart';
@@ -29,12 +28,14 @@ class ShiftDetail extends StatefulWidget {
 
 class _ShiftDetailState extends State<ShiftDetail> {
   WeeklyShift? shift;
+  bool inDays = false;
   final HomeController homeController = Get.put(HomeController());
   final ShiftController shiftController = Get.put(ShiftController());
 
   @override
   void initState() {
     shift = Get.arguments['shift'];
+    inDays = Get.arguments['inDays'] ?? false;
     super.initState();
   }
 
@@ -181,7 +182,11 @@ class _ShiftDetailState extends State<ShiftDetail> {
                                           .capitalizeFirstChar()),
                                   VerticalSpacing(
                                       height: HeightDimensions.h_10),
-                                  buildRow('Address :', shift?.address ?? ''),
+                                  buildRow(
+                                      'Address :',
+                                      shift?.siteShowAddress
+                                              ?.capitalizeFirstChar() ??
+                                          ''),
                                   VerticalSpacing(
                                       height: HeightDimensions.h_10),
                                   buildRow('Department :',
@@ -196,8 +201,10 @@ class _ShiftDetailState extends State<ShiftDetail> {
                                           shiftEnd: shift!.shiftEnd))),
                                   VerticalSpacing(
                                       height: HeightDimensions.h_10),
-                                  buildRow('Duration : ',
-                                      '${shift?.workDuration ?? 0} Weeks'),
+                                  buildRow(
+                                      'Duration : ',
+                                      shiftController.getWorkDuration(
+                                          shift!, inDays)),
                                   VerticalSpacing(
                                       height: HeightDimensions.h_10),
                                   buildRow('Position :', shift?.position ?? ''),
@@ -207,14 +214,19 @@ class _ShiftDetailState extends State<ShiftDetail> {
                               ),
                             ),
                             VerticalSpacing(height: HeightDimensions.h_15),
-                            Flexible(
-                                child: OZTextWidget(
-                                    textOverflow: TextOverflow.visible,
-                                    title:
-                                        'We are all counting on you so if you accept, bring nothing less than your A-game, and GO CRUSIT LEGEND',
-                                    style: AppTextStyle.normalLightTextStyle(
-                                        FontSize.sp_12, AppColors.blackLight))),
-                            VerticalSpacing(height: HeightDimensions.h_8),
+                            if ((shift?.isShiftAccepted ?? '').contains(
+                                'pending'))
+                              Flexible(
+                                  child: OZTextWidget(
+                                      textOverflow: TextOverflow.visible,
+                                      title:
+                                          'We are all counting on you so if you accept, bring nothing less than your A-game, and GO CRUSIT LEGEND',
+                                      style: AppTextStyle.normalLightTextStyle(
+                                          FontSize.sp_12,
+                                          AppColors.blackLight))),
+                            if ((shift?.isShiftAccepted ?? '')
+                                .contains('pending'))
+                              VerticalSpacing(height: HeightDimensions.h_8),
                             Flexible(
                                 child: OZTextWidget(
                                     textOverflow: TextOverflow.visible,
@@ -225,38 +237,43 @@ class _ShiftDetailState extends State<ShiftDetail> {
                                             fontSize: FontSize.sp_12,
                                             color: AppColors.blackLight))),
                             VerticalSpacing(height: HeightDimensions.h_15),
-                            Row(
-                              children: [
-                                OZTextWidget(
-                                    title: 'Please press',
-                                    style: AppTextStyle.normalLightTextStyle(
-                                        FontSize.sp_12, AppColors.blackLight)),
-                                HorizontalSpacing(width: WidthDimensions.w_3),
-                                OZTextWidget(
-                                    title: 'YES',
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_12,
-                                            color: AppColors.black)),
-                                HorizontalSpacing(width: WidthDimensions.w_3),
-                                OZTextWidget(
-                                    title: 'to confirm or ',
-                                    style: AppTextStyle.normalLightTextStyle(
-                                        FontSize.sp_12, AppColors.blackLight)),
-                                HorizontalSpacing(width: WidthDimensions.w_3),
-                                OZTextWidget(
-                                    title: 'PASS',
-                                    style:
-                                        AppTextStyle.themeBoldNormalTextStyle(
-                                            fontSize: FontSize.sp_12,
-                                            color: AppColors.black)),
-                                HorizontalSpacing(width: WidthDimensions.w_3),
-                                OZTextWidget(
-                                    title: 'to cancel shift .',
-                                    style: AppTextStyle.normalLightTextStyle(
-                                        FontSize.sp_12, AppColors.blackLight)),
-                              ],
-                            ),
+                            if ((shift?.isShiftAccepted ?? '')
+                                .contains('pending'))
+                              Row(
+                                children: [
+                                  OZTextWidget(
+                                      title: 'Please press',
+                                      style: AppTextStyle.normalLightTextStyle(
+                                          FontSize.sp_12,
+                                          AppColors.blackLight)),
+                                  HorizontalSpacing(width: WidthDimensions.w_3),
+                                  OZTextWidget(
+                                      title: 'YES',
+                                      style:
+                                          AppTextStyle.themeBoldNormalTextStyle(
+                                              fontSize: FontSize.sp_12,
+                                              color: AppColors.black)),
+                                  HorizontalSpacing(width: WidthDimensions.w_3),
+                                  OZTextWidget(
+                                      title: 'to confirm or ',
+                                      style: AppTextStyle.normalLightTextStyle(
+                                          FontSize.sp_12,
+                                          AppColors.blackLight)),
+                                  HorizontalSpacing(width: WidthDimensions.w_3),
+                                  OZTextWidget(
+                                      title: 'PASS',
+                                      style:
+                                          AppTextStyle.themeBoldNormalTextStyle(
+                                              fontSize: FontSize.sp_12,
+                                              color: AppColors.black)),
+                                  HorizontalSpacing(width: WidthDimensions.w_3),
+                                  OZTextWidget(
+                                      title: 'to cancel shift .',
+                                      style: AppTextStyle.normalLightTextStyle(
+                                          FontSize.sp_12,
+                                          AppColors.blackLight)),
+                                ],
+                              ),
                             const Spacer(),
                           ],
                         ),
@@ -287,7 +304,7 @@ class _ShiftDetailState extends State<ShiftDetail> {
           child: OZTextWidget(
               textAlign: TextAlign.start,
               title: name,
-              maxLines: 2,
+              maxLines: 5,
               style: AppTextStyle.themeBoldNormalTextStyle(
                   fontSize: FontSize.sp_11, color: AppColors.black)),
         ),

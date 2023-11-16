@@ -65,6 +65,7 @@ class ControllerBuilders {
   static String chatController = 'ChatController';
   static String switchController = 'switchController';
   static String profileAvailability = 'ProfileAvailabilityController';
+  static String attendenceController = 'AttendenceController';
 }
 
 class DateFormats {
@@ -76,4 +77,5 @@ class DateFormats {
   static String hhmma = 'hh:mm a';
   static String month = 'MMMM';
   static String eeeee = 'EEEEE';
+  static String eeeDDyyyyhhmma = 'EEE, dd, yyyy | hh:mm a';
 }

@@ -60,6 +60,28 @@ class ShiftController extends GetxController {
     return days < 0;
   }
 
+  String durationInDays(WeeklyShift shift) {
+    final days = shift.workDuration ?? 0;
+    final suffix = days > 1 ? 'Days' : 'Day';
+    return '$days $suffix';
+  }
+
+  String durationInHours(WeeklyShift shift) {
+    final days = shift.workDuration ?? 0;
+    final suffix = days > 1 ? 'Hrs' : 'Hr';
+    return '$days $suffix';
+  }
+
+  String durationInWeeks(WeeklyShift shift) {
+    final days = shift.workDuration ?? 0;
+    final suffix = days > 1 ? 'Weeks' : 'Week';
+    return '$days $suffix';
+  }
+
+  String getWorkDuration(WeeklyShift shift, bool inDays) {
+    return inDays ? durationInDays(shift) : durationInHours(shift);
+  }
+
   String getWorkTime(WeeklyShift shift) {
     final startTime = shift.shiftStart?.toDateString(DateFormats.hhmma) ?? '';
     final endTime = shift.shiftEnd?.toDateString(DateFormats.hhmma) ?? '';
