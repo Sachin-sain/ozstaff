@@ -38,6 +38,7 @@ class OtpController extends GetxController {
       }, (r) async {
         // String message = r.message ?? '';
         // ToastUtils.showCustomToast(context, message, true);
+        await firebaseLogin();
         buttonLoading = false;
         LocalStorage.writeString(
             GetXStorageConstants.userId, r.data?.id.toString() ?? '');
@@ -60,5 +61,40 @@ class OtpController extends GetxController {
     } else {}
   }
 
+  firebaseLogin() async {
+    try {
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: LocalStorage.getString(GetXStorageConstants.email),
+        password: Constants.kFirebasePassword,
+      );
+      final userId = credential.user?.uid ?? '';
+      LocalStorage.writeString(GetXStorageConstants.firebaseID, userId);
+      print('Firebase logged email.');
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') {
+        createFirebaseUserIfNotExist();
+        print('No user found for that email.');
+      } else if (e.code == 'wrong-password') {
+        print('Wrong password provided for that user.');
+      }
+    }
+  }
 
+  createFirebaseUserIfNotExist() async {
+    try {
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: LocalStorage.getString(GetXStorageConstants.email),
+        password: Constants.kFirebasePassword,
+      );
+      await firebaseLogin();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'weak-password') {
+        print('The password provided is too weak.');
+      } else if (e.code == 'email-already-in-use') {
+        print('The account already exists for that email.');
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
 }

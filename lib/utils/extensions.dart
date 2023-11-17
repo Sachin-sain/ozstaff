@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:ozstaff/approutes.dart';
@@ -7,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 extension Logout on GetxController {
   void logoutUser() {
+    FirebaseAuth.instance.signOut();
     clearUserData();
     Get.offAllNamed(AppRoutes.login);
   }
@@ -57,13 +59,12 @@ extension DateFormating on DateTime {
 
   /// Returns the difference (in mins) between the provided date and today.
   int calculateDifferenceInMins() {
-    DateTime now = DateTime.now(); 
+    DateTime now = DateTime.now();
     //22:29:38--- 18:31:32
     //20:22:38 --- 20:31:38
     // result -60  120
 
-    final dddd = DateTime(year, month, day, hour,
-            minute, second, millisecond)
+    final dddd = DateTime(year, month, day, hour, minute, second, millisecond)
         .difference(DateTime(now.year, now.month, now.day, now.hour, now.minute,
             now.second, now.millisecond))
         .inMinutes;

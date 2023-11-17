@@ -80,3 +80,10 @@ class DateFormats {
   static String eeeee = 'EEEEE';
   static String eeeDDyyyyhhmma = 'EEE, dd, yyyy | hh:mm a';
 }
+
+class FirebaseCollection {
+  static String kUser = 'users';
+  static String kChat = 'chat';
+  static String kFriends = 'friends';
+  static String kMessage = 'messages';
+}

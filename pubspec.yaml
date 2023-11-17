@@ -67,6 +67,7 @@ dependencies:
   permission_handler: ^11.0.1
   file_picker: ^6.1.1
   pod_player: ^0.2.1
+  firebase_storage: ^11.5.1
 
 dev_dependencies:
   flutter_test:

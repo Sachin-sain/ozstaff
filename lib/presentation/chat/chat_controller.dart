@@ -1,8 +1,12 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/constants.dart';
 
 class ChatController extends GetxController {
+  Reference reference = FirebaseStorage.instance.ref();
+
   final ScrollController scrollController = ScrollController();
   final chatTextController = TextEditingController();
   List<ChatMessage> messages = [
@@ -25,6 +29,10 @@ class ChatController extends GetxController {
       final position = scrollController.position.minScrollExtent;
       scrollController.jumpTo(position);
     }
+  }
+
+  loadAllChats(){
+     Reference userRef = reference.child('users');
   }
 
   sendMessage() {

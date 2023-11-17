@@ -31,7 +31,8 @@ class ForgotPasswordController extends GetxController {
         String message = r.message ?? '';
         ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
-        Get.toNamed(AppRoutes.otp, arguments: {'email': emailController.text});
+        Get.toNamed(AppRoutes.otp,
+            arguments: {'email': emailController.text, 'type': 'email'});
         // Get.toNamed(AppRoutes.login);
         update([ControllerBuilders.forgotPassword]);
       });
