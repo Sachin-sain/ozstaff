@@ -109,7 +109,7 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
               GestureDetector(
-                onTap: () => Get.toNamed(AppRoutes.notification),
+                onTap: () => Get.toNamed(AppRoutes.attendancePunch),
                 child: SizedBox(
                   height: HeightDimensions.h_16,
                   width: HeightDimensions.h_16,

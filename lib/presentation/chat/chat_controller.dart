@@ -3,9 +3,11 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/constants/constants.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 
 class ChatController extends GetxController {
   Reference reference = FirebaseStorage.instance.ref();
+  final FirebaseFirestore firebaseFirestore = FirebaseFirestore.instance;
 
   final ScrollController scrollController = ScrollController();
   final chatTextController = TextEditingController();
@@ -31,9 +33,16 @@ class ChatController extends GetxController {
     }
   }
 
-  loadAllChats(){
-     Reference userRef = reference.child('users');
-  }
+ getChats() async {
+    if (LocalStorage.getString(GetXStorageConstants.firebaseID).isNotEmpty) {
+     final QuerySnapshot result =
+     await FirebaseFirestore.instance.
+     collection(FirebaseCollection.kFriends).get();
+     final List <DocumentSnapshot> documents = result.docs;
+     print("=================> chats $documents");
+
+    }
+ }
 
   sendMessage() {
     if (chatTextController.text.isNotEmpty) {

@@ -24,6 +24,12 @@ class _ChatState extends State<Chat> {
   final ChatController chatController = Get.put(ChatController());
 
   @override
+  void initState() {
+   chatController.getChats();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return GetBuilder(
         id: ControllerBuilders.chatController,

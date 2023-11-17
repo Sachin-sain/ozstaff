@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/constants.dart';
@@ -30,6 +31,10 @@ class _AttendancePunchState extends State<AttendancePunch> {
   DateTime date = DateTime.now();
   final FaceController faceController = Get.put(FaceController());
   final HomeController homeController = Get.put(HomeController());
+  static const CameraPosition _kGooglePlex = CameraPosition(
+    target: LatLng(37.42796133580664, -122.085749655962),
+    zoom: 14.4746,
+  );
 
   @override
   void initState() {
@@ -110,7 +115,13 @@ class _AttendancePunchState extends State<AttendancePunch> {
                         VerticalSpacing(height: HeightDimensions.h_20),
                         SizedBox(
                             height: HeightDimensions.h_300,
-                            child: Image.asset(Images.map)),
+                            child: GoogleMap(
+                              mapType: MapType.hybrid,
+                              initialCameraPosition: _kGooglePlex,
+                              onMapCreated: (GoogleMapController controller) {
+
+                              },
+                            ),),
                       ],
                     ),
                   ),

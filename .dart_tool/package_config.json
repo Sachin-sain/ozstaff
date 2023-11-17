@@ -81,19 +81,19 @@
     },
     {
       "name": "cloud_firestore",
-      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore-4.13.0",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore-4.13.1",
       "packageUri": "lib/",
       "languageVersion": "2.18"
     },
     {
       "name": "cloud_firestore_platform_interface",
-      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore_platform_interface-6.0.4",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore_platform_interface-6.0.5",
       "packageUri": "lib/",
       "languageVersion": "2.18"
     },
     {
       "name": "cloud_firestore_web",
-      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore_web-3.8.4",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/cloud_firestore_web-3.8.5",
       "packageUri": "lib/",
       "languageVersion": "2.18"
     },
@@ -260,6 +260,24 @@
       "languageVersion": "2.18"
     },
     {
+      "name": "firebase_storage",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/firebase_storage-11.5.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
+      "name": "firebase_storage_platform_interface",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/firebase_storage_platform_interface-5.0.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
+      "name": "firebase_storage_web",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/firebase_storage_web-3.6.13",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
       "name": "flutter",
       "rootUri": "file:///Users/rohit/developer/flutter/packages/flutter",
       "packageUri": "lib/",
@@ -392,6 +410,42 @@
       "languageVersion": "2.14"
     },
     {
+      "name": "google_maps",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/google_maps-6.3.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "google_maps_flutter",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/google_maps_flutter-2.5.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
+    },
+    {
+      "name": "google_maps_flutter_android",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/google_maps_flutter_android-2.5.3",
+      "packageUri": "lib/",
+      "languageVersion": "2.19"
+    },
+    {
+      "name": "google_maps_flutter_ios",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/google_maps_flutter_ios-2.3.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.19"
+    },
+    {
+      "name": "google_maps_flutter_platform_interface",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/google_maps_flutter_platform_interface-2.4.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.19"
+    },
+    {
+      "name": "google_maps_flutter_web",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/google_maps_flutter_web-0.5.4+2",
+      "packageUri": "lib/",
+      "languageVersion": "3.1"
+    },
+    {
       "name": "html",
       "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/html-0.15.4",
       "packageUri": "lib/",
@@ -468,6 +522,12 @@
       "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/js-0.6.7",
       "packageUri": "lib/",
       "languageVersion": "2.19"
+    },
+    {
+      "name": "js_wrapping",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/js_wrapping-0.7.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
     },
     {
       "name": "json_annotation",
@@ -648,6 +708,12 @@
       "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/quiver-3.2.1",
       "packageUri": "lib/",
       "languageVersion": "2.17"
+    },
+    {
+      "name": "sanitize_html",
+      "rootUri": "file:///Users/rohit/.pub-cache/hosted/pub.dev/sanitize_html-2.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
     },
     {
       "name": "share_plus",
@@ -884,7 +950,7 @@
       "languageVersion": "3.1"
     }
   ],
-  "generated": "2023-11-17T17:22:22.465697Z",
+  "generated": "2023-11-17T18:46:13.561807Z",
   "generator": "pub",
   "generatorVersion": "3.1.5"
 }
