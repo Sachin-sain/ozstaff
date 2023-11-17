@@ -150,7 +150,7 @@ class HomeController extends GetxController {
             (upcomingShift!.status?.toLowerCase().contains('pending') ??
                 false))) {
       final days = shift.shiftStart?.calculateDifferenceInMins() ?? 0;
-      return days >= -60;
+      return days <= -60;
     }
     return false;
   }

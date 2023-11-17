@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -32,16 +33,15 @@ class ChatController extends GetxController {
     }
   }
 
- getChats() async {
+  getChats() async {
     if (LocalStorage.getString(GetXStorageConstants.firebaseID).isNotEmpty) {
-     final QuerySnapshot result =
-     await FirebaseFirestore.instance.
-     collection(FirebaseCollection.kFriends).get();
-     final List <DocumentSnapshot> documents = result.docs;
-     print("=================> chats $documents");
-
+      final QuerySnapshot result = await FirebaseFirestore.instance
+          .collection(FirebaseCollection.kFriends)
+          .get();
+      final List<DocumentSnapshot> documents = result.docs;
+      print("=================> chats $documents");
     }
- }
+  }
 
   sendMessage() {
     if (chatTextController.text.isNotEmpty) {
