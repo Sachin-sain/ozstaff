@@ -8,7 +8,7 @@ import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
 import 'package:ozstaff/utils/extensions.dart';
 
-class CalenderView extends StatelessWidget {
+class CalenderView extends StatefulWidget {
   final int hoursWorked;
   final int totalHours;
 
@@ -20,12 +20,28 @@ class CalenderView extends StatelessWidget {
       required this.hoursWorked,
       required this.totalHours});
 
+  @override
+  State<CalenderView> createState() => _CalenderViewState();
+}
+
+class _CalenderViewState extends State<CalenderView> {
   double progress() {
-    return totalHours == 0 ? 0 : hoursWorked.toDouble() / totalHours.toDouble();
+    return widget.totalHours == 0
+        ? 0
+        : widget.hoursWorked.toDouble() / widget.totalHours.toDouble();
+  }
+
+  @override
+  void initState() {
+    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    DateTime today = DateTime.now();
+    DateTime firstDayOfTheweek =
+        today.subtract(Duration(days: today.weekday - 1));
+
     return Container(
       margin: EdgeInsets.only(top: HeightDimensions.h_8),
       decoration: BoxDecoration(
@@ -58,43 +74,37 @@ class CalenderView extends StatelessWidget {
             Row(
               children: [
                 DayWidget(
-                  date: shift.shiftStart ?? DateTime.now(),
-                  currentDate: DateTime.now(),
+                  date: firstDayOfTheweek,
+                  currentDate: today,
                 ),
                 DayWidget(
-                  date: (shift.shiftStart ?? DateTime.now())
-                      .add(const Duration(days: 1)),
-                  currentDate: DateTime.now(),
+                  date: firstDayOfTheweek.add(const Duration(days: 1)),
+                  currentDate: today,
                   position: Position.middle,
                 ),
                 DayWidget(
-                  date: (shift.shiftStart ?? DateTime.now())
-                      .add(const Duration(days: 2)),
-                  currentDate: DateTime.now(),
+                  date: firstDayOfTheweek.add(const Duration(days: 2)),
+                  currentDate: today,
                   position: Position.middle,
                 ),
                 DayWidget(
-                  date: (shift.shiftStart ?? DateTime.now())
-                      .add(const Duration(days: 3)),
-                  currentDate: DateTime.now(),
+                  date: firstDayOfTheweek.add(const Duration(days: 3)),
+                  currentDate: today,
                   position: Position.middle,
                 ),
                 DayWidget(
-                  date: (shift.shiftStart ?? DateTime.now())
-                      .add(const Duration(days: 4)),
-                  currentDate: DateTime.now(),
+                  date: firstDayOfTheweek.add(const Duration(days: 4)),
+                  currentDate: today,
                   position: Position.middle,
                 ),
                 DayWidget(
-                  date: (shift.shiftStart ?? DateTime.now())
-                      .add(const Duration(days: 5)),
-                  currentDate: DateTime.now(),
+                  date: firstDayOfTheweek.add(const Duration(days: 5)),
+                  currentDate: today,
                   position: Position.middle,
                 ),
                 DayWidget(
-                  date: (shift.shiftStart ?? DateTime.now())
-                      .add(const Duration(days: 6)),
-                  currentDate: DateTime.now(),
+                  date: firstDayOfTheweek.add(const Duration(days: 6)),
+                  currentDate: today,
                   position: Position.last,
                 ),
               ],
@@ -156,7 +166,7 @@ class CalenderView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              '$hoursWorked hr',
+                              '${widget.hoursWorked} hr',
                               style: AppTextStyle.themeDarkInterTextStyle(
                                 fontSize: FontSize.sp_8,
                               ).copyWith(
@@ -164,7 +174,7 @@ class CalenderView extends StatelessWidget {
                                   fontWeight: FontWeight.w500),
                             ),
                             Text(
-                              '$totalHours hr',
+                              '${widget.totalHours} hr',
                               style: AppTextStyle.themeDarkInterTextStyle(
                                 fontSize: FontSize.sp_8,
                               ).copyWith(
