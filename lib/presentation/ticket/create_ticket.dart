@@ -322,6 +322,21 @@ void showCupertinoSheet(BuildContext context, TicketController controller) {
                     style: AppTextStyle.normalTextStyle(
                         FontSize.sp_14, AppColors.black)),
               )),
+          GestureDetector(
+              onTap: () {
+                Get.back();
+                controller.pickFile(context);
+              },
+              child: Padding(
+                padding: EdgeInsets.only(
+                    top: HeightDimensions.h_15,
+                    bottom: HeightDimensions.h_15,
+                    left: WidthDimensions.w_15),
+                child: OZTextWidget(
+                    title: 'Document',
+                    style: AppTextStyle.normalTextStyle(
+                        FontSize.sp_14, AppColors.black)),
+              )),
         ],
         cancelButton: CupertinoActionSheetAction(
           onPressed: () {

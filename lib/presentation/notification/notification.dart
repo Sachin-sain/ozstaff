@@ -16,6 +16,7 @@ import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
+import 'package:pod_player/pod_player.dart';
 
 class Notification extends StatefulWidget {
   const Notification({super.key});
@@ -156,11 +157,13 @@ class _NotificationState extends State<Notification> {
                                         height: HeightDimensions.h_155,
                                         child: GestureDetector(
                                           onTap: () {
-                                            showImageViewer(
-                                                context,
-                                                Image.network(notification.photoUrl ?? '',fit: BoxFit.cover).image,
-                                                swipeDismissible: true,
-                                                doubleTapZoomable: true);
+                                            Navigator.push(context, MaterialPageRoute(
+                                                builder: (context)=> VideoPlayer(url: notification.video ?? '',)));
+                                            // showImageViewer(
+                                            //     context,
+                                            //     Image.network(notification.photoUrl ?? '',fit: BoxFit.cover).image,
+                                            //     swipeDismissible: true,
+                                            //     doubleTapZoomable: true);
                                           },
                                           child: ClipRRect(
                                             borderRadius: const BorderRadius.all(
@@ -171,9 +174,6 @@ class _NotificationState extends State<Notification> {
                                             ),
                                           ),
                                         )),
-                                  // SizedBox(
-                                  //   height: HeightDimensions.h_200,
-                                  //     child: VideoPlayer(videoPlayerController))
                                 ],
                               ),
                             );
@@ -194,13 +194,44 @@ class _NotificationState extends State<Notification> {
 
   get() async {
     await notificationController.getNotifications(context);
-    // videoController = PodPlayerController(
-    //     playVideoFrom: PlayVideoFrom.youtube('https://www.youtube.com/watch?v=SAOqZUCdMhg'),
-    //     podPlayerConfig: const PodPlayerConfig(
-    //       autoPlay: true,
-    //       isLooping: false,
-    //       videoQualityPriority: [1080,720, 360],
-    //     )
-    // )..initialise();
+
+  }
+}
+
+class VideoPlayer extends StatefulWidget {
+  final String url;
+  const VideoPlayer({super.key, required this.url});
+
+  @override
+  State<VideoPlayer> createState() => _VideoPlayerState();
+}
+
+class _VideoPlayerState extends State<VideoPlayer> {
+late PodPlayerController videoController;
+
+  @override
+  void initState() {
+    videoController = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.youtube(widget.url),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: false,
+          videoQualityPriority: [1080, 720, 360],
+        ))..initialise();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PodVideoPlayer(
+      controller: videoController,
+      videoAspectRatio: 16 / 9,
+    );
+  }
+
+@override
+  void dispose() {
+    videoController.dispose();
+    super.dispose();
   }
 }
