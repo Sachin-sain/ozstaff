@@ -37,6 +37,8 @@ class TicketController extends GetxController {
   bool isLoading = false;
   final restClient = Get.find<RestClient>();
   final part = MultiPart();
+  double sizeKbs = 0;
+  final int maxSizeKbs = 5120;
 
   putImage() async {
     isLoading = true;
@@ -57,9 +59,9 @@ class TicketController extends GetxController {
 
   void pickFile(BuildContext context) async {
     final result = await FilePicker.platform.pickFiles(allowMultiple: false);
-     document = result;
      if(result !=null) {
-       print(document?.paths);
+       print("=========================yeh hai result $result");
+       uploadDocument(context,result);
      }
      update([ControllerBuilders.createTicketController]);
   }
@@ -76,16 +78,15 @@ class TicketController extends GetxController {
     data.fold((l) {
       if (l is ServerFailure) {
         ToastUtils.showCustomToast(context, l.message, false);
-
         if (l.type == ExceptionType.logout) {
           logoutUser();
         }
+        isLoading = false;
         update([ControllerBuilders.createTicketController]);
       }
     }, (r) async {
       isLoading = false;
       final fileData = r.data;
-
       attachFiles.add(AttachmentRequest(
           name: fileData?.fileName ?? '',
           size: bytes,
@@ -103,7 +104,6 @@ class TicketController extends GetxController {
       return;
     }
     isLoading = true;
-
     var data = await ticketRepositoryImpl.uploadVideo(file);
     data.fold((l) {
       if (l is ServerFailure) {
@@ -112,6 +112,7 @@ class TicketController extends GetxController {
         if (l.type == ExceptionType.logout) {
           logoutUser();
         }
+        isLoading = false;
         update([ControllerBuilders.createTicketController]);
       }
     }, (r) async {
@@ -128,30 +129,30 @@ class TicketController extends GetxController {
     update([ControllerBuilders.createTicketController]);
   }
 
-  uploadDocument(BuildContext context, File file) async {
-    final bytes = await file.length();
-    if (bytes / (1024 * 1024) >= 5 && context.mounted) {
+  uploadDocument(BuildContext context, FilePickerResult file) async {
+    final size = file.files.first.size;
+    sizeKbs = size/ 1024;
+    if (sizeKbs > maxSizeKbs) {
       ToastUtils.showCustomToast(context, 'Max allowed size is 5 MB', false);
       return;
     }
     isLoading = true;
-    var data = await ticketRepositoryImpl.uploadVideo(file);
+    var data = await ticketRepositoryImpl.uploadDocument(file);
     data.fold((l) {
       if (l is ServerFailure) {
         ToastUtils.showCustomToast(context, l.message, false);
-
         if (l.type == ExceptionType.logout) {
           logoutUser();
         }
+        isLoading = false;
         update([ControllerBuilders.createTicketController]);
       }
     }, (r) async {
       isLoading = false;
       final fileData = r.data;
-
       attachFiles.add(AttachmentRequest(
           name: fileData?.fileName ?? '',
-          size: bytes,
+          size: size,
           url: fileData?.fileUrl ?? ''));
 
       update([ControllerBuilders.createTicketController]);
@@ -184,7 +185,7 @@ class TicketController extends GetxController {
     if (pickedImage != null) {
       File video = File(pickedImage.path);
       if (video != null) {
-        uploadVideo(context, video!);
+        uploadVideo(context, video);
       }
       // String imagePath = pickedImage.name;
       // List<String> parts = imagePath.split('image_picker_');

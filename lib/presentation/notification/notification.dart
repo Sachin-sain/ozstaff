@@ -223,9 +223,12 @@ late PodPlayerController videoController;
 
   @override
   Widget build(BuildContext context) {
-    return PodVideoPlayer(
-      controller: videoController,
-      videoAspectRatio: 16 / 9,
+    return OZScaffold(
+      backgroundColor: Colors.black,
+      body: PodVideoPlayer(
+        controller: videoController,
+        videoAspectRatio: 16 / 9,
+      ),
     );
   }
 

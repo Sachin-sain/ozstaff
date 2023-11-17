@@ -10,6 +10,7 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
+import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/utils/utility.dart';
@@ -876,10 +877,16 @@ class _HomePageState extends State<HomePage> {
                           if (getController.nextShift != null ||
                               getController.ongoingShift != null ||
                               getController.upcomingShift != null)
-                            CalenderView(
-                              shift: getController.nextShift!,
-                              hoursWorked: getController.hoursWorked ?? 0,
-                              totalHours: getController.hoursTotal ?? 0,
+                            GestureDetector(
+                              onTap :() {
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>
+                                    DashBoard(index: 2)));
+                              },
+                              child: CalenderView(
+                                shift: getController.nextShift!,
+                                hoursWorked: getController.hoursWorked ?? 0,
+                                totalHours: getController.hoursTotal ?? 0,
+                              ),
                             ),
                           if (tempFlag)
                             VerticalSpacing(height: HeightDimensions.h_12),
