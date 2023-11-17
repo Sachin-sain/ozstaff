@@ -143,8 +143,20 @@ class HomeController extends GetxController {
     update([ControllerBuilders.homeController]);
   }
 
+  bool isCheckStartApplicable(WeeklyShift? shift) {
+    if (shift != null &&
+        shift.shiftStart != null &&
+        (upcomingShift != null &&
+            (upcomingShift!.status?.toLowerCase().contains('pending') ??
+                false))) {
+      final days = shift.shiftStart?.calculateDifferenceInMins() ?? 0;
+      return days >= -60;
+    }
+    return false;
+  }
+
   getOngoingProgress(WeeklyShift shift) {
-    DateTime shiftDate = shift.shiftAcceptedOn ?? DateTime.now();
+    DateTime shiftDate = shift.jobseekerShiftCheckinDatetime ?? DateTime.now();
     DateTime now = DateTime.now();
 
     Duration difference = now.difference(shiftDate);

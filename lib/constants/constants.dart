@@ -29,7 +29,8 @@ class Constants {
   static const nonApplied = 'notapplied';
   static const emptyAppliedErrorMessage = 'You don\'t have any applied jobs';
   static const noTicketsFoundErrorMessage = 'No ticket found. Please retry';
-  static const noTicketsAvailableErrorMessage = 'You don\'t  have any ticket.';
+  static const noTicketsAvailableErrorMessage =
+      'You Don\'t have any  tickets, click button to raise payroll ticket.';
   static const noNotificationMessage = 'You don\'t  have any notification.';
 
   static const emptyOpenJobsErrorMessage = 'You don\'t  have jobs to apply';

@@ -88,6 +88,7 @@ class WeeklyShift {
   String? shiftStatusByEmployer;
   String? approvedBySupervisor;
   String? companyName;
+  String? supervisorName;
   String? address;
   String? departmentName;
   String? industry;
@@ -147,6 +148,7 @@ class WeeklyShift {
       this.checkoutTimeUpdated,
       this.shiftStatusByEmployer,
       this.approvedBySupervisor,
+      this.supervisorName,
       this.companyName,
       this.address,
       this.departmentName,
@@ -169,6 +171,7 @@ class WeeklyShift {
   WeeklyShift.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     publishedBy = json['published_by'];
+    supervisorName = json['supervisor_name'];
     shiftId = json['shift_id'];
     jobseekerId = json['jobseeker_id'];
     employerId = json['employer_id'];

@@ -23,6 +23,10 @@ class ToastUtils {
 
   static OverlayEntry createOverlayEntry(
       BuildContext context, String message, bool isSuccess) {
+    final width = MediaQuery.of(context).size.width -
+        2 * WidthDimensions.w_25 -
+        3 * WidthDimensions.w_10 -
+        WidthDimensions.w_8;
     return OverlayEntry(
       builder: (context) => Positioned(
         top: HeightDimensions.h_80,
@@ -56,9 +60,10 @@ class ToastUtils {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 12, right: 8),
+                    padding: EdgeInsets.only(
+                        left: WidthDimensions.w_10, right: WidthDimensions.w_8),
                     child: SizedBox(
-                      width: 210,
+                      width: width,
                       child: Text(message,
                           maxLines: 3,
                           style: AppTextStyle.themeBoldNormalTextStyle(

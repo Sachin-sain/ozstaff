@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
@@ -15,11 +14,11 @@ class ForgotPasswordController extends GetxController {
   AuthRepositoryImpl repositoryImpl = AuthRepositoryImpl();
 
   forgotPassword(BuildContext context) async {
-    if(formKey.currentState!.validate()) {
+    if (formKey.currentState!.validate()) {
       buttonLoading = true;
       update([ControllerBuilders.forgotPassword]);
       var request = ForgotPasswordRequest(
-          email: emailController.text,
+        email: emailController.text,
       );
       var data = await repositoryImpl.forgotPassword(request);
       data.fold((l) {
@@ -32,12 +31,11 @@ class ForgotPasswordController extends GetxController {
         String message = r.message ?? '';
         ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
-        Get.toNamed(AppRoutes.login);
+        Get.toNamed(AppRoutes.otp, arguments: {'email': emailController.text});
+        // Get.toNamed(AppRoutes.login);
         update([ControllerBuilders.forgotPassword]);
-      }
-      );
+      });
       update([ControllerBuilders.forgotPassword]);
-    }
-    else{}
+    } else {}
   }
 }

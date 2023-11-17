@@ -191,6 +191,73 @@ class _HomePageState extends State<HomePage> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (getController.shifts.isNotEmpty)
+                            OzContainer(
+                              margin: EdgeInsets.only(
+                                top: HeightDimensions.h_15,
+                              ),
+                              padding: EdgeInsets.only(
+                                  left: WidthDimensions.w_15,
+                                  right: WidthDimensions.w_15,
+                                  top: HeightDimensions.h_15,
+                                  bottom: HeightDimensions.h_15),
+                              decoration: BoxDecoration(
+                                  color: AppColors.appColor.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(15),
+                                  border:
+                                      Border.all(color: AppColors.appColor)),
+                              child: Row(
+                                children: [
+                                  SizedBox(
+                                      width: WidthDimensions.w_100,
+                                      child: Image.asset(Images.clock)),
+                                  HorizontalSpacing(
+                                      width: WidthDimensions.w_20),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      OZTextWidget(
+                                          title:
+                                              'You have shift allocated\nplease view the details\nto accept it.',
+                                          style: AppTextStyle
+                                              .themeBoldNormalTextStyle(
+                                                  fontSize: FontSize.sp_13,
+                                                  color: AppColors.black)),
+                                      GestureDetector(
+                                        onTap: () {
+                                          Get.toNamed(AppRoutes.shiftDetail,
+                                              arguments: {
+                                                'shift':
+                                                    getController.shifts.first,
+                                                'inDays': true
+                                              });
+                                        },
+                                        child: OzContainer(
+                                          margin: EdgeInsets.only(
+                                              top: HeightDimensions.h_10),
+                                          padding: EdgeInsets.only(
+                                              top: HeightDimensions.h_6,
+                                              bottom: HeightDimensions.h_6,
+                                              left: WidthDimensions.w_20,
+                                              right: WidthDimensions.w_20),
+                                          decoration: BoxDecoration(
+                                              color: AppColors.appColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(20)),
+                                          child: OZTextWidget(
+                                              title: 'View',
+                                              style: AppTextStyle
+                                                  .themeBoldNormalTextStyle(
+                                                      fontSize: FontSize.sp_13,
+                                                      color: AppColors.white)),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
                           if (getController.ongoingShift != null)
                             VerticalSpacing(height: HeightDimensions.h_20),
                           if (getController.ongoingShift != null)
@@ -529,7 +596,7 @@ class _HomePageState extends State<HomePage> {
                                               if (context.mounted) {
                                                 ToastUtils.showCustomToast(
                                                     context,
-                                                    'Please give camera permission to clok-in',
+                                                    'Enable camera access to Clock-In',
                                                     false);
                                               }
                                             } else {
@@ -596,17 +663,11 @@ class _HomePageState extends State<HomePage> {
                                 ),
                               ],
                             ),
-                          if (getController.upcomingShift != null &&
-                              (getController.upcomingShift!.status
-                                      ?.toLowerCase()
-                                      .contains('pending') ??
-                                  false))
+                          if (getController.isCheckStartApplicable(
+                              getController.upcomingShift))
                             VerticalSpacing(height: HeightDimensions.h_10),
-                          if (getController.upcomingShift != null &&
-                              (getController.upcomingShift!.status
-                                      ?.toLowerCase()
-                                      .contains('pending') ??
-                                  false))
+                          if (getController.isCheckStartApplicable(
+                              getController.upcomingShift))
                             OzContainer(
                               padding: EdgeInsets.only(
                                 left: WidthDimensions.w_15,
@@ -892,73 +953,6 @@ class _HomePageState extends State<HomePage> {
                                       size: HeightDimensions.h_12,
                                     ),
                                   )
-                                ],
-                              ),
-                            ),
-                          if (getController.shifts.isNotEmpty)
-                            OzContainer(
-                              margin: EdgeInsets.only(
-                                top: HeightDimensions.h_15,
-                              ),
-                              padding: EdgeInsets.only(
-                                  left: WidthDimensions.w_15,
-                                  right: WidthDimensions.w_15,
-                                  top: HeightDimensions.h_15,
-                                  bottom: HeightDimensions.h_15),
-                              decoration: BoxDecoration(
-                                  color: AppColors.appColor.withOpacity(0.2),
-                                  borderRadius: BorderRadius.circular(15),
-                                  border:
-                                      Border.all(color: AppColors.appColor)),
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                      width: WidthDimensions.w_100,
-                                      child: Image.asset(Images.clock)),
-                                  HorizontalSpacing(
-                                      width: WidthDimensions.w_20),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      OZTextWidget(
-                                          title:
-                                              'You have shift allocated\nplease view the details\nto accept it.',
-                                          style: AppTextStyle
-                                              .themeBoldNormalTextStyle(
-                                                  fontSize: FontSize.sp_13,
-                                                  color: AppColors.black)),
-                                      GestureDetector(
-                                        onTap: () {
-                                          Get.toNamed(AppRoutes.shiftDetail,
-                                              arguments: {
-                                                'shift':
-                                                    getController.shifts.first,
-                                                'inDays': true
-                                              });
-                                        },
-                                        child: OzContainer(
-                                          margin: EdgeInsets.only(
-                                              top: HeightDimensions.h_10),
-                                          padding: EdgeInsets.only(
-                                              top: HeightDimensions.h_6,
-                                              bottom: HeightDimensions.h_6,
-                                              left: WidthDimensions.w_20,
-                                              right: WidthDimensions.w_20),
-                                          decoration: BoxDecoration(
-                                              color: AppColors.appColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(20)),
-                                          child: OZTextWidget(
-                                              title: 'View',
-                                              style: AppTextStyle
-                                                  .themeBoldNormalTextStyle(
-                                                      fontSize: FontSize.sp_13,
-                                                      color: AppColors.white)),
-                                        ),
-                                      )
-                                    ],
-                                  ),
                                 ],
                               ),
                             ),

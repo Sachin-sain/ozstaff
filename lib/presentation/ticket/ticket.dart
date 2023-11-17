@@ -63,7 +63,7 @@ class TicketScreen extends StatelessWidget {
                                     : Constants.noTicketsFoundErrorMessage,
                                 iconName:
                                     controller.keywordController.text.isEmpty
-                                        ? Images.noJobs
+                                        ? Images.noTickets
                                         : Images.cantLogin,
                               ),
                             )

@@ -66,7 +66,7 @@ class _NotificationState extends State<Notification> {
                       height: HeightDimensions.halfDeviceHeight,
                       child: NoRecordContainer(
                           message: Constants.noNotificationMessage,
-                          iconName: Images.cantLogin),
+                          iconName: Images.noTickets),
                     )
                   : SingleChildScrollView(
                       child: Padding(

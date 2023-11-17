@@ -54,6 +54,21 @@ extension DateFormating on DateTime {
         .difference(DateTime(now.year, now.month, now.day))
         .inDays;
   }
+
+  /// Returns the difference (in mins) between the provided date and today.
+  int calculateDifferenceInMins() {
+    DateTime now = DateTime.now(); 
+    //22:29:38--- 18:31:32
+    //20:22:38 --- 20:31:38
+    // result -60  120
+
+    final dddd = DateTime(year, month, day, hour,
+            minute, second, millisecond)
+        .difference(DateTime(now.year, now.month, now.day, now.hour, now.minute,
+            now.second, now.millisecond))
+        .inMinutes;
+    return dddd;
+  }
 }
 
 extension DateTimeExtension on DateTime {

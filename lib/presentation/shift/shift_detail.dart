@@ -193,7 +193,20 @@ class _ShiftDetailState extends State<ShiftDetail> {
                                       shift?.departmentName ?? ''),
                                   VerticalSpacing(
                                       height: HeightDimensions.h_10),
-
+                                  buildRow(
+                                      'Report to :',
+                                      (shift?.supervisorName ?? '')
+                                          .capitalizeFirstChar()),
+                                  VerticalSpacing(
+                                      height: HeightDimensions.h_10),
+                                  buildRow(
+                                    'Date :',
+                                    (shift?.shiftStart?.toDateString(
+                                            DateFormats.eDDMMM) ??
+                                        ''),
+                                  ),
+                                  VerticalSpacing(
+                                      height: HeightDimensions.h_10),
                                   buildRow(
                                       'Shift :',
                                       shiftController.getWorkTime(WeeklyShift(
@@ -205,6 +218,9 @@ class _ShiftDetailState extends State<ShiftDetail> {
                                       'Duration : ',
                                       shiftController.getWorkDuration(
                                           shift!, inDays)),
+                                  VerticalSpacing(
+                                      height: HeightDimensions.h_10),
+                                  buildRow('Site :', shift?.siteName ?? ''),
                                   VerticalSpacing(
                                       height: HeightDimensions.h_10),
                                   buildRow('Position :', shift?.position ?? ''),

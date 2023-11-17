@@ -72,4 +72,6 @@ class Images {
   static const String faceIcon = 'assets/images/face_icon.png';
   static const String rounded = 'assets/images/rounded.png';
   static const String seperatorGreen = 'assets/images/seperator_green.png';
+  static const String noTickets = 'assets/images/no_tickets.png';
+  static const String faceCircle = 'assets/images/face_circle.png';
 }

@@ -56,8 +56,8 @@ class ShiftController extends GetxController {
   }
 
   bool isCompletedShift(WeeklyShift shift) {
-    final days = shift.shiftEnd?.calculateDifference() ?? 0;
-    return days < 0;
+    return shift.jobseekerShiftCheckoutDatetime != null &&
+        shift.jobseekerShiftCheckinDatetime != null;
   }
 
   String durationInDays(WeeklyShift shift) {
