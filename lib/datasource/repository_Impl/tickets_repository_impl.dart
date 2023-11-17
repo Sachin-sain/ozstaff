@@ -70,10 +70,10 @@ class TicketsRepositoryImpl implements TicketsRepository {
   }
 
   @override
-  Future<Either<Failure, FileUploadResponse>> uploadDocument(File file) async {
+  Future<Either<Failure, FileUploadResponse>> uploadDocument(FilePickerResult file) async {
     try {
       final response =
-          await _restClient.uploadImage(url: Apis.uploadFile, file: file);
+          await _restClient.uploadDocument(url: Apis.uploadFile, file: file);
       return Right(fileUploadResponseFromJson(response));
     } on ApiException catch (e) {
       return Left(ServerFailure(e.message, e.type));
