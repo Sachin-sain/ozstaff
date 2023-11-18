@@ -9,19 +9,29 @@ class CreateTicketsRequest {
   final String subject;
   final String description;
   final String company;
-  final List<AttachmentRequest> attachment;
+  final List<AttachmentRequest>? attachment;
 
   CreateTicketsRequest({
     required this.subject,
     required this.description,
     required this.company,
-    required this.attachment,
+    this.attachment,
   });
 
   Map<String, dynamic> toJson() => {
         "subject": subject,
         "description": description,
         "company": company,
-        "attachment": attachment.map((e) => e.toJson()),
+        "attachment": getAttachmentToJson(),
       };
+
+  List<Map>? getAttachmentToJson() {
+    final attahcments = attachment ?? [];
+    int index = 0;
+    return attahcments.isEmpty
+        ? null
+        : attachment!.map((e) {
+            return {'$index': e.name};
+          }).toList();
+  }
 }

@@ -25,7 +25,7 @@ class _ChatState extends State<Chat> {
 
   @override
   void initState() {
-   chatController.getChats();
+    chatController.getFriends();
     super.initState();
   }
 

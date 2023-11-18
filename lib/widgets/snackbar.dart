@@ -26,7 +26,8 @@ class ToastUtils {
     final width = MediaQuery.of(context).size.width -
         2 * WidthDimensions.w_25 -
         3 * WidthDimensions.w_10 -
-        WidthDimensions.w_8;
+        WidthDimensions.w_15 -
+        20;
     return OverlayEntry(
       builder: (context) => Positioned(
         top: HeightDimensions.h_80,
@@ -56,6 +57,7 @@ class ToastUtils {
                       isSuccess
                           ? CupertinoIcons.checkmark_circle_fill
                           : Icons.cancel,
+                      size: 20,
                       color: isSuccess ? Colors.green : Colors.red,
                     ),
                   ),

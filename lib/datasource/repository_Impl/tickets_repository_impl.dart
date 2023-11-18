@@ -37,13 +37,6 @@ class TicketsRepositoryImpl implements TicketsRepository {
       return Right(commonResponseFromJson(response));
     } on ApiException catch (e) {
       return Left(ServerFailure(e.message, e.type));
-    } on Exception catch (e) {
-      return Left(
-        ServerFailure(
-          'Something went wrong, try again later',
-          ExceptionType.custom,
-        ),
-      );
     }
   }
 
@@ -70,7 +63,8 @@ class TicketsRepositoryImpl implements TicketsRepository {
   }
 
   @override
-  Future<Either<Failure, FileUploadResponse>> uploadDocument(FilePickerResult file) async {
+  Future<Either<Failure, FileUploadResponse>> uploadDocument(
+      FilePickerResult file) async {
     try {
       final response =
           await _restClient.uploadDocument(url: Apis.uploadFile, file: file);

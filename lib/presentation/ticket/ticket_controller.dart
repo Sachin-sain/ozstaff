@@ -59,11 +59,11 @@ class TicketController extends GetxController {
 
   void pickFile(BuildContext context) async {
     final result = await FilePicker.platform.pickFiles(allowMultiple: false);
-     if(result !=null) {
-       print("=========================yeh hai result $result");
-       uploadDocument(context,result);
-     }
-     update([ControllerBuilders.createTicketController]);
+    if (result != null) {
+      print("=========================yeh hai result $result");
+      uploadDocument(context, result);
+    }
+    update([ControllerBuilders.createTicketController]);
   }
 
   uploadImage(BuildContext context, File file) async {
@@ -131,7 +131,7 @@ class TicketController extends GetxController {
 
   uploadDocument(BuildContext context, FilePickerResult file) async {
     final size = file.files.first.size;
-    sizeKbs = size/ 1024;
+    sizeKbs = size / 1024;
     if (sizeKbs > maxSizeKbs) {
       ToastUtils.showCustomToast(context, 'Max allowed size is 5 MB', false);
       return;
@@ -252,6 +252,7 @@ class TicketController extends GetxController {
     companyController.text = '';
     descriptionController.text = '';
     attachments = [];
+    allTickets = [];
   }
 
   void createNewTickets(BuildContext context) async {
@@ -261,10 +262,11 @@ class TicketController extends GetxController {
     isLoading = true;
     update([ControllerBuilders.ticketController]);
     var data = await ticketRepositoryImpl.createTicket(CreateTicketsRequest(
-        subject: subjectController.text,
-        description: descriptionController.text,
-        company: companyController.text,
-        attachment: []));
+      subject: subjectController.text,
+      description: descriptionController.text,
+      company: companyController.text,
+      attachment: attachFiles.isEmpty ? null : attachFiles,
+    ));
     isLoading = false;
     update([ControllerBuilders.createTicketController]);
 

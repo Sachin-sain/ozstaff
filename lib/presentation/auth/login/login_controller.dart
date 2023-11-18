@@ -74,13 +74,11 @@ class LoginController extends GetxController {
       data.fold((l) {
         if (l is ServerFailure) {
           ToastUtils.showCustomToast(context, l.message ?? '', false);
-          buttonLoading = false;
           update([ControllerBuilders.loginController]);
         }
       }, (r) async {
         // String message = r.message ?? '';
         // ToastUtils.showCustomToast(context, message, true);
-        buttonLoading = false;
         LocalStorage.writeString(
             GetXStorageConstants.userId, r.data?.id.toString() ?? '');
         LocalStorage.writeString(GetXStorageConstants.userName,
@@ -96,6 +94,8 @@ class LoginController extends GetxController {
         LocalStorage.writeList(
             GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
         await firebaseLogin();
+        buttonLoading = false;
+
         Get.toNamed(AppRoutes.dashBoard);
         update([ControllerBuilders.loginController]);
       });

@@ -242,6 +242,24 @@
       "languageVersion": "2.18"
     },
     {
+      "name": "firebase_database",
+      "rootUri": "file:///Users/ravikumar/.pub-cache/hosted/pub.dev/firebase_database-10.3.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
+      "name": "firebase_database_platform_interface",
+      "rootUri": "file:///Users/ravikumar/.pub-cache/hosted/pub.dev/firebase_database_platform_interface-0.2.5+12",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
+      "name": "firebase_database_web",
+      "rootUri": "file:///Users/ravikumar/.pub-cache/hosted/pub.dev/firebase_database_web-0.2.3+12",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
       "name": "firebase_messaging",
       "rootUri": "file:///Users/ravikumar/.pub-cache/hosted/pub.dev/firebase_messaging-14.7.4",
       "packageUri": "lib/",
@@ -950,7 +968,7 @@
       "languageVersion": "3.1"
     }
   ],
-  "generated": "2023-11-17T19:30:53.047124Z",
+  "generated": "2023-11-18T12:34:01.344880Z",
   "generator": "pub",
   "generatorVersion": "3.1.1"
 }

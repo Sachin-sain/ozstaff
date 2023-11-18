@@ -602,6 +602,8 @@ class _HomePageState extends State<HomePage> {
                                               }
                                             } else {
                                               // if (permissionStatus) {
+                                              await faceController
+                                                  .cameraSetup(context);
                                               Timer(const Duration(seconds: 1),
                                                   () {
                                                 Get.toNamed(
