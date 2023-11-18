@@ -5,20 +5,14 @@ import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
-import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
 import 'package:ozstaff/utils/extensions.dart';
 
 class CalenderView extends StatefulWidget {
   final int hoursWorked;
   final int totalHours;
 
-  final WeeklyShift shift;
-
   const CalenderView(
-      {super.key,
-      required this.shift,
-      required this.hoursWorked,
-      required this.totalHours});
+      {super.key, required this.hoursWorked, required this.totalHours});
 
   @override
   State<CalenderView> createState() => _CalenderViewState();

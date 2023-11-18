@@ -12,6 +12,7 @@ import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
+import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
 import '../datasource/remote/models/response/otp_response.dart';
@@ -258,10 +259,15 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   buttonColor: AppColors.appColor,
                   height: HeightDimensions.h_45,
                   onTap: () async {
-                    Get.back();
                     if (selectedIndex != null) {
-                      await switchController.changeAvailability(context, "2",
-                          widget.reason[selectedIndex ?? 0].reasonName ?? '');
+                      Get.back();
+                      if (selectedIndex != null) {
+                        await switchController.changeAvailability(context, "2",
+                            widget.reason[selectedIndex ?? 0].reasonName ?? '');
+                      } else {
+                        ToastUtils.showCustomToast(
+                            context, 'Please select any reason', false);
+                      }
                     }
                   },
                 ),

@@ -73,11 +73,11 @@ class RollingSwitchState extends State<OzStaffSwitch>
     turnState = widget.value;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {
-        if (turnState) {
-          animationController.forward();
-        }
-      });
+      //  setState(() {
+      if (turnState) {
+        animationController.forward();
+      }
+      // });
     });
   }
 

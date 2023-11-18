@@ -878,12 +878,14 @@ class _HomePageState extends State<HomePage> {
                               getController.ongoingShift != null ||
                               getController.upcomingShift != null)
                             GestureDetector(
-                              onTap :() {
-                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>
-                                    DashBoard(index: 2)));
+                              onTap: () {
+                                Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            DashBoard(index: 2)));
                               },
                               child: CalenderView(
-                                shift: getController.nextShift!,
                                 hoursWorked: getController.hoursWorked ?? 0,
                                 totalHours: getController.hoursTotal ?? 0,
                               ),
