@@ -73,6 +73,7 @@ class TicketController extends GetxController {
       return;
     }
     isLoading = true;
+    update([ControllerBuilders.createTicketController]);
 
     var data = await ticketRepositoryImpl.uploadImage(file);
     data.fold((l) {
@@ -104,6 +105,8 @@ class TicketController extends GetxController {
       return;
     }
     isLoading = true;
+    update([ControllerBuilders.createTicketController]);
+
     var data = await ticketRepositoryImpl.uploadVideo(file);
     data.fold((l) {
       if (l is ServerFailure) {
@@ -137,6 +140,8 @@ class TicketController extends GetxController {
       return;
     }
     isLoading = true;
+    update([ControllerBuilders.createTicketController]);
+
     var data = await ticketRepositoryImpl.uploadDocument(file);
     data.fold((l) {
       if (l is ServerFailure) {
@@ -252,6 +257,7 @@ class TicketController extends GetxController {
     companyController.text = '';
     descriptionController.text = '';
     attachments = [];
+    attachFiles = [];
     allTickets = [];
   }
 
@@ -260,7 +266,7 @@ class TicketController extends GetxController {
       return;
     }
     isLoading = true;
-    update([ControllerBuilders.ticketController]);
+    update([ControllerBuilders.createTicketController]);
     var data = await ticketRepositoryImpl.createTicket(CreateTicketsRequest(
       subject: subjectController.text,
       description: descriptionController.text,
@@ -286,6 +292,7 @@ class TicketController extends GetxController {
         clear();
         Timer(const Duration(seconds: 1), () {
           Get.back();
+          clear();
         });
       } else {
         ToastUtils.showCustomToast(context, message, false);

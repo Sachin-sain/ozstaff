@@ -31,7 +31,7 @@ class CreateTicketsRequest {
     return attahcments.isEmpty
         ? null
         : attachment!.map((e) {
-            return {'$index': e.name};
+            return {'${index++}': e.name};
           }).toList();
   }
 }
