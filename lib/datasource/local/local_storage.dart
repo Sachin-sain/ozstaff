@@ -21,11 +21,13 @@ class LocalStorage {
     return box.read(key) ?? false;
   }
 
-  static  writeList(String key,List<dynamic> list) {
-    return box.write(key,list);
+  static writeList(String key, List<dynamic> list) {
+    return box.write(key, list);
   }
 
-  static  getList(String key,) {
+  static getList(
+    String key,
+  ) {
     return box.read(key);
   }
 
@@ -49,8 +51,16 @@ class LocalStorage {
     return box.read(GetXStorageConstants.authToken) ?? "";
   }
 
+  static getLatitude() {
+    return box.read(GetXStorageConstants.latitude);
+  }
+
+  static getLongitute() {
+    return box.read(GetXStorageConstants.longitude);
+  }
+
   static void setFCM(String token) {
-     box.write(GetXStorageConstants.fcmToken,token);
+    box.write(GetXStorageConstants.fcmToken, token);
   }
 
   static void getFCM() {

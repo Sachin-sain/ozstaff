@@ -7,6 +7,8 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/presentation/chat/chat_controller.dart';
+import 'package:ozstaff/utils/extensions.dart';
+import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_chat_text_field.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -53,7 +55,7 @@ class _ChatState extends State<Chat> {
                     HorizontalSpacing(width: WidthDimensions.w_15),
                     GestureDetector(
                       onTap: () {
-                        controller.sendMessage();
+                        controller.sendMessageFirebase(context);
                       },
                       child: OzContainer(
                         margin: EdgeInsets.only(bottom: HeightDimensions.h_20),
@@ -72,62 +74,80 @@ class _ChatState extends State<Chat> {
             appBar: PreferredSize(
                 preferredSize: Size.fromHeight(HeightDimensions.h_50),
                 child: const OzAppBar(title: 'Chat')),
-            body: Padding(
-              padding: EdgeInsets.only(
-                left: WidthDimensions.w_20,
-                right: WidthDimensions.w_20,
-                bottom: HeightDimensions.h_60,
-              ),
-              child: Column(
-                children: <Widget>[
-                  Expanded(
-                    child: ListView.builder(
-                      reverse: true,
-                      controller: controller.scrollController,
-                      itemCount: controller.messages.length,
-                      shrinkWrap: true,
-                      padding: EdgeInsets.only(
-                          top: HeightDimensions.h_10,
-                          bottom: HeightDimensions.h_10),
-                      itemBuilder: (context, index) {
-                        return OzContainer(
+            body: Stack(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: WidthDimensions.w_20,
+                    right: WidthDimensions.w_20,
+                    bottom: HeightDimensions.h_60,
+                  ),
+                  child: Column(
+                    children: <Widget>[
+                      Expanded(
+                        child: ListView.builder(
+                          reverse: true,
+                          controller: controller.scrollController,
+                          itemCount: controller.chatMessages.length,
+                          shrinkWrap: true,
                           padding: EdgeInsets.only(
                               top: HeightDimensions.h_10,
                               bottom: HeightDimensions.h_10),
-                          child: Align(
-                            alignment:
-                                (controller.messages[index].messageType ==
-                                        MessageType.receiver
-                                    ? Alignment.topLeft
-                                    : Alignment.topRight),
-                            child: OzContainer(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color:
-                                    (controller.messages[index].messageType ==
-                                            MessageType.receiver
-                                        ? AppColors.borderColor.withOpacity(0.6)
-                                        : AppColors.appColor),
+                          itemBuilder: (context, index) {
+                            return OzContainer(
+                              padding: EdgeInsets.only(
+                                  top: HeightDimensions.h_10,
+                                  bottom: HeightDimensions.h_10),
+                              child: Align(
+                                alignment:
+                                    (controller.chatMessages[index].isSenderMe()
+                                        ? Alignment.topRight
+                                        : Alignment.topLeft),
+                                child: OzContainer(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.only(
+                                      topLeft:
+                                          controller.isSentMessgeRounded(index)
+                                              ? const Radius.circular(15)
+                                              : Radius.zero,
+                                      topRight:
+                                          controller.isSentMessgeRounded(index)
+                                              ? const Radius.circular(15)
+                                              : Radius.zero,
+                                      bottomLeft: const Radius.circular(15),
+                                      bottomRight: const Radius.circular(15),
+                                    ),
+                                    color: (controller.chatMessages[index]
+                                            .isSenderMe()
+                                        ? AppColors.appColor
+                                        : AppColors.borderColor
+                                            .withOpacity(0.6)),
+                                  ),
+                                  padding: const EdgeInsets.all(12),
+                                  child: Text(
+                                    maxLines: null,
+                                    controller.chatMessages[index].message,
+                                    style: AppTextStyle.normalTextStyle(
+                                        FontSize.sp_11,
+                                        controller.chatMessages[index]
+                                                .isSenderMe()
+                                            ? AppColors.white
+                                            : AppColors.black),
+                                  ),
+                                ),
                               ),
-                              padding: const EdgeInsets.all(12),
-                              child: Text(
-                                maxLines: null,
-                                controller.messages[index].messageContent,
-                                style: AppTextStyle.normalTextStyle(
-                                    FontSize.sp_11,
-                                    controller.messages[index].messageType ==
-                                            MessageType.receiver
-                                        ? AppColors.black
-                                        : AppColors.white),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                if (controller.isLoading)
+                  const Center(
+                    child: OZActivityIndicator(),
+                  )
+              ],
             ),
           );
         });

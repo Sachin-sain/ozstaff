@@ -21,4 +21,5 @@ class Apis {
   static const uploadFile = '$baseUrl/upload-file';
   static const upcomingCheckStart = '$baseUrl/shifts/check-start/';
   static const clockIn = '$baseUrl/shifts/change-checkin-status';
+  static const replyChat = "$baseUrl/reply-message";
 }

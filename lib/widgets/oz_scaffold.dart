@@ -14,6 +14,7 @@ class OZScaffold extends StatelessWidget {
   final bool isLoading;
   final Widget? floatingActionButton;
   final bool bottom;
+  final bool extendBody;
   final bool top;
   final Color? safeArea;
 
@@ -32,6 +33,7 @@ class OZScaffold extends StatelessWidget {
       this.floatingActionButton,
       this.bottom = true,
       this.top = true,
+      this.extendBody = true,
       this.safeArea})
       : super(key: key);
 
@@ -54,7 +56,7 @@ class OZScaffold extends StatelessWidget {
           bottomNavigationBar: bottomNavigationBar,
           drawer: drawer,
           backgroundColor: backgroundColor ?? AppColors.scaffold,
-          extendBody: true,
+          extendBody: extendBody,
           floatingActionButton: floatingActionButton,
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,

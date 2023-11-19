@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
+import 'package:ozstaff/datasource/remote/models/request/chat_reply_request.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 extension Logout on GetxController {
@@ -122,5 +123,12 @@ class Launcher {
 extension Substring on String {
   String firstCharOnly() {
     return isNotEmpty ? this[0] : '';
+  }
+}
+
+extension Chat on ChatReplyRequest {
+  bool isSenderMe() {
+    final firebaseID = LocalStorage.getString(GetXStorageConstants.firebaseID);
+    return senderKey == firebaseID;
   }
 }

@@ -9,6 +9,7 @@ import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/utils/extensions.dart';
@@ -31,15 +32,36 @@ class _AttendancePunchState extends State<AttendancePunch> {
   DateTime date = DateTime.now();
   final FaceController faceController = Get.put(FaceController());
   final HomeController homeController = Get.put(HomeController());
-  static const CameraPosition _kGooglePlex = CameraPosition(
-    target: LatLng(37.42796133580664, -122.085749655962),
-    zoom: 14.4746,
-  );
+  String address = '';
+  GoogleMapController? mapController;
+
+  late CameraPosition _kGooglePlex;
 
   @override
   void initState() {
     faceController.resetLoader();
+    setupCurrentLocation();
     super.initState();
+  }
+
+  setupCurrentLocation() async {
+    final latLong = faceController.getLocation();
+
+    _kGooglePlex = CameraPosition(
+      target: LatLng(latLong.latitude, latLong.longitude),
+      zoom: 14.4746,
+    );
+    setState(() {
+      _kGooglePlex = CameraPosition(
+        target: LatLng(latLong.latitude, latLong.longitude),
+        zoom: 10.4746,
+      );
+    });
+    mapController?.animateCamera(CameraUpdate.newLatLngZoom(
+        LatLng(latLong.latitude, latLong.longitude), 14.4746));
+
+    address = await faceController.getAddressFromLatLng();
+    await faceController.getCurrentLocation();
   }
 
   @override
@@ -49,6 +71,7 @@ class _AttendancePunchState extends State<AttendancePunch> {
         id: ControllerBuilders.attendenceController,
         builder: (controller) {
           return OZScaffold(
+              extendBody: false,
               safeArea: AppColors.white,
               bottomNavigationBar: Padding(
                 padding: EdgeInsets.symmetric(
@@ -112,16 +135,78 @@ class _AttendancePunchState extends State<AttendancePunch> {
                                 .eeeDDyyyyhhmma), //Mon 25,2023 | 09:00 AM',
                             style: AppTextStyle.themeBoldNormalTextStyle(
                                 fontSize: FontSize.sp_12)),
-                        VerticalSpacing(height: HeightDimensions.h_20),
-                        SizedBox(
-                            height: HeightDimensions.h_300,
-                            child: GoogleMap(
-                              mapType: MapType.hybrid,
-                              initialCameraPosition: _kGooglePlex,
-                              onMapCreated: (GoogleMapController controller) {
-
-                              },
-                            ),),
+                        VerticalSpacing(height: HeightDimensions.h_35),
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: WidthDimensions.w_20),
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                color: AppColors.borderColorLight,
+                                borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(14),
+                                    topRight: Radius.circular(14)),
+                              ),
+                              padding: EdgeInsets.all(WidthDimensions.w_10),
+                              child: ClipRRect(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(14)),
+                                child: GoogleMap(
+                                  mapType: MapType.normal,
+                                  myLocationEnabled: true,
+                                  myLocationButtonEnabled: true,
+                                  initialCameraPosition: _kGooglePlex,
+                                  onMapCreated:
+                                      (GoogleMapController controller) {
+                                    mapController = controller;
+                                  },
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          decoration: const BoxDecoration(
+                            color: AppColors.borderColorLight,
+                            borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(14),
+                                bottomRight: Radius.circular(14)),
+                          ),
+                          margin: EdgeInsets.symmetric(
+                              horizontal: WidthDimensions.w_20),
+                          padding: EdgeInsets.only(
+                              left: WidthDimensions.w_20,
+                              right: WidthDimensions.w_20,
+                              bottom: HeightDimensions.h_20,
+                              top: HeightDimensions.h_5),
+                          child: address.isEmpty
+                              ? Container()
+                              : Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                        height: HeightDimensions.h_15,
+                                        width: HeightDimensions.h_15,
+                                        child:
+                                            Image.asset(Images.locationWhite)),
+                                    SizedBox(
+                                      width: WidthDimensions.w_7,
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        address,
+                                        style: AppTextStyle
+                                            .themeNormaInterTextStyle(
+                                          fontSize: FontSize.sp_12,
+                                        ).copyWith(
+                                            color: AppColors.blackButton),
+                                        maxLines: 5,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                        ),
+                        VerticalSpacing(height: HeightDimensions.h_10),
                       ],
                     ),
                   ),

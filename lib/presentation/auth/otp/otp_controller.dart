@@ -69,7 +69,7 @@ class OtpController extends GetxController {
       );
       final userId = credential.user?.uid ?? '';
       LocalStorage.writeString(GetXStorageConstants.firebaseID, userId);
-      print('Firebase logged email.');
+      print('Firebase logged email. $userId');
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
         createFirebaseUserIfNotExist();

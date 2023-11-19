@@ -79,6 +79,8 @@ class DateFormats {
   static String month = 'MMMM';
   static String eeeee = 'EEEEE';
   static String eeeDDyyyyhhmma = 'EEE, dd, yyyy | hh:mm a';
+  static String yyyyMMddHHmmss = 'yyyy-MM-dd HH:mm:ss';
+  static String mMddyyyyhhmmssa = 'MM/dd/yyyy hh:mm:ss a';
 }
 
 class FirebaseCollection {
