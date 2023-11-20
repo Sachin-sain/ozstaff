@@ -10,6 +10,7 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/di/di.dart';
 import 'package:ozstaff/presentation/getx/app_pages.dart';
 import 'package:ozstaff/utils/firebase_notifications.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,6 +18,11 @@ void main() async {
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
+  await Permission.notification.isDenied.then((value) {
+    if (value) {
+      Permission.notification.request();
+    }
+  });
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);

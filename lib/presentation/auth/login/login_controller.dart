@@ -66,7 +66,7 @@ class LoginController extends GetxController {
       var request = LoginRequest(
           email: emailTextController.text,
           password: passwordTextController.text,
-          deviceToken: 'abc',
+          deviceToken: LocalStorage.getFCM(),
           deviceType: defaultTargetPlatform == TargetPlatform.android
               ? "android"
               : 'ios');

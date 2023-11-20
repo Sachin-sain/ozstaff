@@ -24,10 +24,10 @@ class OtpController extends GetxController {
       buttonLoading = true;
       update([ControllerBuilders.otp]);
       var request = OtpRequest(
-        login: type == 'email' ? email : mobile,
-        otp: otpController.text,
-        type: type == 'email' ? 'email' : 'mobile',
-      );
+          login: type == 'email' ? email : mobile,
+          otp: otpController.text,
+          type: type == 'email' ? 'email' : 'mobile',
+          deviceToken: LocalStorage.getFCM());
       var data = await repositoryImpl.otp(request);
       data.fold((l) {
         if (l is ServerFailure) {

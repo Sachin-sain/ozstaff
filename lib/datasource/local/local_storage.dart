@@ -21,8 +21,8 @@ class LocalStorage {
     return box.read(key) ?? false;
   }
 
-  static writeList(String key, List<dynamic> list) {
-    return box.write(key, list);
+  static writeList(String key, List<dynamic> list) async {
+    await box.write(key, list);
   }
 
   static getList(
@@ -63,8 +63,8 @@ class LocalStorage {
     box.write(GetXStorageConstants.fcmToken, token);
   }
 
-  static void getFCM() {
-    box.read(GetXStorageConstants.fcmToken);
+  static String getFCM() {
+    return box.read(GetXStorageConstants.fcmToken);
   }
 
   static void clear() {

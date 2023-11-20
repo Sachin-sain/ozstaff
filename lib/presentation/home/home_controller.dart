@@ -81,6 +81,13 @@ class HomeController extends GetxController {
     update([ControllerBuilders.switchController]);
   }
 
+  bool isUpcomingDateToday() {
+    if (upcomingShift?.shiftStart != null) {
+      return DateTime.now().isSameDay(upcomingShift!.shiftStart!);
+    }
+    return false;
+  }
+
   postAttendence(BuildContext context, WeeklyShift shift, String photo) async {
     isLoading = true;
     update([ControllerBuilders.homeController]);

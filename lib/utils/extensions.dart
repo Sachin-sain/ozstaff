@@ -44,6 +44,10 @@ extension DateConversion on String {
 }
 
 extension DateFormating on DateTime {
+  bool isSameDay(DateTime dateB) {
+    return year == dateB.year && month == dateB.month && day == dateB.day;
+  }
+
   String toDateString(
     String toFormat,
   ) {

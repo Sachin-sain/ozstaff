@@ -6,7 +6,6 @@ import 'package:get_storage/get_storage.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/response/notification_response.dart';
 
-
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
@@ -18,7 +17,6 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 class FirebaseMessagingService extends GetxController {
-
   FirebaseMessagingService();
 
   @override
@@ -29,14 +27,13 @@ class FirebaseMessagingService extends GetxController {
   }
 
   registerNotifications() async {
-
     await Firebase.initializeApp();
     var firebaseMessaging = FirebaseMessaging.instance;
 
     firebaseMessaging.getToken().then((token) => {
-      print('Token: $token'),
-      LocalStorage.setFCM(token ?? '')
-    });
+          print('firebaseMessaging Token: $token'),
+          LocalStorage.setFCM(token ?? '')
+        });
 
     NotificationSettings settings = await firebaseMessaging.requestPermission(
       alert: true,
@@ -47,14 +44,13 @@ class FirebaseMessagingService extends GetxController {
 
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       FirebaseMessaging.onMessage.listen(
-            (message) async {
+        (message) async {
           if (message.data.isNotEmpty) {
             insertNotification(message);
           }
         },
       );
-    } else {
-    }
+    } else {}
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage? message) {
       if (message != null) {
         if (message.data.isNotEmpty) {
@@ -68,7 +64,7 @@ class FirebaseMessagingService extends GetxController {
   checkForInitialMessage() async {
     await Firebase.initializeApp();
     RemoteMessage? initialMessage =
-    await FirebaseMessaging.instance.getInitialMessage();
+        await FirebaseMessaging.instance.getInitialMessage();
 
     if (initialMessage != null) {
       // handle initial message
@@ -82,8 +78,8 @@ class FirebaseMessagingService extends GetxController {
   insertNotification(RemoteMessage? message) async {
     showNotification(message);
     NotificationData notifications = NotificationData(
-        id: message?.data["id"],
-        title: message?.data["title"],
+      id: message?.data["id"],
+      title: message?.data["title"],
     );
   }
 
@@ -94,17 +90,15 @@ class FirebaseMessagingService extends GetxController {
       importance: Importance.high,
     );
     FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
+        FlutterLocalNotificationsPlugin();
 
     var initializationSettingsAndroid =
-    const AndroidInitializationSettings("@drawable/app_icon");
+        const AndroidInitializationSettings("@drawable/app_icon");
     var initializationSettings =
-    InitializationSettings(android: initializationSettingsAndroid);
+        InitializationSettings(android: initializationSettingsAndroid);
     flutterLocalNotificationsPlugin.initialize(
       initializationSettings,
-      onDidReceiveNotificationResponse: (value) async {
-
-      },
+      onDidReceiveNotificationResponse: (value) async {},
     );
 
     flutterLocalNotificationsPlugin.show(
@@ -131,7 +125,4 @@ class FirebaseMessagingService extends GetxController {
       payload: message?.data.toString(),
     );
   }
-
-
 }
-

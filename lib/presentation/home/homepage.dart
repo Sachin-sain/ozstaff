@@ -584,33 +584,49 @@ class _HomePageState extends State<HomePage> {
                                             height: HeightDimensions.h_15),
                                         GestureDetector(
                                           onTap: () async {
-                                            getController.actionType =
-                                                ShiftActionType.clockIn;
-                                            final cameraPermissionStatus =
-                                                await Permission.camera
-                                                    .request();
-                                            if (cameraPermissionStatus ==
-                                                    PermissionStatus.denied ||
-                                                cameraPermissionStatus ==
-                                                    PermissionStatus
-                                                        .permanentlyDenied) {
-                                              if (context.mounted) {
-                                                ToastUtils.showCustomToast(
-                                                    context,
-                                                    'Enable camera access to Clock-In',
-                                                    false);
+                                            if (getController
+                                                .isUpcomingDateToday()) {
+                                              getController.actionType =
+                                                  ShiftActionType.clockIn;
+                                              final cameraPermissionStatus =
+                                                  await Permission.camera
+                                                      .request();
+                                              if (cameraPermissionStatus ==
+                                                      PermissionStatus.denied ||
+                                                  cameraPermissionStatus ==
+                                                      PermissionStatus
+                                                          .permanentlyDenied) {
+                                                if (context.mounted) {
+                                                  ToastUtils.showCustomToast(
+                                                      context,
+                                                      'Enable camera access to Clock-In',
+                                                      false);
+                                                }
+                                              } else {
+                                                // if (permissionStatus) {
+                                                await faceController
+                                                    .cameraSetup(context);
+                                                Timer(
+                                                    const Duration(seconds: 1),
+                                                    () {
+                                                  Get.toNamed(
+                                                    AppRoutes.facePunch,
+                                                  );
+                                                });
                                               }
                                             } else {
-                                              // if (permissionStatus) {
-                                              await faceController
-                                                  .cameraSetup(context);
-                                              Timer(const Duration(seconds: 1),
-                                                  () {
-                                                Get.toNamed(
-                                                  AppRoutes.facePunch,
-                                                );
-                                              });
+                                              showDialog(
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return OzStaffDialog(
+                                                      title:
+                                                          "You can only clock-in on shift start date",
+                                                      buttonTitle: 'Okay',
+                                                      onTap: () {},
+                                                    );
+                                                  });
                                             }
+
                                             // }
 
                                             // TODO: When location manager integrated

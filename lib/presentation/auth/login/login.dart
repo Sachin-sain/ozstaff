@@ -9,6 +9,7 @@ import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/auth/login/login_controller.dart';
+import 'package:ozstaff/utils/firebase_notifications.dart';
 import 'package:ozstaff/utils/validators.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
@@ -26,6 +27,8 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   final LoginController loginController = Get.find<LoginController>();
+  final FirebaseMessagingService fcm = Get.put(FirebaseMessagingService());
+
   GlobalKey globalKey = GlobalKey();
 
   @override
