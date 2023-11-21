@@ -106,6 +106,7 @@ class WeeklyShift {
   String? shiftBreak;
   String? batch;
   int? workDuration;
+  int? shiftDuration;
 
   WeeklyShift(
       {this.id,
@@ -166,7 +167,8 @@ class WeeklyShift {
       this.shiftBreak,
       this.batch,
       this.siteCity,
-      this.workDuration});
+      this.workDuration,
+      this.shiftDuration});
 
   WeeklyShift.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -246,6 +248,7 @@ class WeeklyShift {
     shiftBreak = json['shift_break'];
     batch = json['batch'];
     workDuration = json['work_duration'];
+    shiftDuration = json['shift_duration'];
     siteCity = json['site_city'];
   }
 }

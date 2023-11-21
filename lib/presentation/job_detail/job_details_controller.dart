@@ -6,6 +6,7 @@ import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/remote/models/request/job_apply_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
+import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
@@ -34,16 +35,40 @@ class JobDetailsController extends GetxController {
     data.fold((l) {
       loading = false;
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.jobDetailsController]);
       }
     }, (r) {
-      showDialog(context: context, builder: (BuildContext context) {
-        return const OzStaffDialog(title: "Thanks for applying the Job, We will sent you shift  roster", buttonTitle: 'Okay',);
-      });
+      showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return OzStaffDialog(
+              title:
+                  "Thanks for applying the Job, We will sent you shift roster",
+              buttonTitle: 'Okay',
+              onTap: () {
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => DashBoard(index: 2)));
+              },
+              onTapCross: () {
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => DashBoard(index: 2)));
+              },
+            );
+          });
       curretJob?.jobApplicantStatus = 'applied';
       update([ControllerBuilders.jobDetailsController]);
     });

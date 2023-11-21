@@ -9,6 +9,7 @@ import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
+import 'package:ozstaff/utils/utility.dart';
 import 'package:ozstaff/widgets/camera_placeholder.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -35,7 +36,10 @@ class _FacePunchState extends State<FacePunch> {
   @override
   void initState() {
     initSetup();
-    faceController.updateShift(homeController.upcomingShift!);
+    faceController.updateShift(
+        homeController.actionType == ShiftActionType.clockIn
+            ? homeController.upcomingShift!
+            : homeController.ongoingShift!);
     faceController.updateShiftAction(homeController.actionType);
     super.initState();
   }
@@ -113,9 +117,10 @@ class _FacePunchState extends State<FacePunch> {
                   fontSize: FontSize.sp_16,
                   onTap: () {
                     if (_cameraController == null) {
-                      ToastUtils.showCustomToast(context,
-                          'Something went wrong with the camera', false);
-
+                      CommonAlert.showAlert(
+                        context: context,
+                        message: 'Something went wrong with the camera',
+                      );
                       return;
                     }
                     takePicture();
@@ -164,7 +169,9 @@ class _FacePunchState extends State<FacePunch> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       OZTextWidget(
-                          title: homeController.upcomingShift?.shiftStart
+                          title: faceController
+                                  .getShift()
+                                  .shiftStart
                                   ?.toDateString(DateFormats.eDDMMM) ??
                               '',
                           style: AppTextStyle.themeBoldNormalTextStyle(
@@ -180,7 +187,7 @@ class _FacePunchState extends State<FacePunch> {
                           HorizontalSpacing(width: WidthDimensions.w_5),
                           OZTextWidget(
                               title: homeController
-                                  .getWorkTime(homeController.upcomingShift!),
+                                  .getWorkTime(faceController.getShift()),
                               style: AppTextStyle.normalTextStyle(
                                   FontSize.sp_12, AppColors.black)),
                           HorizontalSpacing(width: WidthDimensions.w_10),
@@ -198,7 +205,7 @@ class _FacePunchState extends State<FacePunch> {
                               child: Image.asset(Images.location)),
                           HorizontalSpacing(width: WidthDimensions.w_5),
                           OZTextWidget(
-                            title: homeController.upcomingShift?.siteCity ?? '',
+                            title: faceController.getShift().siteCity ?? '',
                             style: AppTextStyle.normalTextStyle(
                                 FontSize.sp_12, AppColors.black),
                           ),

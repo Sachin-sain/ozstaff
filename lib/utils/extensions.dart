@@ -1,10 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/chat_reply_request.dart';
+import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 extension Logout on GetxController {
@@ -74,6 +77,56 @@ extension DateFormating on DateTime {
             now.second, now.millisecond))
         .inMinutes;
     return dddd;
+  }
+}
+
+extension CommonAlert on Widget {
+  static showAlert(
+      {required BuildContext context,
+      required String message,
+      String buttonText = 'Okay',
+      bool forceAlert = false,
+      Function? onTap}) {
+    return showDialog(
+        barrierDismissible: !forceAlert,
+        context: context,
+        builder: (context) {
+          return OzStaffDialog(
+            title: message,
+            buttonTitle: buttonText,
+            onTap: () {
+              if (onTap != null) {
+                onTap();
+              }
+            },
+          );
+        }).then((value) {
+      if (onTap != null) {
+        onTap();
+      }
+    });
+  }
+
+  static showAlertWithSingleCTAHandler(
+      {required BuildContext context,
+      required String message,
+      String buttonText = 'Okay',
+      bool forceAlert = false,
+      Function? onTap}) {
+    return showDialog(
+        barrierDismissible: !forceAlert,
+        context: context,
+        builder: (context) {
+          return OzStaffDialog(
+            title: message,
+            buttonTitle: buttonText,
+            onTap: () {
+              if (onTap != null) {
+                onTap();
+              }
+            },
+          );
+        });
   }
 }
 

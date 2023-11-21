@@ -8,6 +8,7 @@ import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/login_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/phone_login_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:flutter/foundation.dart';
 
@@ -71,14 +72,14 @@ class LoginController extends GetxController {
               ? "android"
               : 'ios');
       var data = await repositoryImpl.login(request);
+      buttonLoading = false;
+
       data.fold((l) {
         if (l is ServerFailure) {
-          ToastUtils.showCustomToast(context, l.message ?? '', false);
+          CommonAlert.showAlert(context: context, message: l.message);
           update([ControllerBuilders.loginController]);
         }
       }, (r) async {
-        // String message = r.message ?? '';
-        // ToastUtils.showCustomToast(context, message, true);
         LocalStorage.writeString(
             GetXStorageConstants.userId, r.data?.id.toString() ?? '');
         LocalStorage.writeString(GetXStorageConstants.userName,
@@ -94,7 +95,6 @@ class LoginController extends GetxController {
         LocalStorage.writeList(
             GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
         await firebaseLogin();
-        buttonLoading = false;
 
         Get.toNamed(AppRoutes.dashBoard);
         update([ControllerBuilders.loginController]);
@@ -109,15 +109,15 @@ class LoginController extends GetxController {
       update([ControllerBuilders.loginController]);
       var request = PhoneLoginRequest(mobile: phoneController.text);
       var data = await repositoryImpl.phoneLogin(request);
+      buttonLoading = false;
+
       data.fold((l) {
         if (l is ServerFailure) {
-          ToastUtils.showCustomToast(context, l.message ?? '', false);
-          buttonLoading = false;
+          CommonAlert.showAlert(context: context, message: l.message);
+
           update([ControllerBuilders.loginController]);
         }
       }, (r) {
-        String message = r.message ?? '';
-        ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
         Get.toNamed(AppRoutes.otp, arguments: {
           'mobile': phoneController.text,

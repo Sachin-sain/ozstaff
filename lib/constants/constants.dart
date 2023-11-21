@@ -32,6 +32,7 @@ class Constants {
   static const noTicketsAvailableErrorMessage =
       'You Don\'t have any  tickets, click button to raise payroll ticket.';
   static const noNotificationMessage = 'You don\'t  have any notification.';
+  static const noChatMessage = 'There are no message in this chat yet';
 
   static const emptyOpenJobsErrorMessage = 'You don\'t  have jobs to apply';
   static const emptyCurrentWeekErrorMessage =

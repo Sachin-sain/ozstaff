@@ -199,9 +199,14 @@ class _ProfileState extends State<Profile> {
                                             reason: LocalStorage.getList(
                                                 GetXStorageConstants
                                                     .reasonList),
-                                            callback: () {
+                                            onClose: () {
                                               controller
                                                   .updateAvailability(true);
+                                            },
+                                            onSubmit: (reason) async {
+                                              await switchController
+                                                  .changeAvailability(
+                                                      context, "2", reason);
                                             },
                                           );
                                         },

@@ -62,11 +62,16 @@ class _NotificationState extends State<Notification> {
           body: Stack(
             children: [
               (controller.notificationList.isEmpty && !controller.loading)
-                  ? const SizedBox(
-                      height: HeightDimensions.halfDeviceHeight,
-                      child: NoRecordContainer(
-                          message: Constants.noNotificationMessage,
-                          iconName: Images.noTickets),
+                  ? Padding(
+                      padding: EdgeInsets.only(bottom: HeightDimensions.h_100),
+                      child: const Center(
+                        child: SizedBox(
+                          height: HeightDimensions.halfDeviceHeight,
+                          child: NoRecordContainer(
+                              message: Constants.noNotificationMessage,
+                              iconName: Images.noNotification),
+                        ),
+                      ),
                     )
                   : SingleChildScrollView(
                       child: Padding(
@@ -157,8 +162,15 @@ class _NotificationState extends State<Notification> {
                                         height: HeightDimensions.h_155,
                                         child: GestureDetector(
                                           onTap: () {
-                                            Navigator.push(context, MaterialPageRoute(
-                                                builder: (context)=> VideoPlayer(url: notification.video ?? '',)));
+                                            Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        VideoPlayer(
+                                                          url: notification
+                                                                  .video ??
+                                                              '',
+                                                        )));
                                             // showImageViewer(
                                             //     context,
                                             //     Image.network(notification.photoUrl ?? '',fit: BoxFit.cover).image,
@@ -166,8 +178,9 @@ class _NotificationState extends State<Notification> {
                                             //     doubleTapZoomable: true);
                                           },
                                           child: ClipRRect(
-                                            borderRadius: const BorderRadius.all(
-                                                Radius.circular(6)),
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(6)),
                                             child: Image.network(
                                               notification.photoUrl ?? '',
                                               fit: BoxFit.cover,
@@ -194,7 +207,6 @@ class _NotificationState extends State<Notification> {
 
   get() async {
     await notificationController.getNotifications(context);
-
   }
 }
 
@@ -207,7 +219,7 @@ class VideoPlayer extends StatefulWidget {
 }
 
 class _VideoPlayerState extends State<VideoPlayer> {
-late PodPlayerController videoController;
+  late PodPlayerController videoController;
 
   @override
   void initState() {
@@ -217,7 +229,8 @@ late PodPlayerController videoController;
           autoPlay: true,
           isLooping: false,
           videoQualityPriority: [1080, 720, 360],
-        ))..initialise();
+        ))
+      ..initialise();
     super.initState();
   }
 
@@ -232,7 +245,7 @@ late PodPlayerController videoController;
     );
   }
 
-@override
+  @override
   void dispose() {
     videoController.dispose();
     super.dispose();

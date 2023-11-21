@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:ozstaff/constants/appcolors.dart';
+import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
+import 'package:ozstaff/constants/fontsize.dart';
 
 class NoRecordContainer extends StatelessWidget {
   final String message;
@@ -24,10 +27,14 @@ class NoRecordContainer extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(
               left: WidthDimensions.w_30,
+              top: HeightDimensions.h_10,
               right: WidthDimensions.w_30,
             ),
             child: Text(
               message,
+              style: AppTextStyle.themeNormalLightTextStyle(
+                fontSize: FontSize.sp_12,
+              ).copyWith(color: AppColors.blackLight),
               textAlign: TextAlign.center,
             ),
           ),

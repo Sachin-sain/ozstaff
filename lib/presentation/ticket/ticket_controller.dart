@@ -69,7 +69,10 @@ class TicketController extends GetxController {
   uploadImage(BuildContext context, File file) async {
     final bytes = await file.length();
     if (bytes / (1024 * 1024) >= 5 && context.mounted) {
-      ToastUtils.showCustomToast(context, 'Max allowed size is 5 MB', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Max allowed size is 5 MB',
+      );
       return;
     }
     isLoading = true;
@@ -78,10 +81,15 @@ class TicketController extends GetxController {
     var data = await ticketRepositoryImpl.uploadImage(file);
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         isLoading = false;
         update([ControllerBuilders.createTicketController]);
       }
@@ -101,7 +109,10 @@ class TicketController extends GetxController {
   uploadVideo(BuildContext context, File file) async {
     final bytes = await file.length();
     if (bytes / (1024 * 1024) >= 20 && context.mounted) {
-      ToastUtils.showCustomToast(context, 'Max allowed size is 20 MB', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Max allowed size is 20 MBB',
+      );
       return;
     }
     isLoading = true;
@@ -110,11 +121,15 @@ class TicketController extends GetxController {
     var data = await ticketRepositoryImpl.uploadVideo(file);
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         isLoading = false;
         update([ControllerBuilders.createTicketController]);
       }
@@ -136,7 +151,10 @@ class TicketController extends GetxController {
     final size = file.files.first.size;
     sizeKbs = size / 1024;
     if (sizeKbs > maxSizeKbs) {
-      ToastUtils.showCustomToast(context, 'Max allowed size is 5 MB', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Max allowed size is 5 MB',
+      );
       return;
     }
     isLoading = true;
@@ -145,10 +163,15 @@ class TicketController extends GetxController {
     var data = await ticketRepositoryImpl.uploadDocument(file);
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         isLoading = false;
         update([ControllerBuilders.createTicketController]);
       }
@@ -224,10 +247,15 @@ class TicketController extends GetxController {
     isLoading = false;
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.ticketController]);
       }
     }, (r) {
@@ -240,13 +268,22 @@ class TicketController extends GetxController {
 
   bool isFormValid(BuildContext context) {
     if (companyController.text.isEmpty) {
-      ToastUtils.showCustomToast(context, 'Please enter company name', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Please enter company name',
+      );
       return false;
     } else if (subjectController.text.isEmpty) {
-      ToastUtils.showCustomToast(context, 'Please enter subject', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Please enter subject',
+      );
       return false;
     } else if (descriptionController.text.isEmpty) {
-      ToastUtils.showCustomToast(context, 'Please enter description', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Please enter description',
+      );
       return false;
     }
     return true;
@@ -278,24 +315,37 @@ class TicketController extends GetxController {
 
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.createTicketController]);
       }
     }, (r) {
       final message = r.message ?? '';
       if (message == 'Ticket created successfully') {
         getAllTickets(context);
-        ToastUtils.showCustomToast(context, message, true);
-        clear();
-        Timer(const Duration(seconds: 1), () {
-          Get.back();
-          clear();
-        });
+        CommonAlert.showAlert(
+            context: context,
+            message: message,
+            forceAlert: true,
+            onTap: () {
+              Get.back();
+              clear();
+            });
       } else {
-        ToastUtils.showCustomToast(context, message, false);
+        CommonAlert.showAlert(
+            context: context,
+            message: message,
+            onTap: () {
+              Get.back();
+              clear();
+            });
       }
       update([ControllerBuilders.createTicketController]);
     });

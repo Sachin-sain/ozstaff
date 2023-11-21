@@ -74,4 +74,8 @@ class Images {
   static const String seperatorGreen = 'assets/images/seperator_green.png';
   static const String noTickets = 'assets/images/no_tickets.png';
   static const String faceCircle = 'assets/images/face_circle.png';
+  static const String noChat = 'assets/images/no_chat.png';
+  static const String noNotification = 'assets/images/no_notifications.png';
+  static const String loaderOne = 'assets/images/loader_1.gif';
+  static const String loaderTwo = 'assets/images/loader_2.gif';
 }

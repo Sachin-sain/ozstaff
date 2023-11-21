@@ -1,14 +1,13 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
-import 'package:ozstaff/datasource/remote/models/request/availability_request.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
@@ -27,6 +26,7 @@ class OzStaffDialog extends StatelessWidget {
   final bool loading;
   final void Function()? onTap;
   final void Function()? onTap2;
+  final void Function()? onTapCross;
 
   const OzStaffDialog(
       {super.key,
@@ -38,6 +38,7 @@ class OzStaffDialog extends StatelessWidget {
       this.cancel,
       this.loading = false,
       this.onTap,
+      this.onTapCross,
       this.onTap2});
 
   @override
@@ -59,7 +60,12 @@ class OzStaffDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               GestureDetector(
-                onTap: () => Navigator.of(context).pop(),
+                onTap: () {
+                  if (onTapCross != null) {
+                    onTapCross!();
+                  }
+                  Navigator.of(context).pop();
+                },
                 child: Align(
                   alignment: Alignment.topRight,
                   child: SizedBox(
@@ -139,15 +145,108 @@ class OzStaffDialog extends StatelessWidget {
   }
 }
 
+class OzStaffDialogWithRichText extends StatelessWidget {
+  final String title;
+  final String? buttonTitle;
+  final RichText? richText;
+
+  final void Function()? onTap;
+  final void Function()? onTapCross;
+
+  const OzStaffDialogWithRichText({
+    super.key,
+    required this.title,
+    this.buttonTitle,
+    this.richText,
+    this.onTap,
+    this.onTapCross,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+      child: AlertDialog(
+        shape: RoundedRectangleBorder(
+            borderRadius:
+                BorderRadius.all(Radius.circular(HeightDimensions.h_15))),
+        contentPadding: EdgeInsets.only(
+            top: HeightDimensions.h_10,
+            left: WidthDimensions.w_20,
+            right: WidthDimensions.w_10,
+            bottom: HeightDimensions.h_10),
+        content: SizedBox(
+          width: WidthDimensions.w_300,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              GestureDetector(
+                onTap: () {
+                  if (onTapCross != null) {
+                    onTapCross!();
+                  }
+                  Navigator.of(context).pop();
+                },
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: SizedBox(
+                    height: HeightDimensions.h_50,
+                    width: HeightDimensions.h_50,
+                    child: Image.asset(Images.closeIcon),
+                  ),
+                ),
+              ),
+              VerticalSpacing(height: HeightDimensions.h_15),
+              Flexible(
+                child: Padding(
+                  padding: EdgeInsets.only(right: WidthDimensions.w_15),
+                  child: OZTextWidget(
+                      textAlign: TextAlign.center,
+                      textOverflow: TextOverflow.visible,
+                      title: title,
+                      style: AppTextStyle.themeBoldSixTextStyle(
+                          fontSize: FontSize.sp_14)),
+                ),
+              ),
+              if (richText != null)
+                VerticalSpacing(height: HeightDimensions.h_30),
+              if (richText != null) richText!,
+              VerticalSpacing(height: HeightDimensions.h_25),
+              Padding(
+                padding: EdgeInsets.only(right: WidthDimensions.w_15),
+                child: OzTextButton(
+                    onTap: () {
+                      Navigator.pop(context);
+                      if (onTap != null) {
+                        onTap!();
+                      }
+                    },
+                    title: buttonTitle ?? 'view',
+                    margin: EdgeInsets.zero,
+                    buttonColor: AppColors.appColor,
+                    height: HeightDimensions.h_45),
+              ),
+              VerticalSpacing(height: HeightDimensions.h_15),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class OzStaffCheckDialog extends StatefulWidget {
   final List<AvailabilityReason> reason;
   final bool value;
-  Function() callback;
+  Function() onClose;
+  Function(String) onSubmit;
+
   OzStaffCheckDialog(
       {super.key,
       required this.reason,
       required this.value,
-      required this.callback});
+      required this.onSubmit,
+      required this.onClose});
 
   @override
   State<OzStaffCheckDialog> createState() => _OzStaffCheckDialogState();
@@ -185,7 +284,7 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   HorizontalSpacing(width: WidthDimensions.w_20),
                   GestureDetector(
                     onTap: () {
-                      widget.callback.call();
+                      widget.onClose.call();
                       Navigator.of(context).pop();
                     },
                     child: Align(
@@ -205,25 +304,25 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: widget.reason.length,
                   itemBuilder: (c, i) {
-                    return OzContainer(
-                      margin: EdgeInsets.only(bottom: HeightDimensions.h_8),
-                      padding: EdgeInsets.only(
-                          top: HeightDimensions.h_15,
-                          bottom: HeightDimensions.h_15,
-                          left: WidthDimensions.w_10),
-                      decoration: BoxDecoration(
-                          borderRadius:
-                              BorderRadius.circular(HeightDimensions.h_8),
-                          color: AppColors.lightColor),
-                      child: Row(
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                selectedIndex = i;
-                              });
-                            },
-                            child: OzContainer(
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          selectedIndex = i;
+                        });
+                      },
+                      child: OzContainer(
+                        margin: EdgeInsets.only(bottom: HeightDimensions.h_8),
+                        padding: EdgeInsets.only(
+                            top: HeightDimensions.h_15,
+                            bottom: HeightDimensions.h_15,
+                            left: WidthDimensions.w_10),
+                        decoration: BoxDecoration(
+                            borderRadius:
+                                BorderRadius.circular(HeightDimensions.h_8),
+                            color: AppColors.lightColor),
+                        child: Row(
+                          children: [
+                            OzContainer(
                               height: HeightDimensions.h_15,
                               width: HeightDimensions.h_15,
                               decoration: BoxDecoration(
@@ -240,13 +339,13 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                                     )
                                   : const SizedBox.shrink(),
                             ),
-                          ),
-                          HorizontalSpacing(width: WidthDimensions.w_10),
-                          OZTextWidget(
-                              title: widget.reason[i].reasonName ?? '',
-                              style: AppTextStyle.themeBoldNormalTextStyle(
-                                  fontSize: FontSize.sp_12))
-                        ],
+                            HorizontalSpacing(width: WidthDimensions.w_10),
+                            OZTextWidget(
+                                title: widget.reason[i].reasonName ?? '',
+                                style: AppTextStyle.themeBoldNormalTextStyle(
+                                    fontSize: FontSize.sp_12))
+                          ],
+                        ),
                       ),
                     );
                   }),
@@ -261,13 +360,15 @@ class _OzStaffCheckDialogState extends State<OzStaffCheckDialog> {
                   onTap: () async {
                     if (selectedIndex != null) {
                       Get.back();
-                      if (selectedIndex != null) {
-                        await switchController.changeAvailability(context, "2",
-                            widget.reason[selectedIndex ?? 0].reasonName ?? '');
-                      } else {
-                        ToastUtils.showCustomToast(
-                            context, 'Please select any reason', false);
-                      }
+
+                      final reason =
+                          widget.reason[selectedIndex ?? 0].reasonName ?? '';
+                      widget.onSubmit.call(reason);
+                    } else {
+                      CommonAlert.showAlert(
+                        context: context,
+                        message: 'Please select any reason',
+                      );
                     }
                   },
                 ),
@@ -361,7 +462,7 @@ class OzStaffImageDialog extends StatelessWidget {
                   child: OZTextWidget(
                       textAlign: TextAlign.center,
                       textOverflow: TextOverflow.visible,
-                      title: subtitle ?? "Are you going for your shift? ",
+                      title: subtitle ?? '',
                       style: AppTextStyle.normalLightTextStyle(
                           FontSize.sp_12, AppColors.black)),
                 ),

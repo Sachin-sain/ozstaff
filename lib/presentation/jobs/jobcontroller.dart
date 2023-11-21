@@ -9,6 +9,7 @@ import 'package:ozstaff/datasource/remote/models/request/job_apply_request.dart'
 import 'package:ozstaff/datasource/remote/models/response/jobs_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
+import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class JobController extends GetxController {
@@ -36,21 +37,41 @@ class JobController extends GetxController {
 
   applyJob(BuildContext context, String jobId) async {
     loading = true;
+    update([ControllerBuilders.jobController]);
+
     var data = await jobRepositoryImpl.applyjob(JobApplyRequest(jobId: jobId));
     data.fold((l) {
       loading = false;
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.jobController]);
       }
     }, (r) {
-      final message = r.message ?? '';
-      ToastUtils.showCustomToast(context, message, true);
+      showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return OzStaffDialog(
+              title:
+                  "Thanks for applying the Job, We will sent you shift roster",
+              buttonTitle: 'Okay',
+              onTap: () {
+                jobs(context);
+              },
+              onTapCross: () {
+                jobs(context);
+              },
+            );
+          });
 
-      jobs(context);
       update([ControllerBuilders.jobController]);
     });
   }
@@ -60,11 +81,16 @@ class JobController extends GetxController {
     var data = await jobRepositoryImpl.jobs();
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
         loading = false;
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
       }
     }, (r) {
       jobsList.clear();

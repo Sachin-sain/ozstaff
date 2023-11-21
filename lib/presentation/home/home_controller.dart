@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,6 @@ import 'package:ozstaff/datasource/repository_Impl/dashboard_repository.impl.dar
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/utils/utility.dart';
-import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:ozstaff/datasource/remote/models/request/availability_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/home_repository_impl.dart';
@@ -102,17 +102,25 @@ class HomeController extends GetxController {
     isLoading = false;
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([
           ControllerBuilders.homeController,
         ]);
       }
     }, (r) {
       if ((r.message ?? '').isNotEmpty) {
-        ToastUtils.showCustomToast(context, r.message ?? '', false);
+        CommonAlert.showAlert(
+          context: context,
+          message: r.message ?? '',
+        );
       }
       fetchDashboard(context);
       update([
@@ -124,18 +132,56 @@ class HomeController extends GetxController {
     ]);
   }
 
+  checkIfUpcomingShiftNotStarted(BuildContext context) {
+    if (upcomingShift != null && upcomingShift?.shiftStart != null) {
+      final now = DateTime.now();
+      final startDate = upcomingShift!.shiftStart!;
+      if (now.compareTo(startDate) > 0) {
+        CommonAlert.showAlertWithSingleCTAHandler(
+            context: context,
+            message:
+                'Your Today\'s Shift is started please click button to clock In',
+            buttonText: 'Okay',
+            onTap: () {});
+        print("DT1 is after DT2");
+      }
+    }
+  }
+
+  clockOut() {}
+
+  checkIfOngoingShiftNotClockedOut(BuildContext context) {
+    if (ongoingShift != null && ongoingShift?.shiftEnd != null) {
+      final now = DateTime.now();
+      final endDate = ongoingShift!.shiftEnd!;
+      if (now.compareTo(endDate) > 0) {
+        CommonAlert.showAlertWithSingleCTAHandler(
+            context: context,
+            message:
+                'Your Today\'s Shift has been ended please click button to clock out',
+            buttonText: 'Okay',
+            onTap: () {});
+        print("DT1 is after DT2");
+      }
+    }
+  }
+
   fetchDashboard(BuildContext context) async {
     isLoading = true;
-    update([ControllerBuilders.homeController]);
     var data = await dashboardRepositoryImpl.getDashoard();
     isLoading = false;
 
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.homeController]);
       }
     }, (r) {
@@ -145,9 +191,28 @@ class HomeController extends GetxController {
       ongoingShift = r.data?.ongoingShift;
       hoursWorked = r.data?.hoursWorked;
       hoursTotal = r.data?.totalHours;
+      checkIfUpcomingShiftNotStarted(context);
+      checkIfOngoingShiftNotClockedOut(context);
       update([ControllerBuilders.homeController]);
     });
-    update([ControllerBuilders.homeController]);
+    // update([ControllerBuilders.homeController]);
+  }
+
+  getHourOngoingWorkedDuration() {
+    if (ongoingShift != null &&
+        ongoingShift?.jobseekerShiftCheckinDatetime != null) {
+      final start = ongoingShift!.jobseekerShiftCheckinDatetime!;
+      final now = DateTime.now();
+      final workedMins = DateTime(now.year, now.month, now.day, now.hour,
+              now.minute, now.second, now.millisecond)
+          .difference(DateTime(start.year, start.month, start.day, start.hour,
+              start.minute, now.second, now.millisecond))
+          .inMinutes;
+      final hours = (workedMins ~/ 60);
+      final mins = workedMins % 60;
+      return '$hours:$mins hrs';
+    }
+    return '00:00 hrs';
   }
 
   bool isCheckStartApplicable(WeeklyShift? shift) {
@@ -157,7 +222,7 @@ class HomeController extends GetxController {
             (upcomingShift!.status?.toLowerCase().contains('pending') ??
                 false))) {
       final days = shift.shiftStart?.calculateDifferenceInMins() ?? 0;
-      return days <= -60;
+      return days <= 60;
     }
     return false;
   }
@@ -177,40 +242,49 @@ class HomeController extends GetxController {
     }
   }
 
-  updateShift(BuildContext context, String status, String shiftId) async {
+  updateShift(BuildContext context, String status, String shiftId,
+      String reason) async {
     isLoading = true;
-    update([ControllerBuilders.shiftDetailsController]);
+    update([ControllerBuilders.homeController]);
 
-    var data =
-        await dashboardRepositoryImpl.changeShiftStatus(ChangeShiftRequest(
-      status: status,
-      shiftId: shiftId,
-    ));
+    var data = await dashboardRepositoryImpl.changeShiftStatus(
+        ChangeShiftRequest(status: status, shiftId: shiftId, reason: reason));
     isLoading = false;
 
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
-        update([ControllerBuilders.shiftDetailsController]);
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
+        update([ControllerBuilders.homeController]);
       }
     }, (r) {
-      ToastUtils.showCustomToast(context, r.message ?? '', true);
-      fetchDashboard(context);
-      Get.back();
-      update([ControllerBuilders.shiftDetailsController]);
+      CommonAlert.showAlert(
+          context: context,
+          message: r.message ?? '',
+          onTap: () {
+            fetchDashboard(context);
+            Get.back();
+          });
+
+      update([ControllerBuilders.homeController]);
     });
-    update([ControllerBuilders.shiftDetailsController]);
+    update([ControllerBuilders.homeController]);
   }
 
-  updateUpcomingShiftCheckStart(BuildContext context, String status) async {
+  updateUpcomingShiftCheckStart(
+      BuildContext context, String status, String reason) async {
     if (upcomingShift == null) {
       return;
     }
-    final req =
-        ChangeShiftRequest(status: status, shiftId: '${upcomingShift!.id}');
+    final req = ChangeShiftRequest(
+        status: status, shiftId: '${upcomingShift!.id}', reason: reason);
     isLoading = true;
     update([ControllerBuilders.homeController]);
 
@@ -220,12 +294,18 @@ class HomeController extends GetxController {
 
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        } else {
-          changeStatus = !changeStatus;
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              } else {
+                changeStatus = !changeStatus;
+              }
+            });
+
         update([ControllerBuilders.homeController]);
       }
     }, (r) {
@@ -239,11 +319,17 @@ class HomeController extends GetxController {
     var data = await jobRepositoryImpl.jobs();
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: true,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         isLoading = false;
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+
         update([ControllerBuilders.homeController]);
       }
     }, (r) {
@@ -264,8 +350,10 @@ class HomeController extends GetxController {
       DirectionLauncher.openMap(
           Coords(latitude, longitude), shift.siteName ?? '', context);
     } else {
-      ToastUtils.showCustomToast(
-          context, 'Something went wrong, please try later', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Something went wrong, please try later',
+      );
     }
   }
 }
@@ -297,12 +385,18 @@ class SwitchController extends GetxController {
     // ]);
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        } else {
-          changeStatus = !changeStatus;
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              } else {
+                changeStatus = !changeStatus;
+              }
+            });
+
         update([
           ControllerBuilders.switchController,
           ControllerBuilders.profileAvailability

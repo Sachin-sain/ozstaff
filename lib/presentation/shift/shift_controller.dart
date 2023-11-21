@@ -3,8 +3,10 @@ import 'package:get/get.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
+import 'package:ozstaff/datasource/remote/models/request/change_shift_request.dart';
 import 'package:ozstaff/datasource/remote/models/response/dashboard_response.dart';
 import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
+import 'package:ozstaff/datasource/repository_Impl/dashboard_repository.impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/shift_repositor_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
@@ -12,6 +14,8 @@ import 'package:ozstaff/utils/extensions.dart';
 
 class ShiftController extends GetxController {
   final ShiftsRepositoryImpl shiftRepositoryImpl = ShiftsRepositoryImpl();
+  final DashboardRepositoryImpl dashboardRepositoryImpl =
+      DashboardRepositoryImpl();
   bool isLoading = false;
   List<WeeklyShift> previousWeek = [];
   List<WeeklyShift> currentWeek = [];
@@ -95,6 +99,49 @@ class ShiftController extends GetxController {
     }
   }
 
+  updateShift(BuildContext context, String status, String shiftId,
+      String reason) async {
+    isLoading = true;
+    update([
+      ControllerBuilders.shiftDetailsController,
+    ]);
+    var data = await dashboardRepositoryImpl.changeShiftStatus(
+        ChangeShiftRequest(status: status, shiftId: shiftId, reason: reason));
+    isLoading = false;
+
+    data.fold((l) {
+      if (l is ServerFailure) {
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
+        update([
+          ControllerBuilders.shiftDetailsController,
+        ]);
+      }
+    }, (r) {
+      CommonAlert.showAlert(
+          context: context,
+          message: r.message ?? '',
+          forceAlert: true,
+          onTap: () {
+            Get.back();
+          });
+
+      update([
+        ControllerBuilders.shiftDetailsController,
+      ]);
+    });
+    update([
+      ControllerBuilders.shiftDetailsController,
+    ]);
+  }
+
   fetchShifts(BuildContext context) async {
     isLoading = true;
     update([ControllerBuilders.shiftController]);
@@ -103,10 +150,15 @@ class ShiftController extends GetxController {
     isLoading = false;
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.shiftController]);
       }
     }, (r) {

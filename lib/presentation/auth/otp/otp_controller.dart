@@ -7,6 +7,7 @@ import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/otp_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class OtpController extends GetxController {
@@ -31,13 +32,11 @@ class OtpController extends GetxController {
       var data = await repositoryImpl.otp(request);
       data.fold((l) {
         if (l is ServerFailure) {
-          ToastUtils.showCustomToast(context, l.message, false);
+          CommonAlert.showAlert(context: context, message: l.message);
           buttonLoading = false;
           update([ControllerBuilders.otp]);
         }
       }, (r) async {
-        // String message = r.message ?? '';
-        // ToastUtils.showCustomToast(context, message, true);
         await firebaseLogin();
         buttonLoading = false;
         LocalStorage.writeString(

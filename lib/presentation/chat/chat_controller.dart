@@ -186,7 +186,7 @@ class ChatController extends GetxController {
               print(chatPushid);
             }
             if (chatPushid.isEmpty) {
-              createChatIfNotExist();
+              // createChatIfNotExist();
             } else {
               loadAllMessages();
             }
@@ -264,10 +264,15 @@ class ChatController extends GetxController {
       final data = await repositoryImpl.replyMessageChat(chatModel);
       data.fold((l) {
         if (l is ServerFailure) {
-          ToastUtils.showCustomToast(context, l.message, false);
-          if (l.type == ExceptionType.logout) {
-            logoutUser();
-          }
+          CommonAlert.showAlert(
+              context: context,
+              message: l.message,
+              forceAlert: l.type == ExceptionType.logout,
+              onTap: () {
+                if (l.type == ExceptionType.logout) {
+                  logoutUser();
+                }
+              });
           update([ControllerBuilders.chatController]);
         }
       }, (r) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:map_launcher/map_launcher.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class DirectionLauncher {
@@ -23,7 +24,10 @@ class DirectionLauncher {
       );
     } else {
       if (context.mounted) {
-        ToastUtils.showCustomToast(context, 'No Map app found', false);
+        CommonAlert.showAlert(
+          context: context,
+          message: 'Map app not installed',
+        );
       }
     }
   }

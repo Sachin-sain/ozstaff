@@ -21,8 +21,8 @@ class LocalStorage {
     return box.read(key) ?? false;
   }
 
-  static writeList(String key, List<dynamic> list) async {
-    await box.write(key, list);
+  static writeList(String key, List<dynamic> list) {
+    box.write(key, list);
   }
 
   static getList(

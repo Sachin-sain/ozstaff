@@ -18,11 +18,16 @@ class ReportController extends GetxController {
     var data = await _repositoryImpl.reportTypes();
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message ?? '', false);
         isLoading = false;
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.reportController]);
       }
     }, (r) {
@@ -30,7 +35,7 @@ class ReportController extends GetxController {
       String message = r.message ?? '';
       reportTypesList.clear();
       reportTypesList.addAll(r.data ?? []);
-      ToastUtils.showCustomToast(context, message, true);
+      CommonAlert.showAlert(context: context, message: message);
       update([ControllerBuilders.reportController]);
     });
     update([ControllerBuilders.reportController]);

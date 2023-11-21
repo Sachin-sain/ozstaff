@@ -5,6 +5,7 @@ import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/remote/models/request/forgot_password.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
+import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
 class ForgotPasswordController extends GetxController {
@@ -23,13 +24,11 @@ class ForgotPasswordController extends GetxController {
       var data = await repositoryImpl.forgotPassword(request);
       data.fold((l) {
         if (l is ServerFailure) {
-          ToastUtils.showCustomToast(context, l.message ?? '', false);
+          CommonAlert.showAlert(context: context, message: l.message);
           buttonLoading = false;
           update([ControllerBuilders.forgotPassword]);
         }
       }, (r) {
-        String message = r.message ?? '';
-        ToastUtils.showCustomToast(context, message, true);
         buttonLoading = false;
         Get.toNamed(AppRoutes.otp,
             arguments: {'email': emailController.text, 'type': 'email'});

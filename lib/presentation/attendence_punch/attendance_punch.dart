@@ -13,6 +13,7 @@ import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/utils/extensions.dart';
+import 'package:ozstaff/utils/utility.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
 import 'package:ozstaff/widgets/oz_appbar.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -78,7 +79,9 @@ class _AttendancePunchState extends State<AttendancePunch> {
                     horizontal: WidthDimensions.w_15,
                     vertical: HeightDimensions.h_15),
                 child: OzTextButton(
-                    title: "Clock In",
+                    title: faceController.actionType == ShiftActionType.clockIn
+                        ? "Clock In"
+                        : "Clock Out",
                     margin: EdgeInsets.zero,
                     buttonColor: AppColors.appColor,
                     fontSize: FontSize.sp_16,

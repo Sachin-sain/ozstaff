@@ -302,7 +302,7 @@ class _ShiftState extends State<Shift> {
                                                           child: Center(
                                                             child: OZTextWidget(
                                                                 title:
-                                                                    '${shift.workDuration ?? 0} hrs',
+                                                                    '${shift.shiftDuration ?? (shift.workDuration ?? 0)} hrs',
                                                                 style: AppTextStyle
                                                                     .normalTextStyle(
                                                                         FontSize

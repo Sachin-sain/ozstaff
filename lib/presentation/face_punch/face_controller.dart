@@ -15,6 +15,7 @@ import 'package:ozstaff/datasource/repository_Impl/attendence_repository_impl.da
 import 'package:ozstaff/datasource/repository_Impl/tickets_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/utils/utility.dart';
+import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -25,7 +26,7 @@ class FaceController extends GetxController {
   final TicketsRepositoryImpl ticketRepositoryImpl = TicketsRepositoryImpl();
   CameraController? cameraController;
   bool isLoading = false;
-  WeeklyShift? upcomingShift;
+  WeeklyShift? currentShift;
   XFile? capturedImage;
   ShiftActionType actionType = ShiftActionType.clockIn;
 
@@ -112,7 +113,10 @@ class FaceController extends GetxController {
     } on CameraException catch (e) {
       debugPrint("camera error $e");
       if (context.mounted) {
-        ToastUtils.showCustomToast(context, e.description ?? '', false);
+        CommonAlert.showAlert(
+          context: context,
+          message: e.description ?? '',
+        );
       }
 
       return Future.value(false);
@@ -120,7 +124,7 @@ class FaceController extends GetxController {
   }
 
   updateShift(WeeklyShift shift) {
-    upcomingShift = shift;
+    currentShift = shift;
   }
 
   updateShiftAction(ShiftActionType to) {
@@ -129,13 +133,19 @@ class FaceController extends GetxController {
 
   uploadImage(BuildContext context) async {
     if (capturedImage == null) {
-      ToastUtils.showCustomToast(context, 'Please capture your image', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Please capture your image',
+      );
       return;
     }
     File file = File(capturedImage!.path);
     final bytes = await file.length();
     if (bytes / (1024 * 1024) >= 5 && context.mounted) {
-      ToastUtils.showCustomToast(context, 'Max allowed size is 5 MB', false);
+      CommonAlert.showAlert(
+        context: context,
+        message: 'Max allowed size is 5 MB',
+      );
       return;
     }
     isLoading = true;
@@ -148,11 +158,15 @@ class FaceController extends GetxController {
 
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([
           ControllerBuilders.faceController,
           ControllerBuilders.attendenceController
@@ -161,7 +175,7 @@ class FaceController extends GetxController {
     }, (r) async {
       // Get.offAndToNamed(AppRoutes.dashBoard);
 
-      postAttendence(context, upcomingShift!, r.data?.fileName ?? '');
+      postAttendence(context, currentShift!, r.data?.fileName ?? '');
       update([
         ControllerBuilders.faceController,
         ControllerBuilders.attendenceController
@@ -171,6 +185,10 @@ class FaceController extends GetxController {
       ControllerBuilders.faceController,
       ControllerBuilders.attendenceController
     ]);
+  }
+
+  WeeklyShift getShift() {
+    return currentShift!;
   }
 
   postAttendence(BuildContext context, WeeklyShift shift, String photo) async {
@@ -183,26 +201,42 @@ class FaceController extends GetxController {
       jobseekarShiftId: '${shift.id ?? 0}',
       shiftStatus:
           actionType == ShiftActionType.clockIn ? 'checkin' : 'checkout',
-      latitude: shift.siteLatitude ?? '',
-      longitude: shift.siteLongitude ?? '',
+      latitude: LocalStorage.getLatitude(),
+      longitude: LocalStorage.getLatitude(),
       photo: photo,
     ));
     isLoading = false;
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([
           ControllerBuilders.faceController,
           ControllerBuilders.attendenceController
         ]);
       }
     }, (r) {
-      if (actionType == ShiftActionType.clockIn) {
-        Get.offAndToNamed(AppRoutes.dashBoard);
-      }
+      showDialog(
+          barrierDismissible: false,
+          context: context,
+          builder: (context2) {
+            return OzStaffDialog(
+                title: actionType == ShiftActionType.clockIn
+                    ? 'You have successfully Clocked-in'
+                    : 'You have successfully Clocked-out',
+                buttonTitle: 'Okay',
+                onTap: () async {
+                  Get.offAndToNamed(AppRoutes.dashBoard);
+                });
+          });
+
       update([
         ControllerBuilders.faceController,
         ControllerBuilders.attendenceController

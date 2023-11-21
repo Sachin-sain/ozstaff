@@ -17,13 +17,12 @@ class ProfileController extends GetxController {
   final AuthRepositoryImpl authRepositoryImpl = AuthRepositoryImpl();
   final ProfileRepositoryImpl profileRepositoryImpl = ProfileRepositoryImpl();
 
-
   onUrlLaunch(String data) async {
     final url = Uri.parse(data);
     if (await canLaunchUrl(url)) {
-    await  launchUrl(url,mode: LaunchMode.platformDefault);
+      await launchUrl(url, mode: LaunchMode.platformDefault);
     } else {
-    throw 'Could not launch $url';
+      throw 'Could not launch $url';
     }
   }
 
@@ -33,17 +32,21 @@ class ProfileController extends GetxController {
     var data = await authRepositoryImpl.logout();
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message ?? '', false);
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         buttonLoading = false;
         Navigator.pop(context);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+
         update([ControllerBuilders.loginController]);
       }
     }, (r) {
-      String message = r.message ?? '';
-      ToastUtils.showCustomToast(context, message, true);
       buttonLoading = false;
       logoutUser();
       update([ControllerBuilders.logoutController]);
@@ -57,10 +60,15 @@ class ProfileController extends GetxController {
     isLoading = false;
     data.fold((l) {
       if (l is ServerFailure) {
-        ToastUtils.showCustomToast(context, l.message, false);
-        if (l.type == ExceptionType.logout) {
-          logoutUser();
-        }
+        CommonAlert.showAlert(
+            context: context,
+            message: l.message,
+            forceAlert: l.type == ExceptionType.logout,
+            onTap: () {
+              if (l.type == ExceptionType.logout) {
+                logoutUser();
+              }
+            });
         update([ControllerBuilders.loginController]);
       }
     }, (r) {
