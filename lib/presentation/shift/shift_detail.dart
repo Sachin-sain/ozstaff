@@ -97,11 +97,6 @@ class _ShiftDetailState extends State<ShiftDetail> {
                                                 'rejected',
                                                 '${shift?.id ?? 0}',
                                                 reason);
-                                            if (context.mounted) {
-                                              homeController
-                                                  .fetchDashboard(context);
-                                            }
-                                            Get.off(AppRoutes.dashBoard);
                                           },
                                         );
                                       },

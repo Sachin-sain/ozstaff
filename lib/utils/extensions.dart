@@ -46,6 +46,26 @@ extension DateConversion on String {
   }
 }
 
+extension HoursOnMins on int {
+  getHoursFromMins() {
+    final hours = (this ~/ 60);
+    final mins = this % 60;
+    if (hours <= 0 && mins <= 0) {
+      return '0 hr';
+    }
+   else if (hours > 0 && mins == 0) {
+      return '$hours ${hours == 1 ? 'hr' : 'hrs'}';
+    }
+     else if (hours == 0 && mins > 0) {
+      return '$mins ${mins == 1 ? 'min' : 'mins'}';
+    }
+     else if (hours > 0 && mins > 0) {
+      return '$hours ${hours == 1 ? 'hr' : 'hrs'} $mins ${mins == 1 ? 'min' : 'mins'}';
+    }
+    return '';
+  }
+}
+
 extension DateFormating on DateTime {
   bool isSameDay(DateTime dateB) {
     return year == dateB.year && month == dateB.month && day == dateB.day;

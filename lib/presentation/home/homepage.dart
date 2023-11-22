@@ -323,7 +323,7 @@ class _HomePageState extends State<HomePage> {
                                             child: Center(
                                               child: OZTextWidget(
                                                   title:
-                                                      '${getController.ongoingShift?.workDuration ?? 0} hrs',
+                                                      '${(getController.ongoingShift?.workDuration ?? 0).getHoursFromMins()}',
                                                   style: AppTextStyle
                                                       .normalTextStyle(
                                                           FontSize.sp_13,
@@ -597,7 +597,7 @@ class _HomePageState extends State<HomePage> {
                                                   child: Center(
                                                     child: OZTextWidget(
                                                         title:
-                                                            '${getController.upcomingShift?.workDuration ?? 0} hrs',
+                                                            '${(getController.upcomingShift?.workDuration ?? 0).getHoursFromMins()}',
                                                         style: AppTextStyle
                                                             .normalTextStyle(
                                                                 FontSize.sp_13,
@@ -964,7 +964,7 @@ class _HomePageState extends State<HomePage> {
                                               child: Center(
                                                 child: OZTextWidget(
                                                     title:
-                                                        '${getController.nextShift?.workDuration ?? 0} hrs',
+                                                        '${(getController.nextShift?.workDuration ?? 0).getHoursFromMins()}',
                                                     style: AppTextStyle
                                                         .normalTextStyle(
                                                             FontSize.sp_13,

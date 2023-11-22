@@ -27,7 +27,7 @@ class TicketController extends GetxController {
   final companyController = TextEditingController();
   final descriptionController = TextEditingController();
   final keywordController = TextEditingController();
-  final listScrollController = ScrollController();
+  var listScrollController = ScrollController();
   List<AttachmentRequest> attachFiles = [];
   List<String> attachments = [];
   var page = '1';
@@ -41,6 +41,9 @@ class TicketController extends GetxController {
   final part = MultiPart();
   double sizeKbs = 0;
   final int maxSizeKbs = 5120;
+  initScrollController() {
+    listScrollController = ScrollController();
+  }
 
   putImage() async {
     isLoading = true;
@@ -337,7 +340,8 @@ class TicketController extends GetxController {
             message: message,
             forceAlert: true,
             onTap: () {
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> DashBoard(index: 3)));
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => DashBoard(index: 3)));
               clear();
             });
       } else {
@@ -345,7 +349,8 @@ class TicketController extends GetxController {
             context: context,
             message: message,
             onTap: () {
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> DashBoard(index: 3)));
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => DashBoard(index: 3)));
               clear();
             });
       }

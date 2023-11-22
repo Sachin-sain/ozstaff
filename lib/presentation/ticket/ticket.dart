@@ -20,13 +20,32 @@ import 'package:ozstaff/widgets/oz_text_button.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 
-class TicketScreen extends StatelessWidget {
+class TicketScreen extends StatefulWidget {
   const TicketScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final TicketController ticketController = Get.put(TicketController());
+  State<TicketScreen> createState() => _TicketScreenState();
+}
+
+class _TicketScreenState extends State<TicketScreen> {
+  final TicketController ticketController = Get.put(TicketController());
+
+  @override
+  void initState() {
+    ticketController.initScrollController();
     ticketController.getAllTickets(context);
+
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    ticketController.listScrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return GetBuilder(
         init: ticketController,
         id: ControllerBuilders.ticketController,

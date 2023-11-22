@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
@@ -8,6 +9,7 @@ import 'package:ozstaff/datasource/remote/models/response/dashboard_response.dar
 import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/dashboard_repository.impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/shift_repositor_impl.dart';
+import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:ozstaff/utils/extensions.dart';
@@ -83,7 +85,8 @@ class ShiftController extends GetxController {
   }
 
   String getWorkDuration(WeeklyShift shift, bool inDays) {
-    return inDays ? durationInDays(shift) : durationInHours(shift);
+    return (shift.workDuration ?? 0).getHoursFromMins();
+    // return inDays ? durationInDays(shift) : durationInHours(shift);
   }
 
   String getWorkTime(WeeklyShift shift) {
@@ -130,7 +133,8 @@ class ShiftController extends GetxController {
           message: r.message ?? '',
           forceAlert: true,
           onTap: () {
-            Get.back();
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => DashBoard(index: 0)));
           });
 
       update([
