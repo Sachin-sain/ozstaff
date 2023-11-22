@@ -346,7 +346,7 @@ class _JobsState extends State<Jobs> {
                                                                   null) {
                                                                 controller.applyJob(
                                                                     context,
-                                                                    '${job.jobId!}');
+                                                                    '${job.jobId!}',0);
                                                               }
                                                             },
                                                             child: OzContainer(
@@ -391,6 +391,7 @@ class _JobsState extends State<Jobs> {
                                                                 controller.skipJob(
                                                                     context,
                                                                     job.jobId!);
+                                                                controller.applyJob(context,job.jobId.toString(),2);
                                                               }
                                                             },
                                                             child: OzContainer(

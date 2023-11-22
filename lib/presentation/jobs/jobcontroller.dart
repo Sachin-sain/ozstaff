@@ -35,11 +35,11 @@ class JobController extends GetxController {
     update([ControllerBuilders.jobController]);
   }
 
-  applyJob(BuildContext context, String jobId) async {
+  applyJob(BuildContext context, String jobId, int status) async {
     loading = true;
     update([ControllerBuilders.jobController]);
 
-    var data = await jobRepositoryImpl.applyjob(JobApplyRequest(jobId: jobId));
+    var data = await jobRepositoryImpl.applyjob(JobApplyRequest(jobId: jobId,status: status));
     data.fold((l) {
       loading = false;
       if (l is ServerFailure) {

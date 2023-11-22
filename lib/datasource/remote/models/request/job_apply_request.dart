@@ -5,12 +5,15 @@ String jobApplyRequestToJson(JobApplyRequest data) =>
 
 class JobApplyRequest {
   final String jobId;
+  final int? status;
 
   JobApplyRequest({
     required this.jobId,
+     this.status
   });
 
   Map<String, dynamic> toJson() => {
         "job_id": jobId,
+        "status" : status
       };
 }
