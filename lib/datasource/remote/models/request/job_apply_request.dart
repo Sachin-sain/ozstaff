@@ -5,7 +5,7 @@ String jobApplyRequestToJson(JobApplyRequest data) =>
 
 class JobApplyRequest {
   final String jobId;
-  final int? status;
+  final String? status;
 
   JobApplyRequest({
     required this.jobId,

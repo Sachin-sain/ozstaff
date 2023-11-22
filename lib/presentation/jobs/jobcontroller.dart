@@ -41,7 +41,8 @@ class JobController extends GetxController {
     isDisable = true;
     update([ControllerBuilders.jobController]);
 
-    var data = await jobRepositoryImpl.applyjob(JobApplyRequest(jobId: jobId,status: status));
+    var data = await jobRepositoryImpl
+        .applyjob(JobApplyRequest(jobId: jobId, status: "$status"));
     data.fold((l) {
       loading = false;
       isDisable = false;

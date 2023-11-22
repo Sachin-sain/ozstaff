@@ -32,7 +32,7 @@ class JobDetailsController extends GetxController {
     loading = true;
     isDisable = true;
     var data = await jobRepositoryImpl
-        .applyjob(JobApplyRequest(jobId: jobId, status: status));
+        .applyjob(JobApplyRequest(jobId: jobId, status: '$status'));
     loading = false;
 
     data.fold((l) {
