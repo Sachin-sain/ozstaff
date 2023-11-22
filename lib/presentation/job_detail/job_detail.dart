@@ -284,10 +284,10 @@ class _JobDetailsState extends State<JobDetails> {
                                   margin: EdgeInsets.zero,
                                   buttonColor: AppColors.appColor,
                                   fontSize: FontSize.sp_14,
-                                  onTap: () {
+                                  onTap: controller.isDisable ? null : () {
                                     if (currentJob?.jobId != null) {
                                       controller.applyJob(
-                                          context, '${currentJob!.jobId}');
+                                          context, '${currentJob!.jobId}',0);
                                     }
                                   })),
                           HorizontalSpacing(width: WidthDimensions.w_10),
@@ -302,7 +302,11 @@ class _JobDetailsState extends State<JobDetails> {
                                   buttonColor:
                                       AppColors.appColor.withOpacity(0.1),
                                   fontSize: FontSize.sp_14,
-                                  onTap: () {
+                                  onTap: controller.isDisable ? null : () {
+                                    if (currentJob?.jobId != null) {
+                                      controller.applyJob(
+                                          context, '${currentJob!.jobId}',2);
+                                    }
                                     Get.back();
                                   })),
                         ],
