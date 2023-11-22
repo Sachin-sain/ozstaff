@@ -14,6 +14,7 @@ import 'package:ozstaff/widgets/snackbar.dart';
 
 class JobController extends GetxController {
   bool isAllJob = true;
+  bool isDisable = false;
   bool appliedJobs = false;
   final JobRepositoryImpl jobRepositoryImpl = JobRepositoryImpl();
   List<Job> jobsList = [];
@@ -37,11 +38,13 @@ class JobController extends GetxController {
 
   applyJob(BuildContext context, String jobId, int status) async {
     loading = true;
+    isDisable = true;
     update([ControllerBuilders.jobController]);
 
     var data = await jobRepositoryImpl.applyjob(JobApplyRequest(jobId: jobId,status: status));
     data.fold((l) {
       loading = false;
+      isDisable = false;
       if (l is ServerFailure) {
         CommonAlert.showAlert(
             context: context,
@@ -71,7 +74,7 @@ class JobController extends GetxController {
               },
             );
           });
-
+      isDisable = false;
       update([ControllerBuilders.jobController]);
     });
   }

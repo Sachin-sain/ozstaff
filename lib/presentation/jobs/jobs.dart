@@ -341,7 +341,7 @@ class _JobsState extends State<Jobs> {
                                                         Expanded(
                                                           child:
                                                               GestureDetector(
-                                                            onTap: () {
+                                                            onTap: controller.isDisable ? null :  () {
                                                               if (job.jobId !=
                                                                   null) {
                                                                 controller.applyJob(

@@ -21,11 +21,14 @@ class DashBoard extends StatefulWidget {
   State<DashBoard> createState() => _DashBoardState();
 }
 
-class _DashBoardState extends State<DashBoard> {
+class _DashBoardState extends State<DashBoard> with WidgetsBindingObserver{
   List<Widget> pages = [];
+  int selectedIndex = 0;
 
   @override
   void initState() {
+    selectedIndex = widget.index;
+    WidgetsBinding.instance.addObserver(this);
     pages = [
       const HomePage(),
       const Jobs(),
@@ -37,19 +40,25 @@ class _DashBoardState extends State<DashBoard> {
   }
 
   @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async => false,
       child: OZScaffold(
-          safeArea: widget.index == 0 ? AppColors.scaffold : AppColors.white,
+          safeArea: selectedIndex == 0 ? AppColors.scaffold : AppColors.white,
           bottom: false,
-          body: pages[widget.index],
+          body: pages[selectedIndex],
           bottomNavigationBar: OzBottomBar(
-            currentIndex: widget.index,
+            currentIndex: selectedIndex,
             backgroundColor: AppColors.blackButton,
             onTap: (i) {
               setState(() {
-                widget.index = i;
+                selectedIndex = i;
               });
             },
             items: [
