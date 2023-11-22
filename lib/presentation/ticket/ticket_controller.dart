@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ozstaff/constants/constants.dart';
@@ -16,6 +17,7 @@ import 'package:ozstaff/datasource/remote/models/response/tickets_response.dart'
 import 'package:ozstaff/datasource/remote/services/apis.dart';
 import 'package:ozstaff/datasource/remote/services/dio/rest_client.dart';
 import 'package:ozstaff/datasource/repository_Impl/tickets_repository_impl.dart';
+import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
 
@@ -335,7 +337,7 @@ class TicketController extends GetxController {
             message: message,
             forceAlert: true,
             onTap: () {
-              Get.back();
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> DashBoard(index: 3)));
               clear();
             });
       } else {
@@ -343,7 +345,7 @@ class TicketController extends GetxController {
             context: context,
             message: message,
             onTap: () {
-              Get.back();
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> DashBoard(index: 3)));
               clear();
             });
       }
