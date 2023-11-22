@@ -28,10 +28,11 @@ class JobDetailsController extends GetxController {
     return curretJob;
   }
 
-  applyJob(BuildContext context, String jobId,int status) async {
+  applyJob(BuildContext context, String jobId, int status) async {
     loading = true;
     isDisable = true;
-    var data = await jobRepositoryImpl.applyjob(JobApplyRequest(jobId: jobId,status: status));
+    var data = await jobRepositoryImpl
+        .applyjob(JobApplyRequest(jobId: jobId, status: status));
     loading = false;
 
     data.fold((l) {
@@ -62,13 +63,13 @@ class JobDetailsController extends GetxController {
                 Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => DashBoard(index: 2)));
+                        builder: (context) => DashBoard(index: 1)));
               },
               onTapCross: () {
                 Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => DashBoard(index: 2)));
+                        builder: (context) => DashBoard(index: 1)));
               },
             );
           });
