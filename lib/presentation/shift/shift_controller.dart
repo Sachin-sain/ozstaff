@@ -84,6 +84,18 @@ class ShiftController extends GetxController {
     return '$days $suffix';
   }
 
+  String getShiftDateFormatted(WeeklyShift shift) {
+    if ((shift.shiftInterval ?? '')
+        .toLowerCase()
+        .contains('Weekly'.toLowerCase())) {
+      final start = (shift.shiftStart?.toDateString(DateFormats.eDDMMM) ?? '');
+      final end = (shift.shiftEnd?.toDateString(DateFormats.eDDMMM) ?? '');
+      return '$start to $end';
+    }
+    return (shift.shiftStart?.toDateString(DateFormats.eDDMMM) ?? '');
+    //shiftInterval
+  }
+
   String getWorkDuration(WeeklyShift shift, bool inDays) {
     return (shift.workDuration ?? 0).getHoursFromMins();
     // return inDays ? durationInDays(shift) : durationInHours(shift);

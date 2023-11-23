@@ -55,7 +55,7 @@ class _ProfileState extends State<Profile> {
                           onTap2: () {
                             Navigator.pop(context);
                           },
-                          title: 'Are you sure you want to logout ?',
+                          title: 'Are you sure you want to logout?',
                           fontSize: FontSize.sp_20,
                           doubleEnable: true,
                           cancel: 'Cancel',

@@ -5,7 +5,6 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/core/errors/exceptions.dart';
 import 'package:ozstaff/core/errors/failures.dart';
@@ -13,7 +12,6 @@ import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/chat_reply_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/chat_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
-import 'package:ozstaff/widgets/snackbar.dart';
 
 class ChatController extends GetxController {
   ChatRepositoryImpl repositoryImpl = ChatRepositoryImpl();

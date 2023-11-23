@@ -13,34 +13,41 @@ class NoRecordContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        children: [
-          const Spacer(),
-          const Spacer(),
-          SizedBox(
-            width: HeightDimensions.h_165,
-            child: Image.asset(
-              iconName,
+    final size = MediaQuery.sizeOf(context);
+
+    return Container(
+      color: Colors.transparent,
+      height: size.height,
+      width: size.width,
+      child: Center(
+        child: Column(
+          children: [
+            const Spacer(),
+            const Spacer(),
+            SizedBox(
+              width: HeightDimensions.h_165,
+              child: Image.asset(
+                iconName,
+              ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(
-              left: WidthDimensions.w_30,
-              top: HeightDimensions.h_10,
-              right: WidthDimensions.w_30,
+            Padding(
+              padding: EdgeInsets.only(
+                left: WidthDimensions.w_30,
+                top: HeightDimensions.h_10,
+                right: WidthDimensions.w_30,
+              ),
+              child: Text(
+                message,
+                style: AppTextStyle.themeNormalLightTextStyle(
+                  fontSize: FontSize.sp_12,
+                ).copyWith(color: AppColors.blackLight),
+                textAlign: TextAlign.center,
+              ),
             ),
-            child: Text(
-              message,
-              style: AppTextStyle.themeNormalLightTextStyle(
-                fontSize: FontSize.sp_12,
-              ).copyWith(color: AppColors.blackLight),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          const Spacer(),
-          const Spacer(),
-        ],
+            const Spacer(),
+            const Spacer(),
+          ],
+        ),
       ),
     );
   }

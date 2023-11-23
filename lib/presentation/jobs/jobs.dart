@@ -111,15 +111,18 @@ class _JobsState extends State<Jobs> {
                     ),
                   ),
                   (jobs.isEmpty && !controller.loading)
-                      ? SizedBox(
-                          height: HeightDimensions.halfDeviceHeight,
-                          child: NoRecordContainer(
-                            message: controller.isAllJob
-                                ? Constants.emptyOpenJobsErrorMessage
-                                : Constants.emptyAppliedErrorMessage,
-                            iconName: controller.isAllJob
-                                ? Images.noJobs
-                                : Images.noAppliedJob,
+                      ? Padding(
+                          padding: EdgeInsets.only(top: HeightDimensions.h_80),
+                          child: SizedBox(
+                            height: HeightDimensions.halfDeviceHeight,
+                            child: NoRecordContainer(
+                              message: controller.isAllJob
+                                  ? Constants.emptyOpenJobsErrorMessage
+                                  : Constants.emptyAppliedErrorMessage,
+                              iconName: controller.isAllJob
+                                  ? Images.noJobs
+                                  : Images.noAppliedJob,
+                            ),
                           ),
                         )
                       : Expanded(

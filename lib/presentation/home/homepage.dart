@@ -10,6 +10,7 @@ import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
+import 'package:ozstaff/datasource/remote/models/response/availability_response.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
@@ -47,7 +48,8 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     homeController.getCurrentLocation();
     homeController.requestSimilarJobs(context);
-    homeController.fetchDashboard(context);
+    homeController.fetchDashboard(context,
+        isInitailDailogCanBeShown: true, faceController: faceController);
     super.initState();
   }
 
@@ -401,7 +403,7 @@ class _HomePageState extends State<HomePage> {
                                           builder: (context2) {
                                             return OzStaffDialogWithRichText(
                                               title:
-                                                  "You are going to check out for today's shift",
+                                                  "Fantastic! You've just clocked out for your today shift",
                                               richText: RichText(
                                                 text: TextSpan(
                                                   text: 'Today’s working hours',
@@ -427,71 +429,75 @@ class _HomePageState extends State<HomePage> {
                                               ),
                                               buttonTitle: 'Okay',
                                               onTap: () async {
-                                                getController.actionType =
-                                                    ShiftActionType.clockOut;
-                                                final cameraPermissionStatus =
-                                                    await Permission.camera
-                                                        .request();
-                                                final locaionEnabled =
-                                                    await Permission
-                                                        .locationWhenInUse
-                                                        .serviceStatus
-                                                        .isEnabled;
-                                                final locationPermissionStatus =
-                                                    await Permission.location
-                                                        .request();
-                                                if (cameraPermissionStatus ==
-                                                        PermissionStatus
-                                                            .denied ||
-                                                    cameraPermissionStatus ==
-                                                        PermissionStatus
-                                                            .permanentlyDenied) {
-                                                  if (context.mounted) {
-                                                    showDialog(
-                                                        context: context,
-                                                        builder: (context) {
-                                                          return OzStaffDialog(
-                                                            title:
-                                                                "Enable camera access to Clock-out",
-                                                            buttonTitle: 'Okay',
-                                                            onTap: () {},
-                                                          );
-                                                        });
-                                                  }
-                                                } else if (locationPermissionStatus ==
-                                                        PermissionStatus
-                                                            .denied ||
-                                                    cameraPermissionStatus ==
-                                                        PermissionStatus
-                                                            .permanentlyDenied ||
-                                                    !locaionEnabled) {
-                                                  if (context.mounted) {
-                                                    showDialog(
-                                                        context: context,
-                                                        builder: (context) {
-                                                          return OzStaffDialog(
-                                                            title:
-                                                                "Enable Location access to Clock-out",
-                                                            buttonTitle: 'Okay',
-                                                            onTap: () {},
-                                                          );
-                                                        });
-                                                  }
-                                                } else {
-                                                  // if (permissionStatus) {
-                                                  await faceController
-                                                      .cameraSetup(context);
-                                                  Timer(
-                                                      const Duration(
-                                                          seconds: 1), () {
-                                                    Get.toNamed(
-                                                      AppRoutes.facePunch,
-                                                    )?.then((value) =>
-                                                        homeController
-                                                            .fetchDashboard(
-                                                                context));
-                                                  });
-                                                }
+                                                getController
+                                                    .ongoingClockOutHandling(
+                                                        faceController,
+                                                        context);
+                                                // getController.actionType =
+                                                //     ShiftActionType.clockOut;
+                                                // final cameraPermissionStatus =
+                                                //     await Permission.camera
+                                                //         .request();
+                                                // final locaionEnabled =
+                                                //     await Permission
+                                                //         .locationWhenInUse
+                                                //         .serviceStatus
+                                                //         .isEnabled;
+                                                // final locationPermissionStatus =
+                                                //     await Permission.location
+                                                //         .request();
+                                                // if (cameraPermissionStatus ==
+                                                //         PermissionStatus
+                                                //             .denied ||
+                                                //     cameraPermissionStatus ==
+                                                //         PermissionStatus
+                                                //             .permanentlyDenied) {
+                                                //   if (context.mounted) {
+                                                //     showDialog(
+                                                //         context: context,
+                                                //         builder: (context) {
+                                                //           return OzStaffDialog(
+                                                //             title:
+                                                //                 "Enable camera access to Clock-out",
+                                                //             buttonTitle: 'Okay',
+                                                //             onTap: () {},
+                                                //           );
+                                                //         });
+                                                //   }
+                                                // } else if (locationPermissionStatus ==
+                                                //         PermissionStatus
+                                                //             .denied ||
+                                                //     cameraPermissionStatus ==
+                                                //         PermissionStatus
+                                                //             .permanentlyDenied ||
+                                                //     !locaionEnabled) {
+                                                //   if (context.mounted) {
+                                                //     showDialog(
+                                                //         context: context,
+                                                //         builder: (context) {
+                                                //           return OzStaffDialog(
+                                                //             title:
+                                                //                 "Enable Location access to Clock-out",
+                                                //             buttonTitle: 'Okay',
+                                                //             onTap: () {},
+                                                //           );
+                                                //         });
+                                                //   }
+                                                // } else {
+                                                //   // if (permissionStatus) {
+                                                //   await faceController
+                                                //       .cameraSetup(context);
+                                                //   Timer(
+                                                //       const Duration(
+                                                //           seconds: 1), () {
+                                                //     Get.toNamed(
+                                                //       AppRoutes.facePunch,
+                                                //     )?.then((value) =>
+                                                //         homeController
+                                                //             .fetchDashboard(
+                                                //                 context));
+                                                //   });
+                                                // }
                                               },
                                             );
                                           });
@@ -662,84 +668,87 @@ class _HomePageState extends State<HomePage> {
                                             height: HeightDimensions.h_15),
                                         GestureDetector(
                                           onTap: () async {
-                                            if (getController
-                                                .isUpcomingDateToday()) {
-                                              getController.actionType =
-                                                  ShiftActionType.clockIn;
-                                              final cameraPermissionStatus =
-                                                  await Permission.camera
-                                                      .request();
-                                              final locaionEnabled =
-                                                  await Permission
-                                                      .locationWhenInUse
-                                                      .serviceStatus
-                                                      .isEnabled;
-                                              final locationPermissionStatus =
-                                                  await Permission.location
-                                                      .request();
-                                              if (cameraPermissionStatus ==
-                                                      PermissionStatus.denied ||
-                                                  cameraPermissionStatus ==
-                                                      PermissionStatus
-                                                          .permanentlyDenied) {
-                                                if (context.mounted) {
-                                                  showDialog(
-                                                      context: context,
-                                                      builder: (context) {
-                                                        return OzStaffDialog(
-                                                          title:
-                                                              "Enable camera access to Clock-In",
-                                                          buttonTitle: 'Okay',
-                                                          onTap: () {},
-                                                        );
-                                                      });
-                                                }
-                                              } else if (locationPermissionStatus ==
-                                                      PermissionStatus.denied ||
-                                                  cameraPermissionStatus ==
-                                                      PermissionStatus
-                                                          .permanentlyDenied ||
-                                                  !locaionEnabled) {
-                                                if (context.mounted) {
-                                                  showDialog(
-                                                      context: context,
-                                                      builder: (context) {
-                                                        return OzStaffDialog(
-                                                          title:
-                                                              "Enable Location access to Clock-In",
-                                                          buttonTitle: 'Okay',
-                                                          onTap: () {},
-                                                        );
-                                                      });
-                                                }
-                                              } else {
-                                                // if (permissionStatus) {
-                                                await faceController
-                                                    .cameraSetup(context);
-                                                Timer(
-                                                    const Duration(seconds: 1),
-                                                    () {
-                                                  Get.toNamed(
-                                                    AppRoutes.facePunch,
-                                                  )?.then((value) {
-                                                    homeController
-                                                        .fetchDashboard(
-                                                            context);
-                                                  });
-                                                });
-                                              }
-                                            } else {
-                                              showDialog(
-                                                  context: context,
-                                                  builder: (context) {
-                                                    return OzStaffDialog(
-                                                      title:
-                                                          "You can only clock-in on shift start date",
-                                                      buttonTitle: 'Okay',
-                                                      onTap: () {},
-                                                    );
-                                                  });
-                                            }
+                                            getController
+                                                .upcomingClockInHandling(
+                                                    faceController, context);
+                                            // if (getController
+                                            //     .isUpcomingDateToday()) {
+                                            //   getController.actionType =
+                                            //       ShiftActionType.clockIn;
+                                            //   final cameraPermissionStatus =
+                                            //       await Permission.camera
+                                            //           .request();
+                                            //   final locaionEnabled =
+                                            //       await Permission
+                                            //           .locationWhenInUse
+                                            //           .serviceStatus
+                                            //           .isEnabled;
+                                            //   final locationPermissionStatus =
+                                            //       await Permission.location
+                                            //           .request();
+                                            //   if (cameraPermissionStatus ==
+                                            //           PermissionStatus.denied ||
+                                            //       cameraPermissionStatus ==
+                                            //           PermissionStatus
+                                            //               .permanentlyDenied) {
+                                            //     if (context.mounted) {
+                                            //       showDialog(
+                                            //           context: context,
+                                            //           builder: (context) {
+                                            //             return OzStaffDialog(
+                                            //               title:
+                                            //                   "Enable camera access to Clock-In",
+                                            //               buttonTitle: 'Okay',
+                                            //               onTap: () {},
+                                            //             );
+                                            //           });
+                                            //     }
+                                            //   } else if (locationPermissionStatus ==
+                                            //           PermissionStatus.denied ||
+                                            //       cameraPermissionStatus ==
+                                            //           PermissionStatus
+                                            //               .permanentlyDenied ||
+                                            //       !locaionEnabled) {
+                                            //     if (context.mounted) {
+                                            //       showDialog(
+                                            //           context: context,
+                                            //           builder: (context) {
+                                            //             return OzStaffDialog(
+                                            //               title:
+                                            //                   "Enable Location access to Clock-In",
+                                            //               buttonTitle: 'Okay',
+                                            //               onTap: () {},
+                                            //             );
+                                            //           });
+                                            //     }
+                                            //   } else {
+                                            //     // if (permissionStatus) {
+                                            //     await faceController
+                                            //         .cameraSetup(context);
+                                            //     Timer(
+                                            //         const Duration(seconds: 1),
+                                            //         () {
+                                            //       Get.toNamed(
+                                            //         AppRoutes.facePunch,
+                                            //       )?.then((value) {
+                                            //         homeController
+                                            //             .fetchDashboard(
+                                            //                 context);
+                                            //       });
+                                            //     });
+                                            //   }
+                                            // } else {
+                                            //   showDialog(
+                                            //       context: context,
+                                            //       builder: (context) {
+                                            //         return OzStaffDialog(
+                                            //           title:
+                                            //               "You can only clock-in on shift start date",
+                                            //           buttonTitle: 'Okay',
+                                            //           onTap: () {},
+                                            //         );
+                                            //       });
+                                            // }
 
                                             // }
 
@@ -836,52 +845,7 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                   GestureDetector(
                                     onTap: () {
-                                      showDialog(
-                                          context: context,
-                                          builder: (context) {
-                                            return OzStaffImageDialog(
-                                              title: 'Check-Start Alert',
-                                              subtitle:
-                                                  'Are you going for your shift? ',
-                                              doubleEnable: true,
-                                              onPositiveTap: () {
-                                                homeController
-                                                    .updateUpcomingShiftCheckStart(
-                                                        context,
-                                                        'accepted',
-                                                        '');
-                                              },
-                                              onNegativeTap: () {
-                                                showDialog(
-                                                  barrierDismissible: false,
-                                                  context: context,
-                                                  builder:
-                                                      (BuildContext context2) {
-                                                    return OzStaffCheckDialog(
-                                                      value: true,
-                                                      reason:
-                                                          LocalStorage.getList(
-                                                              GetXStorageConstants
-                                                                  .reasonList),
-                                                      onClose: () {},
-                                                      onSubmit: (reason) async {
-                                                        await homeController
-                                                            .updateUpcomingShiftCheckStart(
-                                                                context,
-                                                                'rejected',
-                                                                reason);
-                                                        if (context.mounted) {
-                                                          homeController
-                                                              .fetchDashboard(
-                                                                  context);
-                                                        }
-                                                      },
-                                                    );
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          });
+                     
                                     },
                                     child: OzContainer(
                                         padding: EdgeInsets.zero,

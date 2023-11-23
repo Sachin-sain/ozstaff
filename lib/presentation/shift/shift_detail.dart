@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ozstaff/approutes.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/constants.dart';
@@ -48,64 +47,69 @@ class _ShiftDetailState extends State<ShiftDetail> {
         init: shiftController,
         builder: (controller) {
           return OZScaffold(
-              bottomNavigationBar: (shift?.isShiftAccepted ?? '')
-                      .contains('pending')
-                  ? Padding(
-                      padding: EdgeInsets.only(
-                          left: WidthDimensions.w_15,
-                          right: WidthDimensions.w_15,
-                          bottom: HeightDimensions.h_15),
-                      child: Row(
-                        children: [
-                          Expanded(
-                              child: OzTextButton(
-                                  height: HeightDimensions.h_45,
-                                  padding: EdgeInsets.zero,
-                                  title: "Yes",
-                                  margin: EdgeInsets.zero,
-                                  buttonColor: AppColors.appColor,
-                                  fontSize: FontSize.sp_14,
-                                  onTap: () {
-                                    controller.updateShift(context, 'accepted',
-                                        '${shift?.id ?? 0}', '');
-                                  })),
-                          HorizontalSpacing(width: WidthDimensions.w_10),
-                          Expanded(
-                              child: OzTextButton(
-                                  height: HeightDimensions.h_45,
-                                  borderColor:
-                                      AppColors.appColor.withOpacity(0.3),
-                                  textColor: AppColors.appColor,
-                                  title: "Pass",
-                                  margin: EdgeInsets.zero,
-                                  buttonColor:
-                                      AppColors.appColor.withOpacity(0.1),
-                                  fontSize: FontSize.sp_14,
-                                  onTap: () {
-                                    showDialog(
-                                      barrierDismissible: false,
-                                      context: context,
-                                      builder: (BuildContext context2) {
-                                        return OzStaffCheckDialog(
-                                          value: true,
-                                          reason: LocalStorage.getList(
-                                              GetXStorageConstants.reasonList),
-                                          onClose: () {},
-                                          onSubmit: (reason) async {
-                                            await controller.updateShift(
-                                                context,
-                                                'rejected',
-                                                '${shift?.id ?? 0}',
-                                                reason);
+              bottomNavigationBar:
+                  (shift?.isShiftAccepted ?? '').contains('pending')
+                      ? Padding(
+                          padding: EdgeInsets.only(
+                              left: WidthDimensions.w_15,
+                              right: WidthDimensions.w_15,
+                              bottom: HeightDimensions.h_15),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: OzTextButton(
+                                      height: HeightDimensions.h_45,
+                                      padding: EdgeInsets.zero,
+                                      title: "Yes",
+                                      margin: EdgeInsets.zero,
+                                      buttonColor: AppColors.appColor,
+                                      fontSize: FontSize.sp_14,
+                                      onTap: () {
+                                        controller.updateShift(
+                                            context,
+                                            'accepted',
+                                            '${shift?.id ?? 0}',
+                                            '');
+                                      })),
+                              HorizontalSpacing(width: WidthDimensions.w_10),
+                              Expanded(
+                                  child: OzTextButton(
+                                      height: HeightDimensions.h_45,
+                                      borderColor:
+                                          AppColors.appColor.withOpacity(0.3),
+                                      textColor: AppColors.appColor,
+                                      title: "Pass",
+                                      margin: EdgeInsets.zero,
+                                      buttonColor:
+                                          AppColors.appColor.withOpacity(0.1),
+                                      fontSize: FontSize.sp_14,
+                                      onTap: () {
+                                        showDialog(
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (BuildContext context2) {
+                                            return OzStaffCheckDialog(
+                                              value: true,
+                                              reason: LocalStorage
+                                                  .getAvailabilityReasons(),
+                                              // LocalStorage.getList(
+                                              //   GetXStorageConstants.reasonList),
+                                              onClose: () {},
+                                              onSubmit: (reason) async {
+                                                await controller.updateShift(
+                                                    context,
+                                                    'rejected',
+                                                    '${shift?.id ?? 0}',
+                                                    reason);
+                                              },
+                                            );
                                           },
                                         );
-                                      },
-                                    );
-                                  })),
-                        ],
-                      ),
-                    )
-                  : null,
+                                      })),
+                            ],
+                          ),
+                        )
+                      : null,
               safeArea: AppColors.white,
               appBar: PreferredSize(
                   preferredSize: Size.fromHeight(HeightDimensions.h_50),
@@ -224,9 +228,10 @@ class _ShiftDetailState extends State<ShiftDetail> {
                                       height: HeightDimensions.h_10),
                                   buildRow(
                                     'Date :',
-                                    (shift?.shiftStart?.toDateString(
-                                            DateFormats.eDDMMM) ??
-                                        ''),
+                                    shift != null
+                                        ? shiftController
+                                            .getShiftDateFormatted(shift!)
+                                        : '',
                                   ),
                                   VerticalSpacing(
                                       height: HeightDimensions.h_10),

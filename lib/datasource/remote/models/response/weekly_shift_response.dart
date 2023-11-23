@@ -107,7 +107,9 @@ class WeeklyShift {
   String? batch;
   int? workDuration;
   int? shiftDuration;
+  String? shiftInterval;
 
+//shift_interval":"daily
   WeeklyShift(
       {this.id,
       this.publishedBy,
@@ -168,6 +170,7 @@ class WeeklyShift {
       this.batch,
       this.siteCity,
       this.workDuration,
+      this.shiftInterval,
       this.shiftDuration});
 
   WeeklyShift.fromJson(Map<String, dynamic> json) {
@@ -250,5 +253,6 @@ class WeeklyShift {
     workDuration = json['work_duration'];
     shiftDuration = json['shift_duration'];
     siteCity = json['site_city'];
+    shiftInterval = json['shift_interval'];
   }
 }

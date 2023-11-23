@@ -1,5 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
+import 'dart:async';
+
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,11 +16,13 @@ import 'package:ozstaff/datasource/remote/models/response/weekly_shift_response.
 import 'package:ozstaff/datasource/repository_Impl/attendence_repository_impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/dashboard_repository.impl.dart';
 import 'package:ozstaff/datasource/repository_Impl/job_repository_impl.dart';
+import 'package:ozstaff/presentation/face_punch/face_controller.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/utils/utility.dart';
-import 'package:ozstaff/widgets/snackbar.dart';
+import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/datasource/remote/models/request/availability_request.dart';
 import 'package:ozstaff/datasource/repository_Impl/home_repository_impl.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class HomeController extends GetxController {
   final HomeRepositoryImpl homeRepositoryImpl = HomeRepositoryImpl();
@@ -132,7 +134,64 @@ class HomeController extends GetxController {
     ]);
   }
 
-  checkIfUpcomingShiftNotStarted(BuildContext context) {
+  checkIfCheckStartApplicable(BuildContext context) {
+    if (isCheckStartApplicable(upcomingShift)) {
+      showDialog(
+          context: context,
+          builder: (context) {
+            return OzStaffImageDialog(
+              title: 'Check-Start Alert',
+              subtitle: 'Are you going for your shift? ',
+              doubleEnable: true,
+              onPositiveTap: () {
+                updateUpcomingShiftCheckStart(context, 'accepted', '');
+              },
+              onNegativeTap: () {
+                showDialog(
+                  barrierDismissible: false,
+                  context: context,
+                  builder: (BuildContext context2) {
+                    return OzStaffCheckDialog(
+                      value: true,
+                      reason:
+                          LocalStorage.getList(GetXStorageConstants.reasonList),
+                      onClose: () {},
+                      onSubmit: (reason) async {
+                        await updateUpcomingShiftCheckStart(
+                            context, 'rejected', reason);
+                        if (context.mounted) {
+                          fetchDashboard(context);
+                        }
+                      },
+                    );
+                  },
+                );
+              },
+            );
+          });
+      return true;
+    }
+    return false;
+  }
+
+  checkIfRequestShiftNotAccepted(BuildContext context) {
+    if (shifts.isNotEmpty) {
+      CommonAlert.showAlertWithSingleCTAHandler(
+          context: context,
+          message:
+              'You have been assigned to new roster, please click on view to check and accept',
+          buttonText: 'View',
+          onTap: () {
+            Get.toNamed(AppRoutes.shiftDetail,
+                arguments: {'shift': shifts.first, 'inDays': true});
+          });
+      return true;
+    }
+    return false;
+  }
+
+  checkIfUpcomingShiftNotStarted(
+      BuildContext context, FaceController faceController) {
     if (upcomingShift != null && upcomingShift?.shiftStart != null) {
       final now = DateTime.now();
       final startDate = upcomingShift!.shiftStart!;
@@ -140,17 +199,19 @@ class HomeController extends GetxController {
         CommonAlert.showAlertWithSingleCTAHandler(
             context: context,
             message:
-                'Your Today\'s Shift is started please click button to clock In',
-            buttonText: 'Okay',
-            onTap: () {});
-        print("DT1 is after DT2");
+                'Your shift is about to begin, and it seems you\'ve arrived at your workplace. Please log in',
+            buttonText: 'Clock In',
+            onTap: () {
+              upcomingClockInHandling(faceController, context);
+            });
+        return true;
       }
     }
+    return false;
   }
 
-  clockOut() {}
-
-  checkIfOngoingShiftNotClockedOut(BuildContext context) {
+  checkIfOngoingShiftNotClockedOut(
+      BuildContext context, FaceController faceController) {
     if (ongoingShift != null && ongoingShift?.shiftEnd != null) {
       final now = DateTime.now();
       final endDate = ongoingShift!.shiftEnd!;
@@ -158,15 +219,21 @@ class HomeController extends GetxController {
         CommonAlert.showAlertWithSingleCTAHandler(
             context: context,
             message:
-                'Your Today\'s Shift has been ended please click button to clock out',
-            buttonText: 'Okay',
-            onTap: () {});
+                'Your current work shift has been ended. Please log out (Ignore If you are working overtime)',
+            buttonText: 'Clock out',
+            onTap: () {
+              upcomingClockInHandling(faceController, context);
+            });
         print("DT1 is after DT2");
+        return true;
       }
     }
+    return false;
   }
 
-  fetchDashboard(BuildContext context) async {
+  fetchDashboard(BuildContext context,
+      {bool isInitailDailogCanBeShown = false,
+      FaceController? faceController}) async {
     isLoading = true;
     var data = await dashboardRepositoryImpl.getDashoard();
     isLoading = false;
@@ -191,11 +258,30 @@ class HomeController extends GetxController {
       ongoingShift = r.data?.ongoingShift;
       hoursWorked = r.data?.hoursWorked;
       hoursTotal = r.data?.totalHours;
-      checkIfUpcomingShiftNotStarted(context);
-      checkIfOngoingShiftNotClockedOut(context);
+      if (context.mounted &&
+          isInitailDailogCanBeShown &&
+          faceController != null) {
+        showDailogApplicableOnLaunch(context, faceController);
+      }
       update([ControllerBuilders.homeController]);
     });
     // update([ControllerBuilders.homeController]);
+  }
+
+  showDailogApplicableOnLaunch(
+      BuildContext context, FaceController faceController) {
+    final checkStartShown = checkIfCheckStartApplicable(context);
+    if (!checkStartShown) {
+      final isShiftNotStartedShown =
+          checkIfUpcomingShiftNotStarted(context, faceController);
+      if (!isShiftNotStartedShown) {
+        final checkOutAlertShown =
+            checkIfOngoingShiftNotClockedOut(context, faceController);
+        if (!checkOutAlertShown) {
+          checkIfRequestShiftNotAccepted(context);
+        }
+      }
+    }
   }
 
   getHourOngoingWorkedDuration() {
@@ -221,8 +307,8 @@ class HomeController extends GetxController {
         (upcomingShift != null &&
             (upcomingShift!.status?.toLowerCase().contains('pending') ??
                 false))) {
-      final days = shift.shiftStart?.calculateDifferenceInMins() ?? 0;
-      return days <= 60;
+      final mins = shift.shiftStart?.calculateDifferenceInMins() ?? 0;
+      return mins <= 60 && mins > 0;
     }
     return false;
   }
@@ -238,7 +324,111 @@ class HomeController extends GetxController {
     if (minutes < 0 || duration == 0) {
       return 0.0;
     } else {
-      return minutes.toDouble() / (duration * 60);
+      return minutes.toDouble() / duration;
+    }
+  }
+
+  upcomingClockInHandling(
+      FaceController faceController, BuildContext context) async {
+    if (isUpcomingDateToday()) {
+      actionType = ShiftActionType.clockIn;
+      final cameraPermissionStatus = await Permission.camera.request();
+      final locaionEnabled =
+          await Permission.locationWhenInUse.serviceStatus.isEnabled;
+      final locationPermissionStatus = await Permission.location.request();
+      if (cameraPermissionStatus == PermissionStatus.denied ||
+          cameraPermissionStatus == PermissionStatus.permanentlyDenied) {
+        if (context.mounted) {
+          showDialog(
+              context: context,
+              builder: (context) {
+                return OzStaffDialog(
+                  title: "Enable camera access to Clock-In",
+                  buttonTitle: 'Okay',
+                  onTap: () {},
+                );
+              });
+        }
+      } else if (locationPermissionStatus == PermissionStatus.denied ||
+          cameraPermissionStatus == PermissionStatus.permanentlyDenied ||
+          !locaionEnabled) {
+        if (context.mounted) {
+          showDialog(
+              context: context,
+              builder: (context) {
+                return OzStaffDialog(
+                  title: "Enable Location access to Clock-In",
+                  buttonTitle: 'Okay',
+                  onTap: () {},
+                );
+              });
+        }
+      } else {
+        // if (permissionStatus) {
+        await faceController.cameraSetup(context);
+        Timer(const Duration(seconds: 1), () {
+          Get.toNamed(
+            AppRoutes.facePunch,
+          )?.then((value) {
+            fetchDashboard(context);
+          });
+        });
+      }
+    } else {
+      showDialog(
+          context: context,
+          builder: (context) {
+            return OzStaffDialog(
+              title: "You can only clock-in on shift start date",
+              buttonTitle: 'Okay',
+              onTap: () {},
+            );
+          });
+    }
+  }
+
+  ongoingClockOutHandling(
+      FaceController faceController, BuildContext context) async {
+    actionType = ShiftActionType.clockOut;
+    final cameraPermissionStatus = await Permission.camera.request();
+    final locaionEnabled =
+        await Permission.locationWhenInUse.serviceStatus.isEnabled;
+    final locationPermissionStatus = await Permission.location.request();
+    if (cameraPermissionStatus == PermissionStatus.denied ||
+        cameraPermissionStatus == PermissionStatus.permanentlyDenied) {
+      if (context.mounted) {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return OzStaffDialog(
+                title: "Enable camera access to Clock-out",
+                buttonTitle: 'Okay',
+                onTap: () {},
+              );
+            });
+      }
+    } else if (locationPermissionStatus == PermissionStatus.denied ||
+        cameraPermissionStatus == PermissionStatus.permanentlyDenied ||
+        !locaionEnabled) {
+      if (context.mounted) {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return OzStaffDialog(
+                title: "Enable Location access to Clock-out",
+                buttonTitle: 'Okay',
+                onTap: () {},
+              );
+            });
+      }
+    } else {
+      // if (permissionStatus) {
+      await faceController.cameraSetup(context);
+      Timer(const Duration(seconds: 1), () {
+        Get.toNamed(
+          AppRoutes.facePunch,
+        )?.then((value) => fetchDashboard(context));
+      });
     }
   }
 

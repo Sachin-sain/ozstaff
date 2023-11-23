@@ -51,8 +51,9 @@ class OtpController extends GetxController {
             r.data?.employeeType.toString() ?? '');
         LocalStorage.writeString(
             GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
-        LocalStorage.writeList(
-            GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
+        LocalStorage.saveAvailabilityReasons(r.data?.availabilityReason ?? []);
+        // LocalStorage.writeList(
+        //     GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
         Get.toNamed(AppRoutes.dashBoard);
         update([ControllerBuilders.otp]);
       });

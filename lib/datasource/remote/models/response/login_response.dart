@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:ozstaff/datasource/remote/models/response/availability_response.dart';
 import 'package:ozstaff/datasource/remote/models/response/otp_response.dart';
 
 LoginResponse loginResponseFromJson(String str) =>

@@ -6,6 +6,7 @@ import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
+import 'package:ozstaff/datasource/remote/models/response/availability_response.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/oz_container.dart';
@@ -131,7 +132,8 @@ class OzStaffDialog extends StatelessWidget {
                               onTap!();
                             }
                           },
-                          title: buttonTitle ?? 'view',
+                          
+                          title: buttonTitle ?? 'view', 
                           margin: EdgeInsets.zero,
                           buttonColor: AppColors.appColor,
                           height: HeightDimensions.h_45),

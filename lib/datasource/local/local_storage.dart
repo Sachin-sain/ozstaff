@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:get_storage/get_storage.dart';
 import 'package:ozstaff/constants/constants.dart';
 import 'package:ozstaff/datasource/remote/models/response/availability_response.dart';
@@ -23,6 +25,20 @@ class LocalStorage {
 
   static writeList(String key, List<dynamic> list) {
     box.write(key, list);
+  }
+
+  static saveAvailabilityReasons(List<AvailabilityReason> reasons) async {
+    var availabilityReasons = reasons.map((reason) => reason.toJson()).toList();
+    String jsonString = jsonEncode(availabilityReasons);
+    await box.write(GetXStorageConstants.reasonList, jsonString);
+  }
+
+  static getAvailabilityReasons() {
+    var result = box.read(GetXStorageConstants.reasonList);
+    dynamic jsonData = jsonDecode(result);
+    return jsonData
+        .map((payment) => AvailabilityReason.fromJson(payment))
+        .toList();
   }
 
   static getList(

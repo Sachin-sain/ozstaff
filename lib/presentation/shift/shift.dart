@@ -192,11 +192,15 @@ class _ShiftState extends State<Shift> {
                     ),
                     (controller.getApplicableShifts().isEmpty &&
                             !controller.isLoading)
-                        ? const SizedBox(
-                            height: HeightDimensions.halfDeviceHeight,
-                            child: NoRecordContainer(
-                              message: Constants.emptyCurrentWeekErrorMessage,
-                              iconName: Images.noCurrentWeekJob,
+                        ? Padding(
+                            padding:
+                                EdgeInsets.only(top: HeightDimensions.h_80),
+                            child: const SizedBox(
+                              height: HeightDimensions.halfDeviceHeight,
+                              child: NoRecordContainer(
+                                message: Constants.emptyCurrentWeekErrorMessage,
+                                iconName: Images.noCurrentWeekJob,
+                              ),
                             ),
                           )
                         : Expanded(

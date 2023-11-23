@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/images.dart';
 
@@ -9,14 +10,19 @@ class OZActivityIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-        height: HeightDimensions.h_150,
-        width: HeightDimensions.h_150,
-        child: const Image(image: AssetImage(Images.loaderOne)));
+    final size = MediaQuery.sizeOf(context);
 
-    // CupertinoActivityIndicator(
-    //   color: color ?? AppColors.black,
-    //   radius: raidus ?? 20.0,
-    // );
+    return AbsorbPointer(
+      child: SizedBox(
+        height: size.height,
+        width: size.width,
+        child: Center(
+          child: SizedBox(
+              height: HeightDimensions.h_150,
+              width: HeightDimensions.h_150,
+              child: const Image(image: AssetImage(Images.loaderOne))),
+        ),
+      ),
+    );
   }
 }

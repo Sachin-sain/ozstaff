@@ -7,6 +7,7 @@ import 'package:ozstaff/core/errors/failures.dart';
 import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/request/login_request.dart';
 import 'package:ozstaff/datasource/remote/models/request/phone_login_request.dart';
+import 'package:ozstaff/datasource/remote/models/response/otp_response.dart';
 import 'package:ozstaff/datasource/repository_Impl/auth_repository_impl.dart';
 import 'package:ozstaff/utils/extensions.dart';
 import 'package:ozstaff/widgets/snackbar.dart';
@@ -92,6 +93,7 @@ class LoginController extends GetxController {
             r.data?.employeeType.toString() ?? '');
         LocalStorage.writeString(
             GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
+        ;
         LocalStorage.writeList(
             GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
         await firebaseLogin();

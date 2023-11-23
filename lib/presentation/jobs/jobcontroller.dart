@@ -66,7 +66,7 @@ class JobController extends GetxController {
             builder: (BuildContext context) {
               return OzStaffDialog(
                 title:
-                    "Thanks for applying the Job, We will sent you shift roster",
+                    "Thanks for applying the Job, Our recruitment will revert back to you shortly.",
                 buttonTitle: 'Okay',
                 onTap: () {
                   jobs(context);
