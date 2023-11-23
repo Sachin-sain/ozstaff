@@ -370,7 +370,9 @@ class HomeController extends GetxController {
           Get.toNamed(
             AppRoutes.facePunch,
           )?.then((value) {
-            fetchDashboard(context);
+            fetchDashboard(context,
+                isInitailDailogCanBeShown: true,
+                faceController: faceController);
           });
         });
       }
@@ -427,7 +429,8 @@ class HomeController extends GetxController {
       Timer(const Duration(seconds: 1), () {
         Get.toNamed(
           AppRoutes.facePunch,
-        )?.then((value) => fetchDashboard(context));
+        )?.then((value) => fetchDashboard(context,
+            isInitailDailogCanBeShown: true, faceController: faceController));
       });
     }
   }
