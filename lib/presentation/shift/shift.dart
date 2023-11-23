@@ -227,6 +227,7 @@ class _ShiftState extends State<Shift> {
                                                 arguments: {'shift': shift}),
                                             child: OzContainer(
                                               padding: EdgeInsets.only(
+                                                  top: HeightDimensions.h_15,
                                                   bottom: HeightDimensions.h_15,
                                                   left: WidthDimensions.w_15,
                                                   right: WidthDimensions.w_15),
@@ -395,9 +396,6 @@ class _ShiftState extends State<Shift> {
                                                       ),
                                                     ],
                                                   ),
-                                                  VerticalSpacing(
-                                                      height:
-                                                          HeightDimensions.h_10)
                                                 ],
                                               ),
                                             ),

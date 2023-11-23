@@ -59,22 +59,26 @@ class JobController extends GetxController {
         update([ControllerBuilders.jobController]);
       }
     }, (r) {
-      showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (BuildContext context) {
-            return OzStaffDialog(
-              title:
-                  "Thanks for applying the Job, We will sent you shift roster",
-              buttonTitle: 'Okay',
-              onTap: () {
-                jobs(context);
-              },
-              onTapCross: () {
-                jobs(context);
-              },
-            );
-          });
+      if (status == 0) {
+        showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (BuildContext context) {
+              return OzStaffDialog(
+                title:
+                    "Thanks for applying the Job, We will sent you shift roster",
+                buttonTitle: 'Okay',
+                onTap: () {
+                  jobs(context);
+                },
+                onTapCross: () {
+                  jobs(context);
+                },
+              );
+            });
+      } else {
+        jobs(context);
+      }
       isDisable = false;
       update([ControllerBuilders.jobController]);
     });
