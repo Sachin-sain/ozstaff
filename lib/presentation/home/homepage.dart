@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ozstaff/approutes.dart';
@@ -13,8 +11,8 @@ import 'package:ozstaff/datasource/local/local_storage.dart';
 import 'package:ozstaff/datasource/remote/models/response/availability_response.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/presentation/face_punch/face_controller.dart';
+import 'package:ozstaff/presentation/home/geofencing_controller.dart';
 import 'package:ozstaff/presentation/home/home_controller.dart';
-import 'package:ozstaff/utils/utility.dart';
 import 'package:ozstaff/widgets/Oz_staff_dailog.dart';
 import 'package:ozstaff/widgets/calender_view.dart';
 import 'package:ozstaff/widgets/oz_activity_indicator.dart';
@@ -22,12 +20,9 @@ import 'package:ozstaff/widgets/oz_container.dart';
 import 'package:ozstaff/widgets/oz_scaffold.dart';
 import 'package:ozstaff/widgets/oz_switch.dart';
 import 'package:ozstaff/widgets/oz_text_widget.dart';
-import 'package:ozstaff/widgets/snackbar.dart';
 import 'package:ozstaff/widgets/spacing.dart';
 import 'package:ozstaff/utils/extensions.dart';
-import 'package:permission_handler/permission_handler.dart';
 // import 'package:permission_handler/permission_handler.dart';
-import '../../datasource/remote/models/response/otp_response.dart';
 
 class HomePage extends StatefulWidget {
   final List<AvailabilityReason>? reason;
@@ -41,6 +36,8 @@ class _HomePageState extends State<HomePage> {
   final HomeController homeController = Get.put(HomeController());
   final SwitchController switchController = Get.put(SwitchController());
   final FaceController faceController = Get.put(FaceController());
+  final GeofenceServiceController geofenceServiceController =
+      Get.put(GeofenceServiceController());
 
   final tempFlag = false;
 
@@ -195,6 +192,10 @@ class _HomePageState extends State<HomePage> {
                     id: ControllerBuilders.homeController,
                     init: homeController,
                     builder: (getController) {
+                      if (getController.upcomingShift != null) {
+                        geofenceServiceController
+                            .setup(getController.upcomingShift!);
+                      }
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
