@@ -43,7 +43,7 @@ class Constants {
   static const privacyPolicy =
       'https://ozstaff.com/privacy-policy?device=mobile';
   static const termsCondition =
-      'https://ozstaff.com/terms-conditions?device=mobil';
+      'https://ozstaff.com/terms-conditions?device=mobile';
 
   static const kFirebasePassword = '123456';
 }

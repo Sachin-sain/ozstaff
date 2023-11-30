@@ -167,9 +167,8 @@ class _HomePageState extends State<HomePage> {
                                           builder: (BuildContext context) {
                                             return OzStaffCheckDialog(
                                               value: v,
-                                              reason: LocalStorage.getList(
-                                                  GetXStorageConstants
-                                                      .reasonList),
+                                              reason: LocalStorage
+                                                  .getAvailabilityReasons(),
                                               onClose: () {
                                                 controller
                                                     .updateAvailability(true);
@@ -844,9 +843,7 @@ class _HomePageState extends State<HomePage> {
                                     ],
                                   ),
                                   GestureDetector(
-                                    onTap: () {
-                     
-                                    },
+                                    onTap: () {},
                                     child: OzContainer(
                                         padding: EdgeInsets.zero,
                                         decoration: const BoxDecoration(

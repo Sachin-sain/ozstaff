@@ -33,12 +33,14 @@ class LocalStorage {
     await box.write(GetXStorageConstants.reasonList, jsonString);
   }
 
-  static getAvailabilityReasons() {
+  static List<AvailabilityReason> getAvailabilityReasons() {
     var result = box.read(GetXStorageConstants.reasonList);
     dynamic jsonData = jsonDecode(result);
-    return jsonData
-        .map((payment) => AvailabilityReason.fromJson(payment))
+    final List<AvailabilityReason> list = jsonData
+        .map<AvailabilityReason>(
+            (payment) => AvailabilityReason.fromJson(payment))
         .toList();
+    return list;
   }
 
   static getList(

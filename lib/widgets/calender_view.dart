@@ -204,7 +204,9 @@ class DayWidget extends StatelessWidget {
     this.position = Position.first,
   });
   bool isSameDay() => date.day == currentDate.day;
-  bool isPreviousDay() => date.day <= currentDate.day;
+  bool isPreviousDay() =>
+      date.isBefore(currentDate) ||
+      date.isSameDay(currentDate); //date <= currentDate;
 
   @override
   Widget build(BuildContext context) {

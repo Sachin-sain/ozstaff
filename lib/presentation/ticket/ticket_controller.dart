@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -19,7 +18,8 @@ import 'package:ozstaff/datasource/remote/services/dio/rest_client.dart';
 import 'package:ozstaff/datasource/repository_Impl/tickets_repository_impl.dart';
 import 'package:ozstaff/presentation/dashboard/dashboard.dart';
 import 'package:ozstaff/utils/extensions.dart';
-import 'package:ozstaff/widgets/snackbar.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:video_compress/video_compress.dart';
 
 class TicketController extends GetxController {
   final _picker = ImagePicker();
@@ -194,7 +194,8 @@ class TicketController extends GetxController {
   }
 
   Future<void> openImagePicker(BuildContext context, ImageSource source) async {
-    final XFile? pickedImage = await _picker.pickImage(source: source);
+    final XFile? pickedImage =
+        await _picker.pickImage(source: source, imageQuality: 20);
     if (pickedImage != null) {
       image = File(pickedImage.path);
       if (image != null) {
@@ -213,13 +214,18 @@ class TicketController extends GetxController {
   }
 
   Future<void> getVideo(BuildContext context) async {
-    final XFile? pickedImage =
-        await _picker.pickVideo(source: ImageSource.gallery);
+    final XFile? pickedImage = await _picker.pickVideo(
+      source: ImageSource.gallery,
+    );
     if (pickedImage != null) {
-      File video = File(pickedImage.path);
-      if (video != null) {
-        uploadVideo(context, video);
-      }
+      MediaInfo? mediaInfo = await VideoCompress.compressVideo(
+        pickedImage.path,
+        quality: VideoQuality.MediumQuality,
+        deleteOrigin: false, // It's false by default
+      );
+      File video = File(mediaInfo?.path ?? pickedImage.path);
+
+      uploadVideo(context, video);
       // String imagePath = pickedImage.name;
       // List<String> parts = imagePath.split('image_picker_');
       // if (parts.length >= 2) {
@@ -301,6 +307,21 @@ class TicketController extends GetxController {
     attachments = [];
     attachFiles = [];
     allTickets = [];
+  }
+
+//  Compress file and get file.
+  Future<File> compressAndGetFile(File file, String targetPath) async {
+    var result = await FlutterImageCompress.compressAndGetFile(
+      file.absolute.path,
+      targetPath,
+      quality: 50,
+    );
+    File resultFile = File(result!.path);
+
+    print(file.lengthSync());
+    print(resultFile.lengthSync());
+
+    return resultFile;
   }
 
   void createNewTickets(BuildContext context) async {

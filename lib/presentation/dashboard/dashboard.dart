@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:ozstaff/constants/appcolors.dart';
 import 'package:ozstaff/constants/apptextstyle.dart';
 import 'package:ozstaff/constants/dimensions.dart';
 import 'package:ozstaff/constants/fontsize.dart';
 import 'package:ozstaff/constants/images.dart';
 import 'package:ozstaff/presentation/chat/chat.dart';
+import 'package:ozstaff/presentation/chat/chat_controller.dart';
 import 'package:ozstaff/presentation/home/homepage.dart';
 import 'package:ozstaff/presentation/jobs/jobs.dart';
 import 'package:ozstaff/presentation/shift/shift.dart';
@@ -21,13 +23,15 @@ class DashBoard extends StatefulWidget {
   State<DashBoard> createState() => _DashBoardState();
 }
 
-class _DashBoardState extends State<DashBoard> with WidgetsBindingObserver{
+class _DashBoardState extends State<DashBoard> with WidgetsBindingObserver {
   List<Widget> pages = [];
   int selectedIndex = 0;
+  final ChatController chatController = Get.put(ChatController());
 
   @override
   void initState() {
     selectedIndex = widget.index;
+    chatController.loadAllMessages();
     WidgetsBinding.instance.addObserver(this);
     pages = [
       const HomePage(),
@@ -64,83 +68,104 @@ class _DashBoardState extends State<DashBoard> with WidgetsBindingObserver{
             items: [
               BottomBarItem(
                 activeIcon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
+                    height: 20,
+                    width: 20,
                     child: Image.asset(Images.home, color: AppColors.white)),
                 icon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
-                    child: Image.asset(Images.home)),
+                    height: 20, width: 20, child: Image.asset(Images.home)),
                 title: OZTextWidget(
                   title: "Home",
                   style: AppTextStyle.themeBoldNormalTextStyle(
-                      fontSize: FontSize.sp_15, color: AppColors.white),
+                      fontSize: FontSize.sp_13, color: AppColors.white),
                 ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
+                    height: 20,
+                    width: 20,
                     child: Image.asset(Images.job, color: AppColors.white)),
                 icon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
-                    child: Image.asset(Images.job)),
+                    height: 20, width: 20, child: Image.asset(Images.job)),
                 title: OZTextWidget(
                   title: "Jobs",
                   style: AppTextStyle.themeBoldNormalTextStyle(
-                      fontSize: FontSize.sp_15, color: AppColors.white),
+                      fontSize: FontSize.sp_13, color: AppColors.white),
                 ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
+                    height: 20,
+                    width: 20,
                     child: Image.asset(
                       Images.shift,
                       color: AppColors.white,
                     )),
                 icon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
-                    child: Image.asset(Images.shift)),
+                    height: 20, width: 20, child: Image.asset(Images.shift)),
                 title: OZTextWidget(
                   title: "Shift",
                   style: AppTextStyle.themeBoldNormalTextStyle(
-                      fontSize: FontSize.sp_15, color: AppColors.white),
+                      fontSize: FontSize.sp_13, color: AppColors.white),
                 ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
+                    height: 20,
+                    width: 20,
                     child: Image.asset(Images.ticket, color: AppColors.white)),
                 icon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
-                    child: Image.asset(Images.ticket)),
+                    height: 20, width: 20, child: Image.asset(Images.ticket)),
                 title: OZTextWidget(
                   title: "Ticket",
                   style: AppTextStyle.themeBoldNormalTextStyle(
-                      fontSize: FontSize.sp_15, color: AppColors.white),
+                      fontSize: FontSize.sp_13, color: AppColors.white),
                 ),
               ),
               BottomBarItem(
                 activeIcon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
-                    child: Image.asset(
-                      Images.chat,
-                      color: AppColors.white,
-                    )),
+                    height: 20,
+                    width: 20,
+                    child: Stack(children: [
+                      Image.asset(
+                        Images.chat,
+                        color: AppColors.white,
+                      ),
+                      Positioned(
+                        right: 1,
+                        top: 1,
+                        child: Container(
+                          height: 4,
+                          width: 4,
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      )
+                    ])),
                 icon: SizedBox(
-                    height: HeightDimensions.h_20,
-                    width: HeightDimensions.h_20,
-                    child: Image.asset(Images.chat)),
+                  height: 20,
+                  width: 20,
+                  child: Stack(children: [
+                    Image.asset(Images.chat),
+                    Positioned(
+                      right: 1,
+                      top: 1,
+                      child: Container(
+                        height: 4,
+                        width: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    )
+                  ]),
+                ),
                 title: OZTextWidget(
                   title: "Chat",
                   style: AppTextStyle.themeBoldNormalTextStyle(
-                      fontSize: FontSize.sp_15, color: AppColors.white),
+                      fontSize: FontSize.sp_13, color: AppColors.white),
                 ),
               ),
             ],

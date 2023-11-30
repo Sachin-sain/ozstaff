@@ -93,9 +93,10 @@ class LoginController extends GetxController {
             r.data?.employeeType.toString() ?? '');
         LocalStorage.writeString(
             GetXStorageConstants.profilePic, r.data?.profilePhotoUrl ?? '');
-        ;
-        LocalStorage.writeList(
-            GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
+
+        // LocalStorage.writeList(
+        //     GetXStorageConstants.reasonList, r.data?.availabilityReason ?? []);
+        LocalStorage.saveAvailabilityReasons(r.data?.availabilityReason ?? []);
         await firebaseLogin();
 
         Get.toNamed(AppRoutes.dashBoard);

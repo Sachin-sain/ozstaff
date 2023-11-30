@@ -16,7 +16,7 @@ import 'package:ozstaff/utils/extensions.dart';
 class ChatController extends GetxController {
   ChatRepositoryImpl repositoryImpl = ChatRepositoryImpl();
   final firebaseID = LocalStorage.getString(GetXStorageConstants.firebaseID);
-  final recieverKey = 'bwCkLVQBTRSSUHapIzDBcZR5EJJ2';
+  String adminRecieverKey = '';
   final database = FirebaseDatabase.instance;
   String chatPushid = '';
   late DatabaseReference messagesRef;
@@ -58,75 +58,76 @@ class ChatController extends GetxController {
           print('Error: ${error.code} ${error.message}');
         },
       );
-      // print("=================> chats $documents");
     }
   }
 
+  updateSeenStatus(Map<String, dynamic> map, String key) {
+    database
+        .ref(FirebaseCollection.kMessage)
+        .child(firebaseID)
+        .child(key)
+        .set(map);
+  }
+
   loadAllMessages() {
+    if (chatMessages.isNotEmpty) {
+      return;
+    }
     isLoading = true;
     update([ControllerBuilders.chatController]);
     database
         .ref(FirebaseCollection.kMessage)
-        .child(chatPushid)
+        .child(firebaseID)
         .onValue
         .listen((event) {
       print('loadAllMessages added: ${event.snapshot.value}');
+      isLoading = false;
+      update([ControllerBuilders.chatController]);
+
       if (event.snapshot.children.isNotEmpty) {
-        isLoading = false;
         update([ControllerBuilders.chatController]);
         chatMessages.clear();
         List<ChatReplyRequest> messages = [];
         for (var child in event.snapshot.children) {
+          final key = child.key ?? '';
           var map = Map<String, dynamic>.from(child.value as dynamic);
           String mesage = map['message'] ?? '';
           String createAt = map['created_at'] ?? '';
           String receiver = map['reciver_key'] ?? '';
           String senderKey = map['sender_key'] ?? '';
+          bool reciverSeenstatus = map['reciver_seen_status'] ?? false;
+
           String type = map['message_type'] ?? '';
+
           final chat = ChatReplyRequest(
             createdAt: createAt,
             senderKey: senderKey,
-            reciverSeenstatus: false,
+            reciverSeenstatus: reciverSeenstatus,
             message: mesage,
             reciverKey: receiver,
             messageType: type,
           );
-
+          if (!reciverSeenstatus && senderKey != firebaseID) {
+            map['reciver_seen_status'] = true;
+            updateSeenStatus(map, key);
+          }
           messages.add(chat);
-          print(mesage);
+        }
+        if (messages.isNotEmpty) {
+          final lastChatSenderKey = messages.last.senderKey;
+          final lastChatReciverKey = messages.last.reciverKey;
+
+          if (adminRecieverKey.isEmpty) {
+            if (lastChatSenderKey != firebaseID) {
+              adminRecieverKey = lastChatSenderKey;
+            } else {
+              adminRecieverKey = lastChatReciverKey;
+            }
+          }
         }
         chatMessages = messages.reversed.toList();
         update([ControllerBuilders.chatController]);
       }
-    });
-  }
-
-  createChatIfNotExist() {
-    chatPushid = database
-            .ref(FirebaseCollection.kMessage)
-            .child(firebaseID)
-            .push()
-            .key ??
-        '';
-    final now = DateTime.now();
-    final createdAt = now.toDateString(DateFormats.yyyyMMddHHmmss);
-    database
-        .ref(FirebaseCollection.kFriends)
-        .child(firebaseID)
-        .child(recieverKey)
-        .set({
-      'chat_push_id': chatPushid,
-      'typing_status': false,
-      'created_at': createdAt
-    });
-    database
-        .ref(FirebaseCollection.kFriends)
-        .child(recieverKey)
-        .child(firebaseID)
-        .set({
-      'chat_push_id': chatPushid,
-      'typing_status': false,
-      'created_at': createdAt
     });
   }
 
@@ -205,13 +206,12 @@ class ChatController extends GetxController {
 
       final now = DateTime.now();
       final createdAt = now.toDateString(DateFormats.yyyyMMddHHmmss);
-      final msgPushId = chatPushid;
       final parameters = {
         'created_at': createdAt,
         'sender_key': firebaseID,
         'reciver_seen_status': false,
         'message': chatTextController.text,
-        'reciver_key': recieverKey,
+        'reciver_key': adminRecieverKey,
         'message_type': messageType
       };
       final autoId = database
@@ -223,7 +223,7 @@ class ChatController extends GetxController {
       if (autoId.isNotEmpty) {
         database
             .ref(FirebaseCollection.kMessage)
-            .child(msgPushId)
+            .child(firebaseID)
             .child(autoId)
             .set(parameters);
       }
@@ -251,7 +251,7 @@ class ChatController extends GetxController {
           senderKey: firebaseID,
           reciverSeenstatus: false,
           message: chatTextController.text,
-          reciverKey: recieverKey,
+          reciverKey: adminRecieverKey,
           messageType: messageType);
       chatMessages.insert(0, chatModel);
 

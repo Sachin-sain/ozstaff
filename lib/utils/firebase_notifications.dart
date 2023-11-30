@@ -11,7 +11,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   await GetStorage.init();
 
-  if (message.data.isNotEmpty) {
+  if (message.notification != null) {
     FirebaseMessagingService().insertNotification(message);
   }
 }
@@ -45,12 +45,19 @@ class FirebaseMessagingService extends GetxController {
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       FirebaseMessaging.onMessage.listen(
         (message) async {
-          if (message.data.isNotEmpty) {
+          if (message.notification != null) {
             insertNotification(message);
           }
         },
       );
     } else {}
+
+    // //This method will call when the app is in foreground state
+    // FirebaseMessaging.onMessage.listen((RemoteMessage? message) async {
+    //   if (message != null && message.data.isNotEmpty) {
+    //     insertNotification(message);
+    //   }
+    // });
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage? message) {
       if (message != null) {
         if (message.data.isNotEmpty) {
@@ -77,6 +84,9 @@ class FirebaseMessagingService extends GetxController {
   /// insert notification in database
   insertNotification(RemoteMessage? message) async {
     showNotification(message);
+    print('Firebase push notification----------- Recieved------');
+
+    print(message);
     NotificationData notifications = NotificationData(
       id: message?.data["id"],
       title: message?.data["title"],
@@ -85,15 +95,17 @@ class FirebaseMessagingService extends GetxController {
 
   void showNotification(RemoteMessage? message) {
     AndroidNotificationChannel channel = const AndroidNotificationChannel(
-      'com.bsm.userapp', // id
-      'BSM-User', // title
+      'high_importance_channel', // id
+      'High Importance Notifications', //title
+      description:
+          'This channel is used for important notifications.', // description
       importance: Importance.high,
     );
     FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
         FlutterLocalNotificationsPlugin();
 
     var initializationSettingsAndroid =
-        const AndroidInitializationSettings("@drawable/app_icon");
+        const AndroidInitializationSettings("@drawable/ic_launcher");
     var initializationSettings =
         InitializationSettings(android: initializationSettingsAndroid);
     flutterLocalNotificationsPlugin.initialize(
@@ -109,7 +121,7 @@ class FirebaseMessagingService extends GetxController {
         android: AndroidNotificationDetails(
           channel.id,
           channel.name,
-          icon: "@drawable/app_icon",
+          icon: "@drawable/ic_launcher",
           playSound: true,
           enableVibration: true,
           priority: Priority.high,
